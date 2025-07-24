@@ -1,0 +1,70 @@
+{
+  "exercise": {
+    "id": "ex[episode][number]",
+    "episodeId": "ep[number]",
+    "language": "[javascript|python|golang]",
+    "title": "[Exercise Title]",
+    "description": "[Brief description]",
+    "difficulty": "[easy|medium|hard]",
+    "estimatedTime": "[time-in-minutes]",
+    "category": "[variables|functions|loops|etc]",
+    "prerequisites": ["[concept1]", "[concept2]"],
+    "learningObjectives": [
+      "[What student will learn 1]",
+      "[What student will learn 2]"
+    ]
+  },
+  "content": {
+    "instructions": [
+      "[Step 1]",
+      "[Step 2]",
+      "[Step 3]"
+    ],
+    "starterCode": "[Initial code template]",
+    "expectedOutput": "[What output should look like]",
+    "hints": [
+      {
+        "level": 1,
+        "text": "[General guidance]"
+      },
+      {
+        "level": 2,
+        "text": "[More specific help]"
+      },
+      {
+        "level": 3,
+        "text": "[Almost the answer]"
+      }
+    ]
+  },
+  "solution": {
+    "code": "[Complete working solution]",
+    "explanation": "[Detailed explanation of solution]",
+    "keyPoints": [
+      "[Important concept 1]",
+      "[Important concept 2]"
+    ]
+  },
+  "validation": {
+    "testCases": [
+      {
+        "input": "[test input]",
+        "expectedOutput": "[expected result]",
+        "description": "[what this test checks]"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "mistake": "[Common error]",
+        "hint": "[How to fix it]"
+      }
+    ]
+  },
+  "metadata": {
+    "createdDate": "[YYYY-MM-DD]",
+    "lastUpdated": "[YYYY-MM-DD]",
+    "tags": ["[tag1]", "[tag2]"],
+    "relatedConcepts": ["[concept1]", "[concept2]"],
+    "nextExercises": ["[exercise-id1]", "[exercise-id2]"]
+  }
+}

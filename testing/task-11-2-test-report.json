@@ -1,0 +1,175 @@
+{
+  "taskId": "11.2",
+  "taskName": "ทดสอบระบบติดตามความคืบหน้า",
+  "testDate": "2025-07-23T12:17:05.246Z",
+  "duration": 462,
+  "summary": {
+    "total": 24,
+    "passed": 20,
+    "failed": 4,
+    "successRate": 83
+  },
+  "requirements": {
+    "2.1": {
+      "name": "ทดสอบการบันทึกและโหลดความคืบหน้า",
+      "tests": 12,
+      "passed": 11
+    },
+    "2.2": {
+      "name": "ทดสอบการคำนวณเปอร์เซ็นต์",
+      "tests": 4,
+      "passed": 3
+    },
+    "2.3": {
+      "name": "ทดสอบการซิงค์ข้อมูลระหว่างภาษา",
+      "tests": 5,
+      "passed": 5
+    }
+  },
+  "results": [
+    {
+      "name": "Read Overall Progress",
+      "passed": true,
+      "message": "อ่านไฟล์ overall-progress.json สำเร็จ",
+      "timestamp": "2025-07-23T12:17:04.793Z"
+    },
+    {
+      "name": "Read JavaScript Progress",
+      "passed": true,
+      "message": "อ่านไฟล์ javascript-progress.json สำเร็จ",
+      "timestamp": "2025-07-23T12:17:04.795Z"
+    },
+    {
+      "name": "Read Python Progress",
+      "passed": true,
+      "message": "อ่านไฟล์ python-progress.json สำเร็จ",
+      "timestamp": "2025-07-23T12:17:04.795Z"
+    },
+    {
+      "name": "Read Golang Progress",
+      "passed": true,
+      "message": "อ่านไฟล์ golang-progress.json สำเร็จ",
+      "timestamp": "2025-07-23T12:17:04.795Z"
+    },
+    {
+      "name": "Update Exercise Progress",
+      "passed": true,
+      "message": "อัพเดทความคืบหน้าแบบฝึกหัดสำเร็จ",
+      "timestamp": "2025-07-23T12:17:04.817Z"
+    },
+    {
+      "name": "Data Persistence",
+      "passed": false,
+      "message": "ข้อมูลไม่ถูกบันทึก",
+      "timestamp": "2025-07-23T12:17:04.820Z"
+    },
+    {
+      "name": "Backup and Restore",
+      "passed": true,
+      "message": "สำรองและกู้คืนข้อมูลสำเร็จ",
+      "timestamp": "2025-07-23T12:17:04.822Z"
+    },
+    {
+      "name": "Corrupted File Handling",
+      "passed": true,
+      "message": "จัดการไฟล์เสียหายได้ถูกต้อง",
+      "timestamp": "2025-07-23T12:17:04.823Z"
+    },
+    {
+      "name": "Basic Percentage Calculation",
+      "passed": true,
+      "message": "ผ่าน 5/5 การทดสอบการคำนวณพื้นฐาน",
+      "timestamp": "2025-07-23T12:17:04.828Z"
+    },
+    {
+      "name": "Episode Progress Calculation",
+      "passed": true,
+      "message": "ผ่าน 4/4 การทดสอบการคำนวณ Episode",
+      "timestamp": "2025-07-23T12:17:04.830Z"
+    },
+    {
+      "name": "Overall Progress Calculation",
+      "passed": false,
+      "message": "ความคืบหน้าโดยรวม: 10% (ในไฟล์: 1%)",
+      "timestamp": "2025-07-23T12:17:04.831Z"
+    },
+    {
+      "name": "Invalid Value Handling",
+      "passed": false,
+      "message": "ผ่าน 3/5 การทดสอบค่าไม่ถูกต้อง",
+      "timestamp": "2025-07-23T12:17:04.837Z"
+    },
+    {
+      "name": "Data Structure Consistency",
+      "passed": true,
+      "message": "โครงสร้างข้อมูลทุกภาษาสอดคล้องกัน",
+      "timestamp": "2025-07-23T12:17:04.844Z"
+    },
+    {
+      "name": "Progress Update Sync",
+      "passed": true,
+      "message": "การซิงค์หลังอัพเดทความคืบหน้าทำงานถูกต้อง",
+      "timestamp": "2025-07-23T12:17:04.861Z"
+    },
+    {
+      "name": "Data Aggregation",
+      "passed": true,
+      "message": "การรวมข้อมูลจากทุกภาษาถูกต้อง",
+      "timestamp": "2025-07-23T12:17:04.862Z"
+    },
+    {
+      "name": "Timestamp Synchronization",
+      "passed": true,
+      "message": "การซิงค์ timestamp ทำงานถูกต้อง",
+      "timestamp": "2025-07-23T12:17:04.863Z"
+    },
+    {
+      "name": "Cross-Language Episode Unlock",
+      "passed": true,
+      "message": "การปลดล็อค Episode ข้ามภาษาทำงานถูกต้อง",
+      "timestamp": "2025-07-23T12:17:04.864Z"
+    },
+    {
+      "name": "Progress File Integrity",
+      "passed": true,
+      "message": "ไฟล์ progress ทั้งหมดถูกต้อง",
+      "timestamp": "2025-07-23T12:17:04.870Z"
+    },
+    {
+      "name": "Multiple Exercise Completion",
+      "passed": true,
+      "message": "ทำแบบฝึกหัดหลายข้อติดต่อกันสำเร็จ",
+      "timestamp": "2025-07-23T12:17:04.907Z"
+    },
+    {
+      "name": "Language Switching Scenario",
+      "passed": true,
+      "message": "การเปลี่ยนภาษาไปมาทำงานถูกต้อง",
+      "timestamp": "2025-07-23T12:17:04.940Z"
+    },
+    {
+      "name": "Episode Completion Scenario",
+      "passed": true,
+      "message": "การทำ Episode จบและปลดล็อคทำงานถูกต้อง",
+      "timestamp": "2025-07-23T12:17:04.987Z"
+    },
+    {
+      "name": "Over Limit Exercises",
+      "passed": true,
+      "message": "จัดการแบบฝึกหัดเกินจำนวนได้ถูกต้อง",
+      "timestamp": "2025-07-23T12:17:05.235Z"
+    },
+    {
+      "name": "Progress Reset",
+      "passed": true,
+      "message": "การรีเซ็ตความคืบหน้าทำงานถูกต้อง",
+      "timestamp": "2025-07-23T12:17:05.241Z"
+    },
+    {
+      "name": "Incomplete Data Handling",
+      "passed": false,
+      "message": "การจัดการข้อมูลไม่สมบูรณ์ล้มเหลว",
+      "timestamp": "2025-07-23T12:17:05.241Z"
+    }
+  ]
+}

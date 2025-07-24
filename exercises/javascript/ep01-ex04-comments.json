@@ -1,0 +1,79 @@
+{
+  "exercise": {
+    "id": "ep01-ex04",
+    "episodeId": "ep01",
+    "language": "javascript",
+    "title": "Adding Comments - การเพิ่มคอมเมนต์",
+    "description": "เรียนรู้การเขียนคอมเมนต์ในโค้ดเพื่ออธิบายการทำงาน",
+    "difficulty": "easy",
+    "estimatedTime": "15",
+    "category": "code-documentation",
+    "prerequisites": ["ep01-ex01", "ep01-ex02", "ep01-ex03"],
+    "learningObjectives": [
+      "เรียนรู้การเขียนคอมเมนต์บรรทัดเดียว",
+      "เรียนรู้การเขียนคอมเมนต์หลายบรรทัด",
+      "เข้าใจความสำคัญของการ document โค้ด"
+    ]
+  },
+  "content": {
+    "instructions": [
+      "เขียนคอมเมนต์อธิบายว่าโปรแกรมนี้ทำอะไร",
+      "แสดงข้อความ \"Hello, Programming World!\"",
+      "เขียนคอมเมนต์อธิบายคำสั่งที่เพิ่งเขียน",
+      "แสดงข้อความ \"Comments help explain code\"",
+      "เพิ่มคอมเมนต์หลายบรรทัดที่อธิบายประโยชน์ของคอมเมนต์"
+    ],
+    "starterCode": "// เริ่มเขียนโปรแกรมที่นี่\n\n",
+    "expectedOutput": "Hello, Programming World!\nComments help explain code",
+    "hints": [
+      {
+        "level": 1,
+        "text": "ใช้ // สำหรับคอมเมนต์บรรทัดเดียว"
+      },
+      {
+        "level": 2,
+        "text": "ใช้ /* */ สำหรับคอมเมนต์หลายบรรทัด"
+      },
+      {
+        "level": 3,
+        "text": "// คอมเมนต์\nconsole.log(\"ข้อความ\"); // คอมเมนต์ท้ายบรรทัด\n/* คอมเมนต์\nหลายบรรทัด */"
+      }
+    ]
+  },
+  "solution": {
+    "code": "// โปรแกรมนี้สาธิตการใช้คอมเมนต์\nconsole.log(\"Hello, Programming World!\"); // แสดงข้อความทักทาย\nconsole.log(\"Comments help explain code\");\n\n/*\nคอมเมนต์ช่วยให้เราและคนอื่นเข้าใจโค้ดได้ง่ายขึ้น\nเป็นการอธิบายว่าโค้ดแต่ละส่วนทำอะไร\n*/",
+    "explanation": "คอมเมนต์เป็นข้อความที่ไม่ถูกรันโดย JavaScript แต่ช่วยอธิบายโค้ด มี 2 แบบ: // สำหรับบรรทัดเดียว และ /* */ สำหรับหลายบรรทัด",
+    "keyPoints": [
+      "// สำหรับคอมเมนต์บรรทัดเดียว",
+      "/* */ สำหรับคอมเมนต์หลายบรรทัด",
+      "คอมเมนต์ไม่ถูกรันโดยโปรแกรม",
+      "ช่วยให้โค้ดอ่านเข้าใจง่าย"
+    ]
+  },
+  "validation": {
+    "testCases": [
+      {
+        "input": "",
+        "expectedOutput": "Hello, Programming World!\nComments help explain code",
+        "description": "แสดงข้อความ 2 บรรทัดและมีคอมเมนต์ที่เหมาะสม"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "mistake": "ใช้ # สำหรับคอมเมนต์",
+        "hint": "JavaScript ใช้ // หรือ /* */ ไม่ใช่ #"
+      },
+      {
+        "mistake": "ลืมปิด /* */",
+        "hint": "คอมเมนต์หลายบรรทัดต้องปิดด้วย */"
+      }
+    ]
+  },
+  "metadata": {
+    "createdDate": "2025-01-21",
+    "lastUpdated": "2025-01-21",
+    "tags": ["comments", "documentation", "code-readability"],
+    "relatedConcepts": ["code-documentation", "single-line-comments", "multi-line-comments"],
+    "nextExercises": ["ep01-ex05"]
+  }
+}

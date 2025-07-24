@@ -1,0 +1,592 @@
+{
+  "timestamp": "2025-07-23T12:18:26.875Z",
+  "duration": 128,
+  "overallStatus": "failed",
+  "summary": {
+    "totalItems": 19,
+    "passedItems": 18,
+    "totalErrors": 1,
+    "totalWarnings": 0,
+    "successRate": 95
+  },
+  "contentValidation": {
+    "episodes": [
+      {
+        "name": "ep01-introduction",
+        "status": "valid",
+        "files": [],
+        "issues": [
+          "theory/python.md: Code block 16 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 12 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 13 ไม่ระบุภาษา"
+        ]
+      },
+      {
+        "name": "ep02-setup-environment",
+        "status": "valid",
+        "files": [],
+        "issues": []
+      },
+      {
+        "name": "ep03-basic-concepts",
+        "status": "valid",
+        "files": [
+          {
+            "name": "01-hello-world.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "02-simple-input.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "03-calculator.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "01-hello-world.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "02-simple-input.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "03-calculator.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "01-hello-world.go",
+            "language": "golang",
+            "valid": true
+          },
+          {
+            "name": "02-simple-input.go",
+            "language": "golang",
+            "valid": true
+          },
+          {
+            "name": "03-calculator.go",
+            "language": "golang",
+            "valid": true
+          }
+        ],
+        "issues": [
+          "ไม่พบไฟล์ theory/javascript.md",
+          "ไม่พบไฟล์ theory/python.md",
+          "ไม่พบไฟล์ theory/golang.md"
+        ]
+      },
+      {
+        "name": "ep04-variables-datatypes",
+        "status": "valid",
+        "files": [],
+        "issues": [
+          "ไม่พบไฟล์ theory/javascript.md",
+          "ไม่พบไฟล์ theory/python.md",
+          "ไม่พบไฟล์ theory/golang.md"
+        ]
+      },
+      {
+        "name": "ep05-operators",
+        "status": "valid",
+        "files": [
+          {
+            "name": "01-arithmetic-basic.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "02-comparison-operators.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "03-logical-operators.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "04-assignment-operators.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "01-arithmetic-basic.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "02-comparison-operators.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "03-logical-operators.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "01-arithmetic-basic.go",
+            "language": "golang",
+            "valid": true
+          },
+          {
+            "name": "02-comparison-operators.go",
+            "language": "golang",
+            "valid": true
+          },
+          {
+            "name": "03-logical-operators.go",
+            "language": "golang",
+            "valid": true
+          }
+        ],
+        "issues": []
+      },
+      {
+        "name": "ep06-control-structures",
+        "status": "valid",
+        "files": [
+          {
+            "name": "01-if-statements.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "02-switch-statements.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "03-for-loops.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "04-while-loops.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "05-loop-control.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "01-if-statements.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "02-match-statements.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "03-for-loops.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "04-while-loops.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "05-loop-control.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "01-if-statements.go",
+            "language": "golang",
+            "valid": true
+          },
+          {
+            "name": "02-switch-statements.go",
+            "language": "golang",
+            "valid": true
+          },
+          {
+            "name": "03-for-loops.go",
+            "language": "golang",
+            "valid": true
+          }
+        ],
+        "issues": []
+      },
+      {
+        "name": "ep07-functions",
+        "status": "valid",
+        "files": [
+          {
+            "name": "01-basic-functions.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "02-advanced-functions.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "03-practical-functions.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "01-basic-functions.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "02-advanced-functions.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "03-practical-functions.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "01-basic-functions.go",
+            "language": "golang",
+            "valid": true
+          },
+          {
+            "name": "02-advanced-functions.go",
+            "language": "golang",
+            "valid": true
+          },
+          {
+            "name": "03-practical-functions.go",
+            "language": "golang",
+            "valid": true
+          }
+        ],
+        "issues": []
+      },
+      {
+        "name": "ep08-data-structures",
+        "status": "valid",
+        "files": [
+          {
+            "name": "01-arrays-basic.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "02-objects-basic.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "03-nested-structures.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "01-lists-basic.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "02-dictionaries-basic.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "03-advanced-structures.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "01-arrays-slices.go",
+            "language": "golang",
+            "valid": true
+          },
+          {
+            "name": "02-maps-basic.go",
+            "language": "golang",
+            "valid": true
+          },
+          {
+            "name": "03-structs-advanced.go",
+            "language": "golang",
+            "valid": true
+          }
+        ],
+        "issues": [
+          "theory/golang.md: Code block 6 ไม่ระบุภาษา"
+        ]
+      },
+      {
+        "name": "ep09-error-handling",
+        "status": "valid",
+        "files": [
+          {
+            "name": "01-basic-error-handling.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "02-debugging-techniques.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "03-common-errors.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "01-basic-error-handling.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "02-debugging-techniques.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "03-common-errors.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "01-basic-error-handling.go",
+            "language": "golang",
+            "valid": true
+          },
+          {
+            "name": "02-debugging-techniques.go",
+            "language": "golang",
+            "valid": true
+          },
+          {
+            "name": "03-common-errors.go",
+            "language": "golang",
+            "valid": true
+          }
+        ],
+        "issues": [
+          "theory/golang.md: Code block 12 ไม่ระบุภาษา"
+        ]
+      },
+      {
+        "name": "ep10-file-operations",
+        "status": "valid",
+        "files": [
+          {
+            "name": "01-basic-file-operations.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "02-json-operations.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "03-interactive-file-manager.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "01-basic-file-operations.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "02-json-csv-operations.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "03-file-organizer-project.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "01-basic-file-operations.go",
+            "language": "golang",
+            "valid": true
+          },
+          {
+            "name": "02-json-operations.go",
+            "language": "golang",
+            "valid": true
+          },
+          {
+            "name": "03-log-analyzer-project.go",
+            "language": "golang",
+            "valid": true
+          }
+        ],
+        "issues": [
+          "theory/golang.md: Code block 4 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 5 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 6 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 7 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 8 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 9 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 10 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 11 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 12 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 13 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 14 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 15 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 16 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 17 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 18 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 19 ไม่ระบุภาษา",
+          "theory/golang.md: Code block 20 ไม่ระบุภาษา"
+        ]
+      },
+      {
+        "name": "ep11-ai-vibe-coding",
+        "status": "error",
+        "files": [
+          {
+            "name": "01-ai-code-generation.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "02-ai-code-review.js",
+            "language": "javascript",
+            "valid": true
+          },
+          {
+            "name": "03-ai-debugging.js",
+            "language": "javascript",
+            "valid": false
+          },
+          {
+            "name": "01-ai-code-generation.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "02-ai-code-review.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "03-ai-debugging.py",
+            "language": "python",
+            "valid": true
+          },
+          {
+            "name": "01-ai-code-generation.go",
+            "language": "golang",
+            "valid": true
+          },
+          {
+            "name": "02-ai-code-review.go",
+            "language": "golang",
+            "valid": true
+          },
+          {
+            "name": "03-ai-debugging.go",
+            "language": "golang",
+            "valid": true
+          }
+        ],
+        "issues": [
+          "Syntax error in 03-ai-debugging.js: Unmatched braces, Unmatched parentheses"
+        ]
+      },
+      {
+        "name": "ep12-final-projects",
+        "status": "valid",
+        "files": [],
+        "issues": []
+      }
+    ],
+    "exercises": [],
+    "examples": [],
+    "errors": [],
+    "warnings": []
+  },
+  "exerciseTesting": {
+    "exercises": [],
+    "validationTests": [
+      {
+        "name": "JavaScript validation",
+        "passed": true,
+        "expected": true,
+        "actual": true,
+        "details": {
+          "valid": true,
+          "message": "โค้ดถูกต้อง",
+          "warnings": [],
+          "suggestions": []
+        }
+      },
+      {
+        "name": "Python validation",
+        "passed": true,
+        "expected": true,
+        "actual": true,
+        "details": {
+          "valid": true,
+          "message": "โค้ดถูกต้อง",
+          "warnings": [],
+          "suggestions": []
+        }
+      },
+      {
+        "name": "Golang validation",
+        "passed": true,
+        "expected": true,
+        "actual": true,
+        "details": {
+          "valid": true,
+          "message": "โค้ดถูกต้อง",
+          "warnings": [],
+          "suggestions": []
+        }
+      },
+      {
+        "name": "Invalid JavaScript",
+        "passed": true,
+        "expected": false,
+        "actual": false,
+        "details": {
+          "valid": false,
+          "error": "Unmatched opening brackets: (",
+          "type": "syntax_error"
+        }
+      }
+    ],
+    "hintTests": [
+      {
+        "name": "Get hint for syntax error",
+        "passed": true,
+        "hint": "ตรวจสอบว่าใส่ semicolon (;) ครบหรือไม่"
+      },
+      {
+        "name": "Get hint for logic error",
+        "passed": true,
+        "hint": "ตรวจสอบ range ใน for loop"
+      },
+      {
+        "name": "Get hint for runtime error",
+        "passed": true,
+        "hint": "ตรวจสอบ map keys ก่อนเข้าถึง"
+      }
+    ],
+    "errors": [],
+    "warnings": []
+  }
+}
