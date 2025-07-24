@@ -1,0 +1,77 @@
+{
+  "exercise": {
+    "id": "ep01-ex03",
+    "episodeId": "ep01",
+    "language": "javascript",
+    "title": "Multiple Lines Output - แสดงผลหลายบรรทัด",
+    "description": "สร้างโปรแกรมที่แสดงข้อความหลายบรรทัดออกมา",
+    "difficulty": "easy",
+    "estimatedTime": "15",
+    "category": "basic-output",
+    "prerequisites": ["ep01-ex01", "ep01-ex02"],
+    "learningObjectives": [
+      "เรียนรู้การใช้ console.log() หลายครั้ง",
+      "เข้าใจการทำงานแบบ sequential",
+      "ฝึกการสร้างโปรแกรมที่ซับซ้อนขึ้น"
+    ]
+  },
+  "content": {
+    "instructions": [
+      "แสดงข้อความ \"Welcome to Programming!\"",
+      "แสดงข้อความ \"This is my first program\"",
+      "แสดงข้อความ \"I'm learning JavaScript\"",
+      "รันโปรแกรมและดูผลลัพธ์ทั้ง 3 บรรทัด"
+    ],
+    "starterCode": "// แสดงข้อความหลายบรรทัด\n// Display multiple lines\n\n",
+    "expectedOutput": "Welcome to Programming!\nThis is my first program\nI'm learning JavaScript",
+    "hints": [
+      {
+        "level": 1,
+        "text": "ใช้ console.log() หลายครั้ง แต่ละครั้งสำหรับแต่ละบรรทัด"
+      },
+      {
+        "level": 2,
+        "text": "แต่ละ console.log() จะแสดงผลในบรรทัดใหม่โดยอัตโนมัติ"
+      },
+      {
+        "level": 3,
+        "text": "console.log(\"บรรทัดที่ 1\");\nconsole.log(\"บรรทัดที่ 2\");\nconsole.log(\"บรรทัดที่ 3\");"
+      }
+    ]
+  },
+  "solution": {
+    "code": "console.log(\"Welcome to Programming!\");\nconsole.log(\"This is my first program\");\nconsole.log(\"I'm learning JavaScript\");",
+    "explanation": "แต่ละ console.log() จะแสดงผลในบรรทัดใหม่ เราสามารถใช้หลายครั้งในโปรแกรมเดียวได้ โปรแกรมจะทำงานจากบนลงล่างตามลำดับ",
+    "keyPoints": [
+      "console.log() แต่ละครั้งคือบรรทัดใหม่",
+      "โปรแกรมทำงานตามลำดับ",
+      "สามารถใช้หลายคำสั่งได้"
+    ]
+  },
+  "validation": {
+    "testCases": [
+      {
+        "input": "",
+        "expectedOutput": "Welcome to Programming!\nThis is my first program\nI'm learning JavaScript",
+        "description": "แสดงข้อความ 3 บรรทัดตามลำดับที่กำหนด"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "mistake": "ใช้ console.log() เพียงครั้งเดียว",
+        "hint": "ต้องใช้ console.log() แยกกันสำหรับแต่ละบรรทัด"
+      },
+      {
+        "mistake": "ลืม semicolon",
+        "hint": "อย่าลืมใส่ semicolon หลังแต่ละคำสั่ง"
+      }
+    ]
+  },
+  "metadata": {
+    "createdDate": "2025-01-21",
+    "lastUpdated": "2025-01-21",
+    "tags": ["multiple-lines", "console", "sequential"],
+    "relatedConcepts": ["sequential-execution", "multiple-outputs", "program-flow"],
+    "nextExercises": ["ep01-ex04"]
+  }
+}
