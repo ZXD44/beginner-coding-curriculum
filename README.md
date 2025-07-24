@@ -1,1 +1,0 @@
-# beginner-coding-curriculum
