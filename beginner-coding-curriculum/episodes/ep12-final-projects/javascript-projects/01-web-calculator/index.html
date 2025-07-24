@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Calculator - เครื่องคิดเลขบนเว็บ</title>
+    <meta name="description" content="เครื่องคิดเลขออนไลน์ที่ใช้งานง่าย พร้อมฟีเจอร์ครบครัน">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="calculator-header">
+            <h1><i class="fas fa-calculator"></i> Web Calculator</h1>
+            <p>เครื่องคิดเลขออนไลน์</p>
+        </header>
+
+        <!-- Main Calculator -->
+        <main class="calculator-main">
+            <!-- Calculator Display -->
+            <div class="calculator">
+                <div class="display-section">
+                    <div class="history-display" id="historyDisplay"></div>
+                    <div class="main-display" id="mainDisplay">0</div>
+                </div>
+
+                <!-- Calculator Buttons -->
+                <div class="buttons-grid">
+                    <!-- Row 1: Memory and Clear -->
+                    <button class="btn btn-secondary" onclick="clearAll()">C</button>
+                    <button class="btn btn-secondary" onclick="clearEntry()">CE</button>
+                    <button class="btn btn-secondary" onclick="deleteLast()">⌫</button>
+                    <button class="btn btn-operator" onclick="inputOperator('/')">÷</button>
+
+                    <!-- Row 2: Numbers 7-9 and multiply -->
+                    <button class="btn btn-number" onclick="inputNumber('7')">7</button>
+                    <button class="btn btn-number" onclick="inputNumber('8')">8</button>
+                    <button class="btn btn-number" onclick="inputNumber('9')">9</button>
+                    <button class="btn btn-operator" onclick="inputOperator('*')">×</button>
+
+                    <!-- Row 3: Numbers 4-6 and subtract -->
+                    <button class="btn btn-number" onclick="inputNumber('4')">4</button>
+                    <button class="btn btn-number" onclick="inputNumber('5')">5</button>
+                    <button class="btn btn-number" onclick="inputNumber('6')">6</button>
+                    <button class="btn btn-operator" onclick="inputOperator('-')">-</button>
+
+                    <!-- Row 4: Numbers 1-3 and add -->
+                    <button class="btn btn-number" onclick="inputNumber('1')">1</button>
+                    <button class="btn btn-number" onclick="inputNumber('2')">2</button>
+                    <button class="btn btn-number" onclick="inputNumber('3')">3</button>
+                    <button class="btn btn-operator" onclick="inputOperator('+')">+</button>
+
+                    <!-- Row 5: Special functions and 0 -->
+                    <button class="btn btn-secondary" onclick="toggleSign()">±</button>
+                    <button class="btn btn-number" onclick="inputNumber('0')">0</button>
+                    <button class="btn btn-secondary" onclick="inputDecimal()">.</button>
+                    <button class="btn btn-equals" onclick="calculate()">=</button>
+
+                    <!-- Row 6: Advanced functions -->
+                    <button class="btn btn-function" onclick="percentage()">%</button>
+                    <button class="btn btn-function" onclick="square()">x²</button>
+                    <button class="btn btn-function" onclick="squareRoot()">√</button>
+                    <button class="btn btn-function" onclick="reciprocal()">1/x</button>
+                </div>
+            </div>
+
+            <!-- History Panel -->
+            <div class="history-panel" id="historyPanel">
+                <div class="history-header">
+                    <h3><i class="fas fa-history"></i> ประวัติการคำนวณ</h3>
+                    <button class="btn-clear-history" onclick="clearHistory()">
+                        <i class="fas fa-trash"></i> ล้างประวัติ
+                    </button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <p class="no-history">ยังไม่มีประวัติการคำนวณ</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="calculator-footer">
+            <p>สร้างด้วย ❤️ สำหรับหลักสูตรการเรียนเขียนโค้ด</p>
+            <div class="keyboard-info">
+                <small>
+                    <i class="fas fa-keyboard"></i> 
+                    รองรับการใช้งานด้วยคีย์บอร์ด: ตัวเลข, +, -, *, /, Enter, Escape
+                </small>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal" id="errorModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> ข้อผิดพลาด</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="errorMessage">เกิดข้อผิดพลาดในการคำนวณ</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal()">ตกลง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/calculator.js"></script>
+    <script src="js/display.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/keyboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+downloader:
+  max_workers: 3
+  timeout: 30s
+  retry_count: 3
+  retry_delay: 5s
+  output_dir: "./downloads"
+  resume_enabled: true
+  chunk_size: 1048576  # 1MB chunks
+  
+logging:
+  level: "info"
+  file: "downloader.log"
+  max_size: 10  # MB
+  max_backups: 3
+  max_age: 28   # days
+  
+progress:
+  update_interval: 1s
+  show_speed: true
+  show_eta: true
+  
+network:
+  user_agent: "Concurrent-Downloader/1.0"
+  max_redirects: 10
+  keep_alive: true

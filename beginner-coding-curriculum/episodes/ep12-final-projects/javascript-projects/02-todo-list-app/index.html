@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List App - แอปจัดการงาน</title>
+    <meta name="description" content="แอปพลิเคชันจัดการงานที่ใช้งานง่าย พร้อมฟีเจอร์ครบครัน">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1><i class="fas fa-tasks"></i> Todo List</h1>
+                    <p class="header-subtitle">จัดการงานของคุณอย่างมีประสิทธิภาพ</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn-icon" id="themeToggle" title="เปลี่ยน Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="btn-icon" id="statsToggle" title="แสดงสถิติ">
+                        <i class="fas fa-chart-bar"></i>
+                    </button>
+                    <button class="btn-icon" id="settingsToggle" title="ตั้งค่า">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-filter"></i> กรองงาน</h3>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">
+                            <i class="fas fa-list"></i> ทั้งหมด
+                            <span class="count" id="allCount">0</span>
+                        </button>
+                        <button class="filter-btn" data-filter="pending">
+                            <i class="fas fa-clock"></i> ยังไม่เสร็จ
+                            <span class="count" id="pendingCount">0</span>
+                        </button>
+                        <button class="filter-btn" data-filter="completed">
+                            <i class="fas fa-check"></i> เสร็จแล้ว
+                            <span class="count" id="completedCount">0</span>
+                        </button>
+                        <button class="filter-btn" data-filter="overdue">
+                            <i class="fas fa-exclamation-triangle"></i> เกินกำหนด
+                            <span class="count" id="overdueCount">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-tags"></i> หมวดหมู่</h3>
+                    <div class="category-list" id="categoryList">
+                        <!-- Categories will be populated by JavaScript -->
+                    </div>
+                    <button class="btn-add-category" id="addCategoryBtn">
+                        <i class="fas fa-plus"></i> เพิ่มหมวดหมู่
+                    </button>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-sort"></i> เรียงลำดับ</h3>
+                    <select class="sort-select" id="sortSelect">
+                        <option value="created-desc">วันที่สร้าง (ใหม่ล่าสุด)</option>
+                        <option value="created-asc">วันที่สร้าง (เก่าสุด)</option>
+                        <option value="due-asc">วันครบกำหนด (เร็วสุด)</option>
+                        <option value="due-desc">วันครบกำหนด (ช้าสุด)</option>
+                        <option value="priority-desc">ความสำคัญ (สูงสุด)</option>
+                        <option value="title-asc">ชื่องาน (A-Z)</option>
+                    </select>
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Add Todo Form -->
+                <div class="add-todo-section">
+                    <form class="add-todo-form" id="addTodoForm">
+                        <div class="form-row">
+                            <div class="input-group flex-1">
+                                <input 
+                                    type="text" 
+                                    id="todoTitle" 
+                                    placeholder="เพิ่มงานใหม่..." 
+                                    required
+                                    maxlength="100"
+                                >
+                                <button type="submit" class="btn-add">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row advanced-options" id="advancedOptions">
+                            <div class="input-group">
+                                <label for="todoDescription">รายละเอียด</label>
+                                <textarea 
+                                    id="todoDescription" 
+                                    placeholder="รายละเอียดงาน (ไม่บังคับ)"
+                                    maxlength="500"
+                                ></textarea>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="input-group">
+                                    <label for="todoCategory">หมวดหมู่</label>
+                                    <select id="todoCategory">
+                                        <option value="">เลือกหมวดหมู่</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label for="todoPriority">ความสำคัญ</label>
+                                    <select id="todoPriority">
+                                        <option value="low">ต่ำ</option>
+                                        <option value="medium" selected>กลาง</option>
+                                        <option value="high">สูง</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label for="todoDueDate">วันครบกำหนด</label>
+                                    <input type="date" id="todoDueDate">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="btn-toggle-advanced" id="toggleAdvanced">
+                            <i class="fas fa-chevron-down"></i> ตัวเลือกเพิ่มเติม
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-section">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="ค้นหางาน..."
+                        >
+                        <button class="btn-clear-search" id="clearSearch">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Todo List -->
+                <div class="todo-list-section">
+                    <div class="todo-list-header">
+                        <h2 id="listTitle">งานทั้งหมด</h2>
+                        <div class="list-actions">
+                            <button class="btn-secondary" id="selectAllBtn">
+                                <i class="fas fa-check-square"></i> เลือกทั้งหมด
+                            </button>
+                            <button class="btn-danger" id="deleteSelectedBtn" disabled>
+                                <i class="fas fa-trash"></i> ลบที่เลือก
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="todo-list" id="todoList">
+                        <!-- Todo items will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h3>ยังไม่มีงานในรายการ</h3>
+                        <p>เริ่มต้นด้วยการเพิ่มงานใหม่ด้านบน</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Stats Modal -->
+        <div class="modal" id="statsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-chart-bar"></i> สถิติงาน</h3>
+                    <button class="modal-close" onclick="closeModal('statsModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalTodos">0</div>
+                            <div class="stat-label">งานทั้งหมด</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="completedTodos">0</div>
+                            <div class="stat-label">งานที่เสร็จ</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="pendingTodos">0</div>
+                            <div class="stat-label">งานที่ค้าง</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="completionRate">0%</div>
+                            <div class="stat-label">อัตราความสำเร็จ</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <h4>ความคืบหน้าวันนี้</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p id="progressText">0 จาก 0 งานเสร็จแล้ว</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-cog"></i> ตั้งค่า</h3>
+                    <button class="modal-close" onclick="closeModal('settingsModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="settings-section">
+                        <h4>การแสดงผล</h4>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="showCompletedTodos" checked>
+                                แสดงงานที่เสร็จแล้ว
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="autoDeleteCompleted">
+                                ลบงานที่เสร็จแล้วอัตโนมัติ (หลัง 7 วัน)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h4>การแจ้งเตือน</h4>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="enableNotifications">
+                                เปิดการแจ้งเตือน
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="dueDateReminders">
+                                แจ้งเตือนวันครบกำหนด
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h4>ข้อมูล</h4>
+                        <div class="setting-actions">
+                            <button class="btn-secondary" id="exportDataBtn">
+                                <i class="fas fa-download"></i> ส่งออกข้อมูล
+                            </button>
+                            <button class="btn-secondary" id="importDataBtn">
+                                <i class="fas fa-upload"></i> นำเข้าข้อมูล
+                            </button>
+                            <input type="file" id="importFileInput" accept=".json" style="display: none;">
+                        </div>
+                        <div class="setting-actions">
+                            <button class="btn-danger" id="clearAllDataBtn">
+                                <i class="fas fa-trash"></i> ล้างข้อมูลทั้งหมด
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Todo Modal -->
+        <div class="modal" id="editTodoModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-edit"></i> แก้ไขงาน</h3>
+                    <button class="modal-close" onclick="closeModal('editTodoModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="editTodoForm">
+                        <div class="input-group">
+                            <label for="editTodoTitle">ชื่องาน</label>
+                            <input type="text" id="editTodoTitle" required maxlength="100">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="editTodoDescription">รายละเอียด</label>
+                            <textarea id="editTodoDescription" maxlength="500"></textarea>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="editTodoCategory">หมวดหมู่</label>
+                                <select id="editTodoCategory">
+                                    <option value="">เลือกหมวดหมู่</option>
+                                </select>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="editTodoPriority">ความสำคัญ</label>
+                                <select id="editTodoPriority">
+                                    <option value="low">ต่ำ</option>
+                                    <option value="medium">กลาง</option>
+                                    <option value="high">สูง</option>
+                                </select>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="editTodoDueDate">วันครบกำหนด</label>
+                                <input type="date" id="editTodoDueDate">
+                            </div>
+                        </div>
+                        
+                        <div class="modal-actions">
+                            <button type="button" class="btn-secondary" onclick="closeModal('editTodoModal')">
+                                ยกเลิก
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> บันทึก
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Category Modal -->
+        <div class="modal" id="addCategoryModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-plus"></i> เพิ่มหมวดหมู่ใหม่</h3>
+                    <button class="modal-close" onclick="closeModal('addCategoryModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="addCategoryForm">
+                        <div class="input-group">
+                            <label for="categoryName">ชื่อหมวดหมู่</label>
+                            <input type="text" id="categoryName" required maxlength="50">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="categoryColor">สี</label>
+                            <div class="color-picker">
+                                <input type="color" id="categoryColor" value="#3b82f6">
+                                <div class="color-presets">
+                                    <button type="button" class="color-preset" data-color="#3b82f6"></button>
+                                    <button type="button" class="color-preset" data-color="#10b981"></button>
+                                    <button type="button" class="color-preset" data-color="#f59e0b"></button>
+                                    <button type="button" class="color-preset" data-color="#ef4444"></button>
+                                    <button type="button" class="color-preset" data-color="#8b5cf6"></button>
+                                    <button type="button" class="color-preset" data-color="#06b6d4"></button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="modal-actions">
+                            <button type="button" class="btn-secondary" onclick="closeModal('addCategoryModal')">
+                                ยกเลิก
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-plus"></i> เพิ่ม
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- JavaScript Files -->
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
