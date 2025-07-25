@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Episode 6: Control Structures</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'slate-dark': '#0f172a', 'slate-light': '#334155',
+                        'emerald-soft': '#10b981', 'cyan-soft': '#06b6d4', 'cyan-bright': '#22d3ee',
+                        'purple-soft': '#8b5cf6', 'amber-soft': '#f59e0b',
+                        'gray-text': '#e2e8f0', 'gray-muted': '#94a3b8'
+                    },
+                    fontFamily: { 'kanit': ['Kanit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); font-family: 'Kanit', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #06b6d4, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-effect { backdrop-filter: blur(10px); background: rgba(30, 41, 59, 0.8); }
+    </style>
+</head>
+<body class="min-h-screen text-gray-text">
+    <div class="max-w-5xl mx-auto px-5 py-5">
+        <nav class="glass-effect border-2 border-cyan-soft rounded-2xl p-4 mb-5 flex justify-between items-center">
+            <a href="../../index.html" class="bg-cyan-soft text-slate-dark px-4 py-2 rounded-xl font-medium">🏠 หน้าหลัก</a>
+            <div class="text-center">
+                <span class="block text-sm text-gray-muted">Episode 6</span>
+                <span class="block font-semibold text-lg">Control Structures</span>
+            </div>
+            <a href="../ep07-functions/index.html" class="bg-purple-soft text-slate-dark px-4 py-2 rounded-xl font-medium">Episode 7 →</a>
+        </nav>
+
+        <div class="glass-effect border-2 border-cyan-soft rounded-2xl p-5 mb-6 text-center">
+            <div class="bg-slate-light rounded-full h-3 overflow-hidden mb-3">
+                <div class="bg-gradient-to-r from-cyan-soft to-purple-soft h-full rounded-full transition-all duration-500" id="episode-progress" style="width: 0%"></div>
+            </div>
+            <div class="text-cyan-bright font-semibold text-lg"><span id="progress-percentage">0%</span> เสร็จแล้ว</div>
+        </div>
+
+        <main class="glass-effect border-2 border-cyan-soft rounded-3xl p-8">
+            <header class="text-center mb-10 pb-5 border-b border-slate-light">
+                <h1 class="text-4xl font-bold gradient-text mb-3">🔄 Episode 6: Control Structures</h1>
+                <p class="text-xl text-gray-muted font-light">โครงสร้างควบคุม - if/else และ loops</p>
+            </header>
+
+            <section class="mb-10">
+                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-cyan-soft">🎯 จุดประสงค์การเรียนรู้</h2>
+                <ul class="space-y-4">
+                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-cyan-soft relative pl-12 text-gray-text">
+                        <div class="absolute left-4 top-4 text-xl">🎯</div>
+                        เข้าใจการใช้ if/else สำหรับการตัดสินใจ
+                    </li>
+                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-cyan-soft relative pl-12 text-gray-text">
+                        <div class="absolute left-4 top-4 text-xl">🎯</div>
+                        รู้จักกับ for loop สำหรับการวนซ้ำ
+                    </li>
+                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-cyan-soft relative pl-12 text-gray-text">
+                        <div class="absolute left-4 top-4 text-xl">🎯</div>
+                        เข้าใจ while loop และการใช้งาน
+                    </li>
+                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-cyan-soft relative pl-12 text-gray-text">
+                        <div class="absolute left-4 top-4 text-xl">🎯</div>
+                        สามารถควบคุมการทำงานของโปรแกรมได้
+                    </li>
+                </ul>
+            </section>
+
+            <section class="mb-10">
+                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-purple-soft">📚 ทฤษฎี: โครงสร้างควบคุม</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-effect border border-slate-light rounded-2xl p-6">
+                        <h3 class="text-xl font-semibold text-cyan-bright mb-4">❓ if/else Statement</h3>
+                        <p class="text-gray-text mb-3">ใช้สำหรับการตัดสินใจ</p>
+                        <div class="bg-slate-dark rounded-lg p-3 font-mono text-sm">
+                            <code class="text-cyan-bright">if (อายุ >= 18) {<br>&nbsp;&nbsp;console.log("เป็นผู้ใหญ่");<br>} else {<br>&nbsp;&nbsp;console.log("เป็นเด็ก");<br>}</code>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect border border-slate-light rounded-2xl p-6">
+                        <h3 class="text-xl font-semibold text-purple-soft mb-4">🔄 for Loop</h3>
+                        <p class="text-gray-text mb-3">ใช้สำหรับการวนซ้ำ</p>
+                        <div class="bg-slate-dark rounded-lg p-3 font-mono text-sm">
+                            <code class="text-purple-soft">for (let i = 1; i <= 5; i++) {<br>&nbsp;&nbsp;console.log("รอบที่ " + i);<br>}</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-10">
+                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-amber-soft">✏️ แบบฝึกหัด</h2>
+                
+                <div class="bg-cyan-soft/20 border border-cyan-soft rounded-2xl p-6">
+                    <h3 class="text-xl font-semibold text-cyan-bright mb-4">📝 แบบฝึกหัดที่ 1: if/else</h3>
+                    <p class="text-gray-text font-semibold mb-4"><strong>คำถาม:</strong> ถ้าคะแนน >= 50 จะแสดงข้อความอะไร?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center p-3 bg-slate-light/50 rounded-xl cursor-pointer">
+                            <input type="radio" name="q1" value="a" class="mr-3 accent-cyan-soft"> "ผ่าน"
+                        </label>
+                        <label class="flex items-center p-3 bg-slate-light/50 rounded-xl cursor-pointer">
+                            <input type="radio" name="q1" value="b" class="mr-3 accent-cyan-soft"> "ไม่ผ่าน"
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer('q1', 'a', 1)" class="mt-4 bg-cyan-soft text-slate-dark px-6 py-2 rounded-xl font-medium">ตรวจคำตอบ</button>
+                    <div id="result1" class="mt-3"></div>
+                </div>
+            </section>
+
+            <section class="mb-10">
+                <div class="bg-emerald-soft/20 border border-emerald-soft rounded-2xl p-6 text-center">
+                    <h3 class="text-2xl font-semibold text-emerald-bright mb-4">🚀 ขั้นตอนต่อไป:</h3>
+                    <p class="text-gray-text mb-6 text-lg">ใน Episode 7 เราจะเรียนรู้เรื่องฟังก์ชันและเมธอด</p>
+                    <a href="../ep07-functions/index.html" class="inline-block bg-gradient-to-r from-purple-soft to-cyan-soft text-slate-dark px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:-translate-y-1 shadow-lg">ไป Episode 7 →</a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        let correctAnswers = 0;
+        const totalQuestions = 1;
+
+        function checkAnswer(questionName, correctAnswer, questionNumber) {
+            const selected = document.querySelector(`input[name="${questionName}"]:checked`);
+            const resultDiv = document.getElementById(`result${questionNumber}`);
+            
+            if (!selected) {
+                resultDiv.innerHTML = '<span class="text-cyan-bright bg-cyan-soft/20 px-3 py-2 rounded-lg border border-cyan-soft">กรุณาเลือกคำตอบ</span>';
+                return;
+            }
+            
+            if (selected.value === correctAnswer) {
+                resultDiv.innerHTML = '<span class="text-emerald-bright bg-emerald-soft/20 px-3 py-2 rounded-lg border border-emerald-soft">✅ ถูกต้อง!</span>';
+                if (!resultDiv.classList.contains('answered-correct')) {
+                    correctAnswers++;
+                    resultDiv.classList.add('answered-correct');
+                    updateProgress();
+                }
+            } else {
+                resultDiv.innerHTML = '<span class="text-red-400 bg-red-500/20 px-3 py-2 rounded-lg border border-red-500">❌ ผิด ลองใหม่อีกครั้ง</span>';
+            }
+        }
+
+        function updateProgress() {
+            const progress = Math.round((correctAnswers / totalQuestions) * 100);
+            document.getElementById('episode-progress').style.width = progress + '%';
+            document.getElementById('progress-percentage').textContent = progress + '%';
+            localStorage.setItem('ep6-progress', progress);
+        }
+
+        window.addEventListener('load', function() {
+            const savedProgress = localStorage.getItem('ep6-progress');
+            if (savedProgress) {
+                document.getElementById('episode-progress').style.width = savedProgress + '%';
+                document.getElementById('progress-percentage').textContent = savedProgress + '%';
+            }
+        });
+    </script>
+</body>
+</html>

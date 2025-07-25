@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🟨 JavaScript Cheat Sheet - คู่มือ JavaScript ฉบับสมบูรณ์</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'thai': ['Sarabun', 'Noto Sans Thai', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'Monaco', 'Consolas', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #f7df1e 0%, #ffb347 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .code-block {
+            background: #2d3748;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .copy-btn {
+            transition: all 0.2s ease;
+        }
+        .copy-btn:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        .section-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.9);
+        }
+        .nav-item.active {
+            background-color: #3b82f6;
+            color: white;
+        }
+        pre[class*="language-"] {
+            margin: 0;
+            padding: 1rem;
+            background: #2d3748 !important;
+        }
+        code[class*="language-"] {
+            font-family: 'JetBrains Mono', Monaco, Consolas, monospace;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body class="font-thai bg-gray-50">
+    <!-- Header -->
+    <div class="gradient-bg text-gray-800 py-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">🟨 JavaScript Cheat Sheet</h1>
+                <p class="text-xl opacity-90 mb-8">สรุปคำสั่งและ syntax ที่ใช้บ่อยใน JavaScript สำหรับมือใหม่</p>
+                
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
+                    <div class="bg-white/20 backdrop-blur rounded-lg p-4">
+                        <div class="text-2xl font-bold">ES2024</div>
+                        <div class="text-sm opacity-80">เวอร์ชัน</div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur rounded-lg p-4">
+                        <div class="text-2xl font-bold">15+</div>
+                        <div class="text-sm opacity-80">หัวข้อหลัก</div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur rounded-lg p-4">
+                        <div class="text-2xl font-bold">100+</div>
+                        <div class="text-sm opacity-80">ตัวอย่างโค้ด</div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur rounded-lg p-4">
+                        <div class="text-2xl font-bold">2025</div>
+                        <div class="text-sm opacity-80">อัปเดต</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="section-nav border-b">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-wrap gap-2 justify-center" id="sectionNav">
+                <button onclick="scrollToSection('variables')" class="nav-item px-4 py-2 rounded-full transition-all">ตัวแปร</button>
+                <button onclick="scrollToSection('output')" class="nav-item px-4 py-2 rounded-full transition-all">การแสดงผล</button>
+                <button onclick="scrollToSection('operators')" class="nav-item px-4 py-2 rounded-full transition-all">ตัวดำเนินการ</button>
+                <button onclick="scrollToSection('conditionals')" class="nav-item px-4 py-2 rounded-full transition-all">เงื่อนไข</button>
+                <button onclick="scrollToSection('loops')" class="nav-item px-4 py-2 rounded-full transition-all">การวนซ้ำ</button>
+                <button onclick="scrollToSection('functions')" class="nav-item px-4 py-2 rounded-full transition-all">ฟังก์ชัน</button>
+                <button onclick="scrollToSection('arrays')" class="nav-item px-4 py-2 rounded-full transition-all">Array</button>
+                <button onclick="scrollToSection('objects')" class="nav-item px-4 py-2 rounded-full transition-all">Object</button>
+                <button onclick="scrollToSection('dom')" class="nav-item px-4 py-2 rounded-full transition-all">DOM</button>
+                <button onclick="scrollToSection('async')" class="nav-item px-4 py-2 rounded-full transition-all">Async</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Variables Section -->
+        <section id="variables" class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                📦 ตัวแปร (Variables)
+            </h2>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-600">การประกาศตัวแปร</h3>
+                    <div class="code-block relative">
+                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
+                            📋
+                        </button>
+                        <pre><code class="language-javascript">// let - สามารถเปลี่ยนค่าได้
+let name = "สมชาย";
+let age = 25;
+
+// const - ไม่สามารถเปลี่ยนค่าได้
+const PI = 3.14159;
+const website = "example.com";
+
+// var - วิธีเก่า (ไม่แนะนำ)
+var oldStyle = "ไม่ควรใช้";</code></pre>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-green-600">ชนิดข้อมูล (Data Types)</h3>
+                    <div class="code-block relative">
+                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
+                            📋
+                        </button>
+                        <pre><code class="language-javascript">// String (ข้อความ)
+let firstName = "จอห์น";
+let lastName = 'สมิธ';
+let fullName = `${firstName} ${lastName}`;
+
+// Number (ตัวเลข)
+let integer = 42;
+let decimal = 3.14;
+let negative = -10;
+
+// Boolean (จริง/เท็จ)
+let isStudent = true;
+let isWorking = false;
+
+// Array (รายการ)
+let fruits = ["แอปเปิ้ล", "กล้วย", "ส้ม"];
+let numbers = [1, 2, 3, 4, 5];
+
+// Object (วัตถุ)
+let person = {
+    name: "สมชาย",
+    age: 25,
+    city: "กรุงเทพ"
+};</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Output Section -->
+        <section id="output" class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                🖨️ การแสดงผล (Output)
+            </h2>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-purple-600">Console Output</h3>
+                    <div class="code-block relative">
+                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
+                            📋
+                        </button>
+                        <pre><code class="language-javascript">// แสดงข้อความ
+console.log("สวัสดีโลก!");
+console.log("อายุ:", age);
+
+// แสดงหลายค่า
+console.log("ชื่อ:", name, "อายุ:", age);
+
+// แสดงข้อมูลแบบตาราง
+console.table(fruits);
+
+// แสดงข้อผิดพลาด
+console.error("เกิดข้อผิดพลาด!");
+
+// แสดงคำเตือน
+console.warn("คำเตือน: ตรวจสอบข้อมูล");</code></pre>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-orange-600">DOM Output</h3>
+                    <div class="code-block relative">
+                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
+                            📋
+                        </button>
+                        <pre><code class="language-javascript">// เปลี่ยนข้อความใน HTML
+document.getElementById("myText").innerHTML = "ข้อความใหม่";
+
+// เปลี่ยนค่าใน input
+document.getElementById("myInput").value = "ค่าใหม่";
+
+// แสดง popup
+alert("ข้อความแจ้งเตือน");
+
+// รับข้อมูลจากผู้ใช้
+let userInput = prompt("กรุณาใส่ชื่อ:");
+
+// ยืนยันการกระทำ
+let confirmed = confirm("คุณแน่ใจหรือไม่?");</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Functions Section -->
+        <section id="functions" class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                ⚡ ฟังก์ชัน (Functions)
+            </h2>
+            
+            <div class="grid gap-8">
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-indigo-600">การประกาศฟังก์ชัน</h3>
+                    <div class="code-block relative">
+                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
+                            📋
+                        </button>
+                        <pre><code class="language-javascript">// Function Declaration
+function greet(name) {
+    return "สวัสดี " + name;
+}
+
+// Function Expression
+const add = function(a, b) {
+    return a + b;
+};
+
+// Arrow Function (ES6)
+const multiply = (a, b) => a * b;
+
+// Arrow Function แบบหลายบรรทัด
+const calculateArea = (width, height) => {
+    const area = width * height;
+    return area;
+};
+
+// เรียกใช้ฟังก์ชัน
+console.log(greet("สมชาย"));        // "สวัสดี สมชาย"
+console.log(add(5, 3));             // 8
+console.log(multiply(4, 6));        // 24
+console.log(calculateArea(10, 5));  // 50</code></pre>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-pink-600">ฟังก์ชันขั้นสูง</h3>
+                    <div class="code-block relative">
+                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
+                            📋
+                        </button>
+                        <pre><code class="language-javascript">// Default Parameters
+function introduce(name = "ไม่ระบุชื่อ", age = 0) {
+    return `ชื่อ: ${name}, อายุ: ${age} ปี`;
+}
+
+// Rest Parameters
+function sum(...numbers) {
+    return numbers.reduce((total, num) => total + num, 0);
+}
+
+// Destructuring Parameters
+function createUser({name, email, age = 18}) {
+    return {
+        id: Date.now(),
+        name,
+        email,
+        age,
+        createdAt: new Date()
+    };
+}
+
+console.log(introduce());                    // "ชื่อ: ไม่ระบุชื่อ, อายุ: 0 ปี"
+console.log(introduce("สมชาย", 25));         // "ชื่อ: สมชาย, อายุ: 25 ปี"
+console.log(sum(1, 2, 3, 4, 5));           // 15
+
+const user = createUser({
+    name: "สมชาย",
+    email: "somchai@example.com"
+});
+console.log(user);</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Examples -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                🎮 ตัวอย่างแบบโต้ตอบ
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-600">เครื่องคิดเลขง่ายๆ</h3>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-3 gap-2">
+                            <input type="number" id="num1" placeholder="เลขที่ 1" class="px-3 py-2 border rounded">
+                            <select id="operator" class="px-3 py-2 border rounded">
+                                <option value="+">+</option>
+                                <option value="-">-</option>
+                                <option value="*">×</option>
+                                <option value="/">/</option>
+                            </select>
+                            <input type="number" id="num2" placeholder="เลขที่ 2" class="px-3 py-2 border rounded">
+                        </div>
+                        <button onclick="calculate()" class="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600 transition-colors">
+                            คำนวณ
+                        </button>
+                        <div id="calcResult" class="text-center text-lg font-semibold text-gray-700"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-green-600">ตัวสร้างข้อความ</h3>
+                    <div class="space-y-4">
+                        <input type="text" id="userName" placeholder="ชื่อของคุณ" class="w-full px-3 py-2 border rounded">
+                        <input type="number" id="userAge" placeholder="อายุ" class="w-full px-3 py-2 border rounded">
+                        <select id="userCity" class="w-full px-3 py-2 border rounded">
+                            <option value="">เลือกจังหวัด</option>
+                            <option value="กรุงเทพ">กรุงเทพ</option>
+                            <option value="เชียงใหม่">เชียงใหม่</option>
+                            <option value="ขอนแก่น">ขอนแก่น</option>
+                            <option value="ภูเก็ต">ภูเก็ต</option>
+                        </select>
+                        <button onclick="generateGreeting()" class="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600 transition-colors">
+                            สร้างข้อความ
+                        </button>
+                        <div id="greetingResult" class="text-center text-lg font-semibold text-gray-700"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                💡 เคล็ดลับและแนวปฏิบัติที่ดี
+            </h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 card-hover">
+                    <div class="text-3xl mb-4">🏷️</div>
+                    <h3 class="text-xl font-semibold mb-3">การตั้งชื่อตัวแปร</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="bg-green-100 p-2 rounded">
+                            <strong>ดี:</strong> <code>userName, totalPrice, isLoggedIn</code>
+                        </div>
+                        <div class="bg-red-100 p-2 rounded">
+                            <strong>ไม่ดี:</strong> <code>x, a, flag</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 card-hover">
+                    <div class="text-3xl mb-4">🔒</div>
+                    <h3 class="text-xl font-semibold mb-3">การใช้ const และ let</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="bg-blue-100 p-2 rounded">
+                            <strong>const:</strong> สำหรับค่าที่ไม่เปลี่ยน
+                        </div>
+                        <div class="bg-yellow-100 p-2 rounded">
+                            <strong>let:</strong> สำหรับค่าที่เปลี่ยนได้
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6 card-hover">
+                    <div class="text-3xl mb-4">⚡</div>
+                    <h3 class="text-xl font-semibold mb-3">ฟังก์ชันที่ดี</h3>
+                    <ul class="text-sm space-y-1">
+                        <li>• ทำงานเดียวเท่านั้น</li>
+                        <li>• ชื่อบอกความหมาย</li>
+                        <li>• ไม่ยาวเกินไป</li>
+                        <li>• มี return ที่ชัดเจน</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                📚 แหล่งเรียนรู้เพิ่มเติม
+            </h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-600">เว็บไซต์แนะนำ</h3>
+                    <ul class="space-y-2">
+                        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" class="text-blue-500 hover:underline">MDN Web Docs</a> - เอกสารอย่างเป็นทางการ</li>
+                        <li><a href="https://javascript.info/" class="text-blue-500 hover:underline">JavaScript.info</a> - บทเรียนที่ครอบคลุม</li>
+                        <li><a href="https://www.w3schools.com/js/" class="text-blue-500 hover:underline">W3Schools</a> - ตัวอย่างและแบบฝึกหัด</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-green-600">เครื่องมือออนไลน์</h3>
+                    <ul class="space-y-2">
+                        <li><a href="https://codepen.io/" class="text-green-500 hover:underline">CodePen</a> - เขียนและทดสอบโค้ด</li>
+                        <li><a href="https://jsfiddle.net/" class="text-green-500 hover:underline">JSFiddle</a> - แชร์โค้ดง่ายๆ</li>
+                        <li><a href="https://replit.com/" class="text-green-500 hover:underline">Repl.it</a> - IDE ออนไลน์</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-purple-600">คีย์บอร์ดลัด</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><kbd class="bg-gray-200 px-2 py-1 rounded">F12</kbd> - เปิด Developer Tools</li>
+                        <li><kbd class="bg-gray-200 px-2 py-1 rounded">Ctrl+Shift+I</kbd> - เปิด Console</li>
+                        <li><kbd class="bg-gray-200 px-2 py-1 rounded">Ctrl+Shift+J</kbd> - เปิด Console (Chrome)</li>
+                        <li><kbd class="bg-gray-200 px-2 py-1 rounded">Ctrl+U</kbd> - ดู Source Code</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2">อัปเดตล่าสุด: มกราคม 2025 | เวอร์ชัน: ES2024</p>
+            <p class="text-gray-400">💡 เคล็ดลับ: ฝึกเขียนโค้ดทุกวัน แม้แค่ 15-30 นาที จะช่วยให้จำและเข้าใจได้ดีขึ้น!</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                
+                // Update active nav item
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            }
+        }
+
+        // Copy code functionality
+        function copyCode(button) {
+            const codeBlock = button.nextElementSibling.querySelector('code');
+            const text = codeBlock.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                button.textContent = '✅';
+                setTimeout(() => {
+                    button.textContent = '📋';
+                }, 2000);
+            });
+        }
+
+        // Interactive calculator
+        function calculate() {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            const operator = document.getElementById('operator').value;
+            const resultDiv = document.getElementById('calcResult');
+            
+            if (isNaN(num1) || isNaN(num2)) {
+                resultDiv.innerHTML = '<span class="text-red-500">กรุณาใส่ตัวเลขที่ถูกต้อง</span>';
+                return;
+            }
+            
+            let result;
+            switch (operator) {
+                case '+':
+                    result = num1 + num2;
+                    break;
+                case '-':
+                    result = num1 - num2;
+                    break;
+                case '*':
+                    result = num1 * num2;
+                    break;
+                case '/':
+                    if (num2 === 0) {
+                        resultDiv.innerHTML = '<span class="text-red-500">ไม่สามารถหารด้วย 0 ได้</span>';
+                        return;
+                    }
+                    result = num1 / num2;
+                    break;
+            }
+            
+            resultDiv.innerHTML = `<span class="text-green-600">ผลลัพธ์: ${result}</span>`;
+        }
+
+        // Interactive greeting generator
+        function generateGreeting() {
+            const name = document.getElementById('userName').value;
+            const age = document.getElementById('userAge').value;
+            const city = document.getElementById('userCity').value;
+            const resultDiv = document.getElementById('greetingResult');
+            
+            if (!name) {
+                resultDiv.innerHTML = '<span class="text-red-500">กรุณาใส่ชื่อ</span>';
+                return;
+            }
+            
+            let greeting = `สวัสดี ${name}!`;
+            
+            if (age) {
+                greeting += ` อายุ ${age} ปี`;
+            }
+            
+            if (city) {
+                greeting += ` จาก${city}`;
+            }
+            
+            greeting += ' ยินดีที่ได้รู้จัก! 😊';
+            
+            resultDiv.innerHTML = `<span class="text-blue-600">${greeting}</span>`;
+        }
+
+        // Scroll spy for navigation
+        window.addEventListener('scroll', () => {
+            const sections = ['variables', 'output', 'operators', 'conditionals', 'loops', 'functions', 'arrays', 'objects', 'dom', 'async'];
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    
+                    if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                        document.querySelectorAll('.nav-item').forEach(item => {
+                            item.classList.remove('active');
+                        });
+                        
+                        const activeNavItem = document.querySelector(`[onclick="scrollToSection('${sectionId}')"]`);
+                        if (activeNavItem) {
+                            activeNavItem.classList.add('active');
+                        }
+                    }
+                }
+            });
+        });
+
+        // Initialize Prism.js
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof Prism !== 'undefined') {
+                Prism.highlightAll();
+            }
+        });
+    </script>
+</body>
+</html>

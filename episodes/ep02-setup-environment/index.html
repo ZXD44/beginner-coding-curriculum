@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Episode 2: Setting Up Environment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'slate-dark': '#0f172a',
+                        'slate-medium': '#1e293b',
+                        'slate-light': '#334155',
+                        'emerald-soft': '#10b981',
+                        'emerald-bright': '#34d399',
+                        'cyan-soft': '#06b6d4',
+                        'cyan-bright': '#22d3ee',
+                        'purple-soft': '#8b5cf6',
+                        'purple-bright': '#a78bfa',
+                        'amber-soft': '#f59e0b',
+                        'amber-bright': '#fbbf24',
+                        'gray-text': '#e2e8f0',
+                        'gray-muted': '#94a3b8',
+                        'gray-subtle': '#64748b'
+                    },
+                    fontFamily: {
+                        'kanit': ['Kanit', 'sans-serif']
+                    },
+                    animation: {
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'float': 'float 3s ease-in-out infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(16, 185, 129, 0.3)' },
+                            '100%': { boxShadow: '0 0 30px rgba(16, 185, 129, 0.6)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        shimmer: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(100%)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            font-family: 'Kanit', sans-serif;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #10b981, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(30, 41, 59, 0.8);
+        }
+        .progress-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        .code-block {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+        }
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        .code-block code {
+            font-size: 0.9em;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-gray-text">
+    <div class="max-w-5xl mx-auto px-5 py-5">
+        <!-- Navigation -->
+        <nav class="glass-effect border-2 border-cyan-soft rounded-2xl p-4 mb-5 flex justify-between items-center">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-soft to-purple-soft rounded-t-2xl"></div>
+            <a href="../../index.html" class="bg-cyan-soft text-slate-dark px-4 py-2 rounded-xl font-medium hover:bg-cyan-bright transition-all duration-300 hover:-translate-y-0.5">🏠 หน้าหลัก</a>
+            <div class="text-center">
+                <span class="block text-sm text-gray-muted">Episode 2</span>
+                <span class="block font-semibold text-lg text-gray-text">Setting Up Environment</span>
+            </div>
+            <a href="../ep03-basic-concepts/index.html" class="bg-purple-soft text-slate-dark px-4 py-2 rounded-xl font-medium hover:bg-purple-bright transition-all duration-300 hover:-translate-y-0.5">Episode 3 →</a>
+        </nav>
+
+        <!-- Progress Bar -->
+        <div class="glass-effect border-2 border-cyan-soft rounded-2xl p-5 mb-6 text-center">
+            <div class="bg-slate-light rounded-full h-3 overflow-hidden mb-3 relative">
+                <div class="bg-gradient-to-r from-cyan-soft to-cyan-bright h-full rounded-full transition-all duration-500 progress-shimmer relative" id="episode-progress" style="width: 0%"></div>
+            </div>
+            <div class="text-cyan-bright font-semibold text-lg">
+                <span id="progress-percentage">0%</span> เสร็จแล้ว
+            </div>
+        </div>
+
+        <!-- Episode Content -->
+        <main class="glass-effect border-2 border-cyan-soft rounded-3xl p-8">
+            <header class="text-center mb-10 pb-5 border-b border-slate-light">
+                <h1 class="text-4xl font-bold gradient-text mb-3 animate-float">🛠️ Episode 2: Setting Up Environment</h1>
+                <p class="text-xl text-gray-muted font-light">ติดตั้งเครื่องมือที่จำเป็นสำหรับการเขียนโปรแกรม</p>
+            </header>
+
+            <!-- Learning Objectives -->
+            <section class="mb-10">
+                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-cyan-soft">🎯 จุดประสงค์การเรียนรู้</h2>
+                <ul class="space-y-4">
+                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-cyan-soft relative pl-12 text-gray-text">
+                        <div class="absolute left-4 top-4 text-xl">🎯</div>
+                        เข้าใจความสำคัญของการติดตั้งเครื่องมือ
+                    </li>
+                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-cyan-soft relative pl-12 text-gray-text">
+                        <div class="absolute left-4 top-4 text-xl">🎯</div>
+                        ติดตั้ง Code Editor (VS Code)
+                    </li>
+                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-cyan-soft relative pl-12 text-gray-text">
+                        <div class="absolute left-4 top-4 text-xl">🎯</div>
+                        ติดตั้ง JavaScript, Python และ Golang
+                    </li>
+                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-cyan-soft relative pl-12 text-gray-text">
+                        <div class="absolute left-4 top-4 text-xl">🎯</div>
+                        ทดสอบการติดตั้งให้ทำงานได้
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Theory Section -->
+            <section class="mb-10">
+                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-purple-soft">📚 ทฤษฎี: เครื่องมือที่จำเป็น</h2>
+                
+                <div class="glass-effect border border-slate-light rounded-2xl p-6 mb-6">
+                    <h3 class="text-2xl font-semibold text-gray-text mb-4 flex items-center gap-3">
+                        <span class="text-3xl">🤔</span> ทำไมต้องติดตั้งเครื่องมือ?
+                    </h3>
+                    <p class="text-gray-text mb-4 text-lg leading-relaxed">
+                        <strong>การเขียนโปรแกรม</strong> ต้องใช้เครื่องมือพิเศษ เหมือนกับการทำอาหารต้องมีมีด หม้อ กะทะ
+                    </p>
+                    
+                    <div class="bg-cyan-soft/20 border border-cyan-soft rounded-xl p-4 mt-4">
+                        <h4 class="text-lg font-semibold text-cyan-bright mb-3 flex items-center gap-2">
+                            <span class="text-2xl">🌟</span> ตัวอย่างในชีวิตจริง:
+                        </h4>
+                        <p class="text-gray-text mb-3">เหมือนกับการเปิดร้านอาหาร:</p>
+                        <ol class="list-decimal list-inside space-y-2 text-gray-text ml-4">
+                            <li>ต้องมีครัว (Code Editor)</li>
+                            <li>ต้องมีเครื่องมือทำอาหาร (Programming Languages)</li>
+                            <li>ต้องทดสอบว่าอาหารอร่อยไหม (Test Code)</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="glass-effect border border-slate-light rounded-2xl p-6 mb-6">
+                    <h3 class="text-2xl font-semibold text-gray-text mb-6 flex items-center gap-3">
+                        <span class="text-3xl">💻</span> เครื่องมือที่เราจะติดตั้ง
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-slate-light/50 rounded-xl p-6 border border-emerald-soft hover:border-emerald-bright transition-all duration-300">
+                            <div class="text-4xl mb-4">📝</div>
+                            <h4 class="text-xl font-semibold text-gray-text mb-2">VS Code</h4>
+                            <p class="text-gray-muted text-sm mb-2"><strong>ใช้สำหรับ:</strong> เขียนโค้ด</p>
+                            <p class="text-gray-muted text-sm"><strong>ดีเพราะ:</strong> ฟรี ใช้ง่าย มี Extension เยอะ</p>
+                        </div>
+                        
+                        <div class="bg-slate-light/50 rounded-xl p-6 border border-amber-soft hover:border-amber-bright transition-all duration-300">
+                            <div class="text-4xl mb-4">🟨</div>
+                            <h4 class="text-xl font-semibold text-gray-text mb-2">Node.js</h4>
+                            <p class="text-gray-muted text-sm mb-2"><strong>ใช้สำหรับ:</strong> รัน JavaScript</p>
+                            <p class="text-gray-muted text-sm"><strong>ดีเพราะ:</strong> ติดตั้งง่าย ใช้ได้ทันที</p>
+                        </div>
+                        
+                        <div class="bg-slate-light/50 rounded-xl p-6 border border-emerald-soft hover:border-emerald-bright transition-all duration-300">
+                            <div class="text-4xl mb-4">🐍</div>
+                            <h4 class="text-xl font-semibold text-gray-text mb-2">Python</h4>
+                            <p class="text-gray-muted text-sm mb-2"><strong>ใช้สำหรับ:</strong> รัน Python</p>
+                            <p class="text-gray-muted text-sm"><strong>ดีเพราะ:</strong> ง่าย เหมาะมือใหม่</p>
+                        </div>
+                        
+                        <div class="bg-slate-light/50 rounded-xl p-6 border border-cyan-soft hover:border-cyan-bright transition-all duration-300">
+                            <div class="text-4xl mb-4">🐹</div>
+                            <h4 class="text-xl font-semibold text-gray-text mb-2">Golang</h4>
+                            <p class="text-gray-muted text-sm mb-2"><strong>ใช้สำหรับ:</strong> รัน Go</p>
+                            <p class="text-gray-muted text-sm"><strong>ดีเพราะ:</strong> เร็ว เสถียร</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-effect border border-slate-light rounded-2xl p-6">
+                    <h3 class="text-2xl font-semibold text-gray-text mb-6 flex items-center gap-3">
+                        <span class="text-3xl">🔧</span> ขั้นตอนการติดตั้ง
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-slate-light/50 rounded-xl p-4 text-center border border-emerald-soft">
+                            <h4 class="text-lg font-semibold text-emerald-bright mb-2">ขั้นตอนที่ 1</h4>
+                            <p class="text-gray-text text-sm">ติดตั้ง VS Code</p>
+                        </div>
+                        
+                        <div class="bg-slate-light/50 rounded-xl p-4 text-center border border-cyan-soft">
+                            <h4 class="text-lg font-semibold text-cyan-bright mb-2">ขั้นตอนที่ 2</h4>
+                            <p class="text-gray-text text-sm">ติดตั้งภาษาโปรแกรม</p>
+                        </div>
+                        
+                        <div class="bg-slate-light/50 rounded-xl p-4 text-center border border-purple-soft">
+                            <h4 class="text-lg font-semibold text-purple-bright mb-2">ขั้นตอนที่ 3</h4>
+                            <p class="text-gray-text text-sm">ทดสอบการทำงาน</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Examples -->
+            <section class="mb-10">
+                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-amber-soft">💡 วิธีการติดตั้ง</h2>
+                
+                <div class="flex gap-3 mb-6">
+                    <button class="tab-btn bg-emerald-soft text-slate-dark px-6 py-3 rounded-xl font-medium hover:bg-emerald-bright transition-all duration-300 active" onclick="showExample('windows')">Windows</button>
+                    <button class="tab-btn bg-slate-light text-gray-text px-6 py-3 rounded-xl font-medium hover:bg-emerald-soft hover:text-slate-dark transition-all duration-300" onclick="showExample('macos')">macOS</button>
+                    <button class="tab-btn bg-slate-light text-gray-text px-6 py-3 rounded-xl font-medium hover:bg-cyan-soft hover:text-slate-dark transition-all duration-300" onclick="showExample('linux')">Linux</button>
+                </div>
+
+                <div id="windows-example" class="example-content">
+                    <h3 class="text-2xl font-semibold text-gray-text mb-4 flex items-center gap-3">
+                        <span class="text-3xl">🪟</span> Windows: การติดตั้ง
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="glass-effect border border-slate-light rounded-xl p-6">
+                            <h4 class="text-xl font-semibold text-emerald-bright mb-4">1. ติดตั้ง VS Code</h4>
+                            <div class="code-block rounded-xl p-4 font-mono text-sm mb-4">
+                                <pre><code>1. ไปที่ https://code.visualstudio.com/
+2. คลิก "Download for Windows"
+3. รันไฟล์ที่ดาวน์โหลดมา
+4. กด Next ไปเรื่อยๆ จนเสร็จ</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="glass-effect border border-slate-light rounded-xl p-6">
+                            <h4 class="text-xl font-semibold text-amber-bright mb-4">2. ติดตั้ง Node.js (JavaScript)</h4>
+                            <div class="code-block rounded-xl p-4 font-mono text-sm mb-4">
+                                <pre><code>1. ไปที่ https://nodejs.org/
+2. คลิก "LTS" (แนะนำ)
+3. รันไฟล์ที่ดาวน์โหลดมา
+4. กด Next ไปเรื่อยๆ จนเสร็จ</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="glass-effect border border-slate-light rounded-xl p-6">
+                            <h4 class="text-xl font-semibold text-emerald-bright mb-4">3. ติดตั้ง Python</h4>
+                            <div class="code-block rounded-xl p-4 font-mono text-sm mb-4">
+                                <pre><code>1. ไปที่ https://python.org/
+2. คลิก "Downloads" → "Python 3.x.x"
+3. รันไฟล์ที่ดาวน์โหลดมา
+4. ✅ เช็ค "Add Python to PATH"
+5. คลิก "Install Now"</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="glass-effect border border-slate-light rounded-xl p-6">
+                            <h4 class="text-xl font-semibold text-cyan-bright mb-4">4. ติดตั้ง Golang</h4>
+                            <div class="code-block rounded-xl p-4 font-mono text-sm mb-4">
+                                <pre><code>1. ไปที่ https://golang.org/
+2. คลิก "Download" → "Windows"
+3. รันไฟล์ที่ดาวน์โหลดมา
+4. กด Next ไปเรื่อยๆ จนเสร็จ</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="macos-example" class="example-content hidden">
+                    <h3 class="text-2xl font-semibold text-gray-text mb-4 flex items-center gap-3">
+                        <span class="text-3xl">🍎</span> macOS: การติดตั้ง
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="glass-effect border border-slate-light rounded-xl p-6">
+                            <h4 class="text-xl font-semibold text-emerald-bright mb-4">1. ติดตั้ง VS Code</h4>
+                            <div class="code-block rounded-xl p-4 font-mono text-sm mb-4">
+                                <pre><code>1. ไปที่ https://code.visualstudio.com/
+2. คลิก "Download for Mac"
+3. เปิดไฟล์ .zip ที่ดาวน์โหลดมา
+4. ลาก VS Code ไปที่ Applications</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="glass-effect border border-slate-light rounded-xl p-6">
+                            <h4 class="text-xl font-semibold text-amber-bright mb-4">2. ติดตั้ง Node.js (JavaScript)</h4>
+                            <div class="code-block rounded-xl p-4 font-mono text-sm mb-4">
+                                <pre><code>1. ไปที่ https://nodejs.org/
+2. คลิก "LTS" (แนะนำ)
+3. เปิดไฟล์ .pkg ที่ดาวน์โหลดมา
+4. ทำตามขั้นตอนการติดตั้ง</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="glass-effect border border-slate-light rounded-xl p-6">
+                            <h4 class="text-xl font-semibold text-emerald-bright mb-4">3. ติดตั้ง Python</h4>
+                            <div class="code-block rounded-xl p-4 font-mono text-sm mb-4">
+                                <pre><code>1. ไปที่ https://python.org/
+2. คลิก "Downloads" → "Python 3.x.x"
+3. เปิดไฟล์ .pkg ที่ดาวน์โหลดมา
+4. ทำตามขั้นตอนการติดตั้ง</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="glass-effect border border-slate-light rounded-xl p-6">
+                            <h4 class="text-xl font-semibold text-cyan-bright mb-4">4. ติดตั้ง Golang</h4>
+                            <div class="code-block rounded-xl p-4 font-mono text-sm mb-4">
+                                <pre><code>1. ไปที่ https://golang.org/
+2. คลิก "Download" → "macOS"
+3. เปิดไฟล์ .pkg ที่ดาวน์โหลดมา
+4. ทำตามขั้นตอนการติดตั้ง</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="linux-example" class="example-content hidden">
+                    <h3 class="text-2xl font-semibold text-gray-text mb-4 flex items-center gap-3">
+                        <span class="text-3xl">🐧</span> Linux: การติดตั้ง
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="glass-effect border border-slate-light rounded-xl p-6">
+                            <h4 class="text-xl font-semibold text-emerald-bright mb-4">1. ติดตั้ง VS Code</h4>
+                            <div class="code-block rounded-xl p-4 font-mono text-sm mb-4">
+                                <pre><code># Ubuntu/Debian
+sudo apt update
+sudo apt install code
+
+# หรือดาวน์โหลดจาก
+# https://code.visualstudio.com/</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="glass-effect border border-slate-light rounded-xl p-6">
+                            <h4 class="text-xl font-semibold text-amber-bright mb-4">2. ติดตั้ง Node.js (JavaScript)</h4>
+                            <div class="code-block rounded-xl p-4 font-mono text-sm mb-4">
+                                <pre><code># Ubuntu/Debian
+sudo apt update
+sudo apt install nodejs npm
+
+# ตรวจสอบ
+node --version
+npm --version</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="glass-effect border border-slate-light rounded-xl p-6">
+                            <h4 class="text-xl font-semibold text-emerald-bright mb-4">3. ติดตั้ง Python</h4>
+                            <div class="code-block rounded-xl p-4 font-mono text-sm mb-4">
+                                <pre><code># Ubuntu/Debian
+sudo apt update
+sudo apt install python3 python3-pip
+
+# ตรวจสอบ
+python3 --version
+pip3 --version</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="glass-effect border border-slate-light rounded-xl p-6">
+                            <h4 class="text-xl font-semibold text-cyan-bright mb-4">4. ติดตั้ง Golang</h4>
+                            <div class="code-block rounded-xl p-4 font-mono text-sm mb-4">
+                                <pre><code># Ubuntu/Debian
+sudo apt update
+sudo apt install golang-go
+
+# ตรวจสอบ
+go version</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exercises -->
+            <section class="mb-10">
+                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-purple-soft">✏️ แบบฝึกหัด</h2>
+                
+                <div class="space-y-6">
+                    <div class="bg-cyan-soft/20 border border-cyan-soft rounded-2xl p-6">
+                        <h3 class="text-xl font-semibold text-cyan-bright mb-4">📝 แบบฝึกหัดที่ 1: ความเข้าใจพื้นฐาน</h3>
+                        <div class="mb-4">
+                            <p class="text-gray-text font-semibold mb-4"><strong>คำถาม:</strong> เครื่องมือไหนที่ใช้สำหรับเขียนโค้ด?</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center p-3 bg-slate-light/50 rounded-xl cursor-pointer hover:bg-slate-light transition-all duration-300 border border-slate-light hover:border-cyan-soft">
+                                    <input type="radio" name="q1" value="a" class="mr-3 accent-cyan-soft"> Microsoft Word
+                                </label>
+                                <label class="flex items-center p-3 bg-slate-light/50 rounded-xl cursor-pointer hover:bg-slate-light transition-all duration-300 border border-slate-light hover:border-cyan-soft">
+                                    <input type="radio" name="q1" value="b" class="mr-3 accent-cyan-soft"> VS Code
+                                </label>
+                                <label class="flex items-center p-3 bg-slate-light/50 rounded-xl cursor-pointer hover:bg-slate-light transition-all duration-300 border border-slate-light hover:border-cyan-soft">
+                                    <input type="radio" name="q1" value="c" class="mr-3 accent-cyan-soft"> Notepad
+                                </label>
+                            </div>
+                            <button onclick="checkAnswer('q1', 'b', 1)" class="mt-4 bg-cyan-soft text-slate-dark px-6 py-2 rounded-xl font-medium hover:bg-cyan-bright transition-all duration-300 hover:-translate-y-0.5">ตรวจคำตอบ</button>
+                            <div id="result1" class="mt-3"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-soft/20 border border-emerald-soft rounded-2xl p-6">
+                        <h3 class="text-xl font-semibold text-emerald-bright mb-4">📝 แบบฝึกหัดที่ 2: การติดตั้ง</h3>
+                        <div class="mb-4">
+                            <p class="text-gray-text font-semibold mb-4"><strong>คำถาม:</strong> สิ่งไหนที่ต้องติดตั้งเพื่อรัน JavaScript?</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center p-3 bg-slate-light/50 rounded-xl cursor-pointer hover:bg-slate-light transition-all duration-300 border border-slate-light hover:border-emerald-soft">
+                                    <input type="radio" name="q2" value="a" class="mr-3 accent-emerald-soft"> Node.js
+                                </label>
+                                <label class="flex items-center p-3 bg-slate-light/50 rounded-xl cursor-pointer hover:bg-slate-light transition-all duration-300 border border-slate-light hover:border-emerald-soft">
+                                    <input type="radio" name="q2" value="b" class="mr-3 accent-emerald-soft"> Python
+                                </label>
+                                <label class="flex items-center p-3 bg-slate-light/50 rounded-xl cursor-pointer hover:bg-slate-light transition-all duration-300 border border-slate-light hover:border-emerald-soft">
+                                    <input type="radio" name="q2" value="c" class="mr-3 accent-emerald-soft"> Golang
+                                </label>
+                            </div>
+                            <button onclick="checkAnswer('q2', 'a', 2)" class="mt-4 bg-emerald-soft text-slate-dark px-6 py-2 rounded-xl font-medium hover:bg-emerald-bright transition-all duration-300 hover:-translate-y-0.5">ตรวจคำตอบ</button>
+                            <div id="result2" class="mt-3"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-purple-soft/20 border border-purple-soft rounded-2xl p-6">
+                        <h3 class="text-xl font-semibold text-purple-bright mb-4">📝 แบบฝึกหัดที่ 3: การทดสอบ</h3>
+                        <div class="mb-4">
+                            <p class="text-gray-text font-semibold mb-4"><strong>โจทย์:</strong> เปิด Terminal/Command Prompt แล้วพิมพ์คำสั่งเพื่อตรวจสอบ Node.js</p>
+                            <textarea id="code-input" placeholder="พิมพ์คำสั่งที่นี่..." class="w-full h-20 bg-slate-dark border border-slate-light rounded-xl p-3 text-gray-text font-mono resize-none focus:border-purple-soft focus:outline-none transition-all duration-300"></textarea>
+                            <button onclick="checkCommand()" class="mt-4 bg-purple-soft text-slate-dark px-6 py-2 rounded-xl font-medium hover:bg-purple-bright transition-all duration-300 hover:-translate-y-0.5">ตรวจคำตอบ</button>
+                            <div id="result3" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Summary -->
+            <section class="mb-10">
+                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-emerald-soft">📋 สรุป Episode 2</h2>
+                <div class="bg-emerald-soft/20 border border-emerald-soft rounded-2xl p-6 mb-6">
+                    <h3 class="text-2xl font-semibold text-emerald-bright mb-4">🎉 ยินดีด้วย! คุณได้เรียนรู้:</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-3 text-gray-text">
+                            <span class="text-emerald-bright">✅</span> ความสำคัญของการติดตั้งเครื่องมือ
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-text">
+                            <span class="text-emerald-bright">✅</span> วิธีติดตั้ง VS Code
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-text">
+                            <span class="text-emerald-bright">✅</span> วิธีติดตั้ง Node.js, Python, Golang
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-text">
+                            <span class="text-emerald-bright">✅</span> วิธีทดสอบการติดตั้ง
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-text">
+                            <span class="text-emerald-bright">✅</span> เตรียมพร้อมสำหรับการเขียนโค้ด
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-purple-soft/20 border border-purple-soft rounded-2xl p-6 text-center">
+                    <h3 class="text-2xl font-semibold text-purple-bright mb-4">🚀 ขั้นตอนต่อไป:</h3>
+                    <p class="text-gray-text mb-6 text-lg">ใน Episode 3 เราจะเรียนรู้แนวคิดพื้นฐานของการเขียนโปรแกรม</p>
+                    <a href="../ep03-basic-concepts/index.html" class="inline-block bg-gradient-to-r from-purple-soft to-purple-bright text-slate-dark px-8 py-4 rounded-full font-semibold text-lg hover:from-purple-bright hover:to-purple-soft transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-purple-soft/40">ไป Episode 3 →</a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Episode-specific JavaScript
+        let correctAnswers = 0;
+        const totalQuestions = 3;
+
+        function showExample(os) {
+            // Hide all examples
+            document.querySelectorAll('.example-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Remove active from all tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-soft', 'bg-cyan-soft', 'bg-purple-soft');
+                btn.classList.add('bg-slate-light', 'text-gray-text');
+            });
+            
+            // Show selected example
+            document.getElementById(os + '-example').classList.remove('hidden');
+            
+            // Style active tab
+            const activeBtn = event.target;
+            activeBtn.classList.remove('bg-slate-light', 'text-gray-text');
+            if (os === 'windows') {
+                activeBtn.classList.add('bg-emerald-soft', 'text-slate-dark');
+            } else if (os === 'macos') {
+                activeBtn.classList.add('bg-cyan-soft', 'text-slate-dark');
+            } else if (os === 'linux') {
+                activeBtn.classList.add('bg-purple-soft', 'text-slate-dark');
+            }
+        }
+
+        function checkAnswer(questionName, correctAnswer, questionNumber) {
+            const selected = document.querySelector(`input[name="${questionName}"]:checked`);
+            const resultDiv = document.getElementById(`result${questionNumber}`);
+            
+            if (!selected) {
+                resultDiv.innerHTML = '<span class="text-cyan-bright bg-cyan-soft/20 px-3 py-2 rounded-lg border border-cyan-soft">กรุณาเลือกคำตอบ</span>';
+                return;
+            }
+            
+            if (selected.value === correctAnswer) {
+                resultDiv.innerHTML = '<span class="text-emerald-bright bg-emerald-soft/20 px-3 py-2 rounded-lg border border-emerald-soft">✅ ถูกต้อง!</span>';
+                if (!resultDiv.classList.contains('answered-correct')) {
+                    correctAnswers++;
+                    resultDiv.classList.add('answered-correct');
+                    updateProgress();
+                }
+            } else {
+                resultDiv.innerHTML = '<span class="text-red-400 bg-red-500/20 px-3 py-2 rounded-lg border border-red-500">❌ ผิด ลองใหม่อีกครั้ง</span>';
+            }
+        }
+
+        function checkCommand() {
+            const codeInput = document.getElementById('code-input');
+            const resultDiv = document.getElementById('result3');
+            const command = codeInput.value.trim().toLowerCase();
+            
+            if (!command) {
+                resultDiv.innerHTML = '<span class="text-cyan-bright bg-cyan-soft/20 px-3 py-2 rounded-lg border border-cyan-soft">กรุณาพิมพ์คำสั่ง</span>';
+                return;
+            }
+            
+            if (command.includes('node --version') || command.includes('node -v')) {
+                resultDiv.innerHTML = '<span class="text-emerald-bright bg-emerald-soft/20 px-3 py-2 rounded-lg border border-emerald-soft">✅ ถูกต้อง! คำสั่งนี้จะแสดงเวอร์ชันของ Node.js</span>';
+                if (!resultDiv.classList.contains('answered-correct')) {
+                    correctAnswers++;
+                    resultDiv.classList.add('answered-correct');
+                    updateProgress();
+                }
+            } else {
+                resultDiv.innerHTML = '<span class="text-red-400 bg-red-500/20 px-3 py-2 rounded-lg border border-red-500">❌ ลองใช้คำสั่ง "node --version" หรือ "node -v"</span>';
+            }
+        }
+
+        function updateProgress() {
+            const progress = Math.round((correctAnswers / totalQuestions) * 100);
+            document.getElementById('episode-progress').style.width = progress + '%';
+            document.getElementById('progress-percentage').textContent = progress + '%';
+            
+            // Save progress
+            localStorage.setItem('ep2-progress', progress);
+            localStorage.setItem('ep2-completed', progress === 100);
+            
+            if (progress === 100) {
+                showCompletionMessage();
+            }
+        }
+
+        function showCompletionMessage() {
+            const message = document.createElement('div');
+            message.className = 'bg-gradient-to-r from-cyan-soft to-purple-soft text-slate-dark rounded-2xl p-6 text-center mt-6 animate-pulse-slow';
+            message.innerHTML = `
+                <h3 class="text-2xl font-bold mb-2">🎉 ยินดีด้วย!</h3>
+                <p class="text-lg mb-1">คุณทำ Episode 2 เสร็จแล้ว!</p>
+                <p>ตอนนี้คุณพร้อมไป Episode 3 แล้ว</p>
+            `;
+            document.querySelector('section:last-child').appendChild(message);
+        }
+
+        // Load saved progress
+        window.addEventListener('load', function() {
+            const savedProgress = localStorage.getItem('ep2-progress');
+            if (savedProgress) {
+                document.getElementById('episode-progress').style.width = savedProgress + '%';
+                document.getElementById('progress-percentage').textContent = savedProgress + '%';
+            }
+        });
+    </script>
+</body>
+</html>

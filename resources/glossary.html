@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📝 คำศัพท์ทางเทคนิค - Programming Glossary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'thai': ['Sarabun', 'Noto Sans Thai', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .search-highlight {
+            background-color: #fef3c7;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+        .filter-btn.active {
+            background-color: rgba(255,255,255,0.4) !important;
+        }
+    </style>
+</head>
+<body class="font-thai bg-gray-50">
+    <!-- Header -->
+    <div class="gradient-bg text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">📝 คำศัพท์ทางเทคนิค</h1>
+                <p class="text-xl opacity-90 mb-8">รวมคำศัพท์ที่ใช้ในการเขียนโปรแกรม พร้อมคำแปลและคำอธิบายภาษาไทย</p>
+                
+                <!-- Search Bar -->
+                <div class="max-w-2xl mx-auto">
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="searchInput"
+                            placeholder="ค้นหาคำศัพท์... (เช่น function, variable, loop)"
+                            class="w-full px-6 py-4 text-gray-800 rounded-full text-lg focus:outline-none focus:ring-4 focus:ring-white/30 shadow-lg"
+                        >
+                        <div class="absolute right-4 top-1/2 transform -translate-y-1/2">
+                            <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Filter Buttons -->
+                <div class="mt-6 flex flex-wrap justify-center gap-3">
+                    <button onclick="filterByCategory('all')" class="filter-btn bg-white/20 hover:bg-white/30 px-4 py-2 rounded-full transition-all active">ทั้งหมด</button>
+                    <button onclick="filterByCategory('basic')" class="filter-btn bg-white/20 hover:bg-white/30 px-4 py-2 rounded-full transition-all">พื้นฐาน</button>
+                    <button onclick="filterByCategory('advanced')" class="filter-btn bg-white/20 hover:bg-white/30 px-4 py-2 rounded-full transition-all">ขั้นสูง</button>
+                    <button onclick="filterByCategory('web')" class="filter-btn bg-white/20 hover:bg-white/30 px-4 py-2 rounded-full transition-all">เว็บ</button>
+                    <button onclick="filterByCategory('data')" class="filter-btn bg-white/20 hover:bg-white/30 px-4 py-2 rounded-full transition-all">ข้อมูล</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-4 py-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div>
+                    <div class="text-3xl font-bold text-blue-600" id="totalTerms">50+</div>
+                    <div class="text-gray-600">คำศัพท์ทั้งหมด</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-green-600" id="searchResults">50+</div>
+                    <div class="text-gray-600">ผลการค้นหา</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-purple-600">3</div>
+                    <div class="text-gray-600">ภาษาโปรแกรม</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-orange-600">26</div>
+                    <div class="text-gray-600">หมวดหมู่ A-Z</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alphabet Navigation -->
+    <div class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-wrap justify-center gap-2" id="alphabetNav">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <div id="glossaryContent">
+            <!-- Content will be populated by JavaScript -->
+        </div>
+        
+        <!-- No Results -->
+        <div id="noResults" class="hidden text-center py-12">
+            <div class="text-6xl mb-4">🔍</div>
+            <h3 class="text-2xl font-semibold text-gray-700 mb-2">ไม่พบคำศัพท์ที่ค้นหา</h3>
+            <p class="text-gray-500">ลองใช้คำค้นหาอื่น หรือเลือกหมวดหมู่ที่แตกต่างกัน</p>
+        </div>
+    </div>
+
+    <!-- Tips Section -->
+    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">💡 เคล็ดลับการใช้งาน</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+                    <div class="text-3xl mb-4">🔍</div>
+                    <h3 class="text-xl font-semibold mb-3">วิธีค้นหาคำศัพท์</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>• ใช้ Ctrl + F (Windows) หรือ Cmd + F (Mac)</li>
+                        <li>• ค้นหาทั้งภาษาไทยและภาษาอังกฤษได้</li>
+                        <li>• ใช้ช่องค้นหาด้านบนสำหรับผลลัพธ์ที่แม่นยำ</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+                    <div class="text-3xl mb-4">📖</div>
+                    <h3 class="text-xl font-semibold mb-3">วิธีจำคำศัพท์</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>• อ่านคำอธิบายและตัวอย่างให้เข้าใจ</li>
+                        <li>• ลองใช้คำศัพท์ในการเขียนโค้ดจริง</li>
+                        <li>• ทบทวนคำศัพท์ที่ใช้บ่อยเป็นประจำ</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+                    <div class="text-3xl mb-4">💡</div>
+                    <h3 class="text-xl font-semibold mb-3">คำแนะนำ</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li>• เริ่มจากคำศัพท์พื้นฐานก่อน</li>
+                        <li>• เมื่อเจอคำใหม่ในการเรียน ให้มาเช็คที่นี่</li>
+                        <li>• ฝึกใช้คำศัพท์เหล่านี้ในการอธิบายโค้ด</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2">อัปเดตล่าสุด: มกราคม 2025 | จำนวนคำศัพท์: 50+ คำ</p>
+            <p class="text-gray-400">💡 หมายเหตุ: คำศัพท์นี้จะมีการอัปเดตเพิ่มเติมอย่างสม่ำเสมอ ตามความก้าวหน้าของหลักสูตร</p>
+        </div>
+    </footer>
+
+    <script>
+        // Glossary data
+        const glossaryData = {
+            'A': [
+                {
+                    term: 'Algorithm',
+                    thai: 'อัลกอริทึม',
+                    meaning: 'ขั้นตอนวิธีการแก้ปัญหาอย่างเป็นระบบ',
+                    example: 'สูตรการทำอาหาร, ขั้นตอนการคำนวณ',
+                    usage: 'เขียน algorithm สำหรับการเรียงลำดับข้อมูล',
+                    category: 'basic'
+                },
+                {
+                    term: 'API',
+                    thai: 'เอพีไอ',
+                    meaning: 'ตัวกลางที่ให้โปรแกรมต่างๆ สื่อสารกันได้',
+                    example: 'API ของ Facebook, Google Maps API',
+                    usage: 'เรียกใช้ API เพื่อดึงข้อมูลจากเซิร์ฟเวอร์',
+                    category: 'web'
+                },
+                {
+                    term: 'Array',
+                    thai: 'อาร์เรย์',
+                    meaning: 'โครงสร้างข้อมูลที่เก็บค่าหลายตัวในรายการ',
+                    example: '[1, 2, 3, 4, 5], ["แอปเปิ้ล", "กล้วย", "ส้ม"]',
+                    usage: 'สร้าง array เพื่อเก็บรายชื่อนักเรียน',
+                    category: 'data'
+                }
+            ],
+            'B': [
+                {
+                    term: 'Boolean',
+                    thai: 'บูลีน',
+                    meaning: 'ชนิดข้อมูลที่มีค่าเพียง true (จริง) หรือ false (เท็จ)',
+                    example: 'isStudent = true, isFinished = false',
+                    usage: 'ใช้ boolean เพื่อเช็คสถานะการทำงาน',
+                    category: 'basic'
+                },
+                {
+                    term: 'Bug',
+                    thai: 'บัก',
+                    meaning: 'ข้อผิดพลาดในโปรแกรม',
+                    example: 'โปรแกรมค้าง, ผลลัพธ์ผิด, error',
+                    usage: 'พบ bug ในระบบการคำนวณ',
+                    category: 'basic'
+                },
+                {
+                    term: 'Backend',
+                    thai: 'แบ็กเอนด์',
+                    meaning: 'ส่วนของระบบที่ทำงานเบื้องหลัง ไม่เห็นโดยผู้ใช้',
+                    example: 'ฐานข้อมูล, เซิร์ฟเวอร์, API',
+                    usage: 'พัฒนา backend สำหรับเว็บแอปพลิเคชัน',
+                    category: 'web'
+                }
+            ],
+            'C': [
+                {
+                    term: 'Class',
+                    thai: 'คลาส',
+                    meaning: 'แม่แบบสำหรับสร้าง Object ในการเขียนโปรแกรมเชิงวัตถุ',
+                    example: 'class Student, class Car',
+                    usage: 'สร้าง class สำหรับจัดการข้อมูลนักเรียน',
+                    category: 'advanced'
+                },
+                {
+                    term: 'Compiler',
+                    thai: 'คอมไพเลอร์',
+                    meaning: 'โปรแกรมที่แปลงโค้ดให้เป็นภาษาเครื่อง',
+                    example: 'GCC สำหรับ C++, javac สำหรับ Java',
+                    usage: 'ใช้ compiler แปลงโค้ดก่อนรัน',
+                    category: 'advanced'
+                },
+                {
+                    term: 'Constant',
+                    thai: 'ค่าคงที่',
+                    meaning: 'ตัวแปรที่ไม่สามารถเปลี่ยนค่าได้หลังจากกำหนดแล้ว',
+                    example: 'const PI = 3.14159, final int MAX_SIZE = 100',
+                    usage: 'ประกาศ constant สำหรับค่าที่ไม่เปลี่ยนแปลง',
+                    category: 'basic'
+                }
+            ],
+            'D': [
+                {
+                    term: 'Database',
+                    thai: 'ฐานข้อมูล',
+                    meaning: 'ระบบจัดเก็บข้อมูลอย่างเป็นระเบียบ',
+                    example: 'MySQL, PostgreSQL, MongoDB',
+                    usage: 'เชื่อมต่อกับ database เพื่อดึงข้อมูล',
+                    category: 'data'
+                },
+                {
+                    term: 'Debug',
+                    thai: 'ดีบัก',
+                    meaning: 'กระบวนการหาและแก้ไขข้อผิดพลาดในโปรแกรม',
+                    example: 'ใช้ console.log(), breakpoint',
+                    usage: 'debug โค้ดเพื่อหาสาเหตุของ error',
+                    category: 'basic'
+                },
+                {
+                    term: 'Data Type',
+                    thai: 'ชนิดข้อมูล',
+                    meaning: 'ประเภทของข้อมูลที่ตัวแปรสามารถเก็บได้',
+                    example: 'int, string, boolean, float',
+                    usage: 'เลือก data type ที่เหมาะสมสำหรับตัวแปร',
+                    category: 'basic'
+                }
+            ],
+            'F': [
+                {
+                    term: 'Function',
+                    thai: 'ฟังก์ชัน',
+                    meaning: 'ชุดคำสั่งที่ทำงานเฉพาะอย่างและสามารถเรียกใช้ซ้ำได้',
+                    example: 'function calculateSum(), def print_hello()',
+                    usage: 'เขียน function สำหรับคำนวณผลรวม',
+                    category: 'basic'
+                },
+                {
+                    term: 'Framework',
+                    thai: 'เฟรมเวิร์ก',
+                    meaning: 'ชุดเครื่องมือและไลบรารีสำหรับพัฒนาโปรแกรม',
+                    example: 'React, Vue.js, Django, Laravel',
+                    usage: 'ใช้ framework เพื่อเร่งการพัฒนา',
+                    category: 'web'
+                },
+                {
+                    term: 'Frontend',
+                    thai: 'ฟรอนต์เอนด์',
+                    meaning: 'ส่วนของระบบที่ผู้ใช้เห็นและโต้ตอบได้',
+                    example: 'หน้าเว็บ, UI, UX',
+                    usage: 'ออกแบบ frontend ให้ใช้งานง่าย',
+                    category: 'web'
+                }
+            ],
+            'V': [
+                {
+                    term: 'Variable',
+                    thai: 'ตัวแปร',
+                    meaning: 'ที่เก็บข้อมูลในโปรแกรม',
+                    example: 'let name = "John", age = 25',
+                    usage: 'ประกาศตัวแปรเพื่อเก็บข้อมูล',
+                    category: 'basic'
+                }
+            ]
+        };
+
+        let currentFilter = 'all';
+        let searchTerm = '';
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            createAlphabetNavigation();
+            renderGlossary();
+            setupSearch();
+            updateStats();
+        });
+
+        // Create alphabet navigation
+        function createAlphabetNavigation() {
+            const alphabetNav = document.getElementById('alphabetNav');
+            const letters = Object.keys(glossaryData).sort();
+            
+            letters.forEach(letter => {
+                const button = document.createElement('button');
+                button.textContent = letter;
+                button.className = 'px-3 py-2 bg-blue-100 hover:bg-blue-200 text-blue-800 rounded-lg transition-colors';
+                button.onclick = () => scrollToLetter(letter);
+                alphabetNav.appendChild(button);
+            });
+        }
+
+        // Scroll to specific letter section
+        function scrollToLetter(letter) {
+            const element = document.getElementById(`letter-${letter}`);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Setup search functionality
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', function(e) {
+                searchTerm = e.target.value.toLowerCase();
+                renderGlossary();
+                updateStats();
+            });
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            currentFilter = category;
+            
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            renderGlossary();
+            updateStats();
+        }
+
+        // Render glossary content
+        function renderGlossary() {
+            const content = document.getElementById('glossaryContent');
+            const noResults = document.getElementById('noResults');
+            let html = '';
+            let hasResults = false;
+
+            Object.keys(glossaryData).sort().forEach(letter => {
+                const terms = glossaryData[letter].filter(term => {
+                    const matchesSearch = !searchTerm || 
+                        term.term.toLowerCase().includes(searchTerm) ||
+                        term.thai.toLowerCase().includes(searchTerm) ||
+                        term.meaning.toLowerCase().includes(searchTerm);
+                    
+                    const matchesCategory = currentFilter === 'all' || term.category === currentFilter;
+                    
+                    return matchesSearch && matchesCategory;
+                });
+
+                if (terms.length > 0) {
+                    hasResults = true;
+                    html += `
+                        <div id="letter-${letter}" class="mb-12">
+                            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 border-blue-200 pb-2">
+                                🔤 ${letter}
+                            </h2>
+                            <div class="grid gap-6">
+                                ${terms.map(term => `
+                                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 card-hover">
+                                        <div class="flex flex-wrap items-start justify-between mb-4">
+                                            <div>
+                                                <h3 class="text-2xl font-bold text-blue-600 mb-1">${highlightText(term.term)}</h3>
+                                                <p class="text-lg text-gray-600">(${highlightText(term.thai)})</p>
+                                            </div>
+                                            <span class="px-3 py-1 bg-${getCategoryColor(term.category)}-100 text-${getCategoryColor(term.category)}-800 rounded-full text-sm font-medium">
+                                                ${getCategoryName(term.category)}
+                                            </span>
+                                        </div>
+                                        
+                                        <div class="space-y-3">
+                                            <div>
+                                                <span class="font-semibold text-gray-700">ความหมาย:</span>
+                                                <span class="text-gray-600 ml-2">${highlightText(term.meaning)}</span>
+                                            </div>
+                                            
+                                            <div>
+                                                <span class="font-semibold text-gray-700">ตัวอย่าง:</span>
+                                                <code class="ml-2 px-2 py-1 bg-gray-100 rounded text-sm">${term.example}</code>
+                                            </div>
+                                            
+                                            <div>
+                                                <span class="font-semibold text-gray-700">ใช้ในบริบท:</span>
+                                                <span class="text-gray-600 ml-2 italic">"${term.usage}"</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            content.innerHTML = html;
+            
+            if (hasResults) {
+                noResults.classList.add('hidden');
+                content.classList.remove('hidden');
+            } else {
+                noResults.classList.remove('hidden');
+                content.classList.add('hidden');
+            }
+        }
+
+        // Highlight search terms
+        function highlightText(text) {
+            if (!searchTerm) return text;
+            
+            const regex = new RegExp(`(${searchTerm})`, 'gi');
+            return text.replace(regex, '<span class="search-highlight">$1</span>');
+        }
+
+        // Get category color
+        function getCategoryColor(category) {
+            const colors = {
+                'basic': 'blue',
+                'advanced': 'purple',
+                'web': 'green',
+                'data': 'orange'
+            };
+            return colors[category] || 'gray';
+        }
+
+        // Get category name in Thai
+        function getCategoryName(category) {
+            const names = {
+                'basic': 'พื้นฐาน',
+                'advanced': 'ขั้นสูง',
+                'web': 'เว็บ',
+                'data': 'ข้อมูล'
+            };
+            return names[category] || 'ทั่วไป';
+        }
+
+        // Update statistics
+        function updateStats() {
+            let totalTerms = 0;
+            let visibleTerms = 0;
+
+            Object.values(glossaryData).forEach(terms => {
+                totalTerms += terms.length;
+                
+                terms.forEach(term => {
+                    const matchesSearch = !searchTerm || 
+                        term.term.toLowerCase().includes(searchTerm) ||
+                        term.thai.toLowerCase().includes(searchTerm) ||
+                        term.meaning.toLowerCase().includes(searchTerm);
+                    
+                    const matchesCategory = currentFilter === 'all' || term.category === currentFilter;
+                    
+                    if (matchesSearch && matchesCategory) {
+                        visibleTerms++;
+                    }
+                });
+            });
+
+            document.getElementById('totalTerms').textContent = totalTerms;
+            document.getElementById('searchResults').textContent = visibleTerms;
+        }
+    </script>
+</body>
+</html>

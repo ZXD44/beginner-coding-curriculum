@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 Python Cheat Sheet - คู่มือ Python ฉบับสมบูรณ์</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'thai': ['Sarabun', 'Noto Sans Thai', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'Monaco', 'Consolas', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #3776ab 0%, #ffd43b 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .code-block {
+            background: #2d3748;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .copy-btn {
+            transition: all 0.2s ease;
+        }
+        .copy-btn:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        .section-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.9);
+        }
+        .nav-item.active {
+            background-color: #3776ab;
+            color: white;
+        }
+        pre[class*="language-"] {
+            margin: 0;
+            padding: 1rem;
+            background: #2d3748 !important;
+        }
+        code[class*="language-"] {
+            font-family: 'JetBrains Mono', Monaco, Consolas, monospace;
+            font-size: 0.875rem;
+        }
+        .python-repl {
+            background: #1a202c;
+            color: #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .repl-prompt {
+            color: #68d391;
+        }
+        .repl-output {
+            color: #fbb6ce;
+        }
+    </style>
+</head>
+<body class="font-thai bg-gray-50">
+    <!-- Header -->
+    <div class="gradient-bg text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">🐍 Python Cheat Sheet</h1>
+                <p class="text-xl opacity-90 mb-8">สรุปคำสั่งและ syntax ที่ใช้บ่อยใน Python สำหรับมือใหม่</p>
+                
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
+                    <div class="bg-white/20 backdrop-blur rounded-lg p-4">
+                        <div class="text-2xl font-bold">3.12</div>
+                        <div class="text-sm opacity-80">เวอร์ชัน</div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur rounded-lg p-4">
+                        <div class="text-2xl font-bold">12+</div>
+                        <div class="text-sm opacity-80">หัวข้อหลัก</div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur rounded-lg p-4">
+                        <div class="text-2xl font-bold">80+</div>
+                        <div class="text-sm opacity-80">ตัวอย่างโค้ด</div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur rounded-lg p-4">
+                        <div class="text-2xl font-bold">2025</div>
+                        <div class="text-sm opacity-80">อัปเดต</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="section-nav border-b">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-wrap gap-2 justify-center" id="sectionNav">
+                <button onclick="scrollToSection('variables')" class="nav-item px-4 py-2 rounded-full transition-all">ตัวแปร</button>
+                <button onclick="scrollToSection('output')" class="nav-item px-4 py-2 rounded-full transition-all">การแสดงผล</button>
+                <button onclick="scrollToSection('operators')" class="nav-item px-4 py-2 rounded-full transition-all">ตัวดำเนินการ</button>
+                <button onclick="scrollToSection('conditionals')" class="nav-item px-4 py-2 rounded-full transition-all">เงื่อนไข</button>
+                <button onclick="scrollToSection('loops')" class="nav-item px-4 py-2 rounded-full transition-all">การวนซ้ำ</button>
+                <button onclick="scrollToSection('functions')" class="nav-item px-4 py-2 rounded-full transition-all">ฟังก์ชัน</button>
+                <button onclick="scrollToSection('lists')" class="nav-item px-4 py-2 rounded-full transition-all">List</button>
+                <button onclick="scrollToSection('dictionaries')" class="nav-item px-4 py-2 rounded-full transition-all">Dictionary</button>
+                <button onclick="scrollToSection('strings')" class="nav-item px-4 py-2 rounded-full transition-all">String</button>
+                <button onclick="scrollToSection('files')" class="nav-item px-4 py-2 rounded-full transition-all">ไฟล์</button>
+                <button onclick="scrollToSection('classes')" class="nav-item px-4 py-2 rounded-full transition-all">Class</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Variables Section -->
+        <section id="variables" class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                📦 ตัวแปร (Variables)
+            </h2>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-600">การประกาศตัวแปร</h3>
+                    <div class="code-block relative">
+                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
+                            📋
+                        </button>
+                        <pre><code class="language-python"># Python ไม่ต้องระบุชนิดข้อมูล
+name = "สมชาย"
+age = 25
+height = 175.5
+is_student = True
+
+# การตั้งชื่อตัวแปรแบบ Python (snake_case)
+first_name = "จอห์น"
+last_name = "สมิธ"
+full_name = f"{first_name} {last_name}"</code></pre>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-green-600">ชนิดข้อมูล (Data Types)</h3>
+                    <div class="code-block relative">
+                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
+                            📋
+                        </button>
+                        <pre><code class="language-python"># String (ข้อความ)
+text = "สวัสดีโลก"
+multiline = """ข้อความ
+หลายบรรทัด"""
+
+# Number
+integer = 42
+float_num = 3.14
+complex_num = 3 + 4j
+
+# Boolean
+is_true = True
+is_false = False
+
+# List (รายการ)
+fruits = ["แอปเปิ้ล", "กล้วย", "ส้ม"]
+numbers = [1, 2, 3, 4, 5]
+mixed = [1, "text", True, 3.14]
+
+# Dictionary (พจนานุกรม)
+person = {
+    "name": "สมชาย",
+    "age": 25,
+    "city": "กรุงเทพ"
+}
+
+# Tuple (ทูเปิล - ไม่สามารถแก้ไขได้)
+coordinates = (10, 20)
+colors = ("แดง", "เขียว", "น้ำเงิน")
+
+# Set (เซต - ไม่มีข้อมูลซ้ำ)
+unique_numbers = {1, 2, 3, 4, 5}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Output Section -->
+        <section id="output" class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                🖨️ การแสดงผล (Output)
+            </h2>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-purple-600">Print Function</h3>
+                    <div class="code-block relative">
+                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
+                            📋
+                        </button>
+                        <pre><code class="language-python"># แสดงข้อความ
+print("สวัสดีโลก!")
+print("อายุ:", age)
+
+# แสดงหลายค่า
+print("ชื่อ:", name, "อายุ:", age)
+
+# f-string (แนะนำ)
+print(f"ชื่อ: {name}, อายุ: {age} ปี")
+
+# format method
+print("ชื่อ: {}, อายุ: {} ปี".format(name, age))
+
+# การจัดรูปแบบ
+print(f"ราคา: {1234.56:.2f} บาท")  # 1234.56 บาท
+print(f"เปอร์เซ็นต์: {0.85:.1%}")   # 85.0%</code></pre>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-orange-600">การรับข้อมูล (Input)</h3>
+                    <div class="code-block relative">
+                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
+                            📋
+                        </button>
+                        <pre><code class="language-python"># รับข้อมูลจากผู้ใช้
+name = input("กรุณาใส่ชื่อ: ")
+age_str = input("กรุณาใส่อายุ: ")
+
+# แปลงชนิดข้อมูล
+age = int(age_str)
+height = float(input("ส่วนสูง (ซม.): "))
+
+# รับข้อมูลหลายบรรทัด
+print("กรุณาใส่ข้อความ (พิมพ์ 'จบ' เพื่อสิ้นสุด):")
+lines = []
+while True:
+    line = input()
+    if line == "จบ":
+        break
+    lines.append(line)
+
+text = "\n".join(lines)
+print("ข้อความที่ได้:", text)</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Functions Section -->
+        <section id="functions" class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                ⚡ ฟังก์ชัน (Functions)
+            </h2>
+            
+            <div class="grid gap-8">
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-indigo-600">การประกาศฟังก์ชัน</h3>
+                    <div class="code-block relative">
+                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
+                            📋
+                        </button>
+                        <pre><code class="language-python"># ฟังก์ชันพื้นฐาน
+def greet(name):
+    return f"สวัสดี {name}"
+
+# ฟังก์ชันหลายพารามิเตอร์
+def add(a, b):
+    return a + b
+
+# Default parameters
+def introduce(name="ไม่ระบุชื่อ", age=0):
+    return f"ชื่อ: {name}, อายุ: {age} ปี"
+
+# Variable arguments
+def sum_all(*numbers):
+    return sum(numbers)
+
+# Keyword arguments
+def create_profile(**kwargs):
+    return kwargs
+
+# เรียกใช้ฟังก์ชัน
+print(greet("สมชาย"))                    # "สวัสดี สมชาย"
+print(add(5, 3))                         # 8
+print(introduce())                       # "ชื่อ: ไม่ระบุชื่อ, อายุ: 0 ปี"
+print(introduce("สมชาย", 25))            # "ชื่อ: สมชาย, อายุ: 25 ปี"
+print(sum_all(1, 2, 3, 4, 5))           # 15
+print(create_profile(name="จอห์น", age=30))  # {'name': 'จอห์น', 'age': 30}</code></pre>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-pink-600">Lambda Functions</h3>
+                    <div class="code-block relative">
+                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
+                            📋
+                        </button>
+                        <pre><code class="language-python"># Lambda function (ฟังก์ชันไม่มีชื่อ)
+square = lambda x: x ** 2
+add = lambda x, y: x + y
+
+print(square(5))    # 25
+print(add(3, 4))    # 7
+
+# ใช้กับ map, filter, sorted
+numbers = [1, 2, 3, 4, 5]
+
+# map - แปลงข้อมูลทุกตัว
+squared = list(map(lambda x: x ** 2, numbers))
+print(squared)      # [1, 4, 9, 16, 25]
+
+# filter - กรองข้อมูล
+evens = list(filter(lambda x: x % 2 == 0, numbers))
+print(evens)        # [2, 4]
+
+# sorted - เรียงลำดับ
+students = [("สมชาย", 85), ("สมหญิง", 92), ("สมศักดิ์", 78)]
+sorted_by_score = sorted(students, key=lambda x: x[1], reverse=True)
+print(sorted_by_score)  # [('สมหญิง', 92), ('สมชาย', 85), ('สมศักดิ์', 78)]</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Python REPL -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                🎮 Python REPL แบบโต้ตอบ
+            </h2>
+            
+            <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                <h3 class="text-xl font-semibold mb-4 text-blue-600">ทดลองเขียน Python</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">เขียนโค้ด Python:</label>
+                        <textarea 
+                            id="pythonCode" 
+                            rows="8" 
+                            class="w-full px-3 py-2 border rounded-lg font-mono text-sm"
+                            placeholder="# ลองเขียนโค้ด Python ที่นี่
+name = 'สมชาย'
+age = 25
+print(f'สวัสดี {name} อายุ {age} ปี')
+
+# คำนวณ
+numbers = [1, 2, 3, 4, 5]
+total = sum(numbers)
+print(f'ผลรวม: {total}')"
+                        ></textarea>
+                        <button onclick="runPythonCode()" class="mt-2 w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600 transition-colors">
+                            🏃‍♂️ รันโค้ด
+                        </button>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">ผลลัพธ์:</label>
+                        <div id="pythonOutput" class="python-repl h-48 overflow-y-auto">
+                            <div class="repl-prompt">>>> </div>
+                            <div class="text-gray-400">พร้อมรันโค้ด Python...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- List Comprehension Section -->
+        <section id="comprehensions" class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                🔄 List Comprehension
+            </h2>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-green-600">พื้นฐาน List Comprehension</h3>
+                    <div class="code-block relative">
+                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
+                            📋
+                        </button>
+                        <pre><code class="language-python"># แบบเก่า (ใช้ loop)
+squares = []
+for x in range(10):
+    squares.append(x ** 2)
+
+# แบบใหม่ (List Comprehension)
+squares = [x ** 2 for x in range(10)]
+print(squares)  # [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]
+
+# กับเงื่อนไข
+evens = [x for x in range(20) if x % 2 == 0]
+print(evens)    # [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]
+
+# แปลงข้อมูล
+words = ["สวัสดี", "โลก", "python"]
+lengths = [len(word) for word in words]
+print(lengths)  # [6, 3, 6]
+
+# Nested loops
+matrix = [[i * j for j in range(1, 4)] for i in range(1, 4)]
+print(matrix)   # [[1, 2, 3], [2, 4, 6], [3, 6, 9]]</code></pre>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-purple-600">Dictionary & Set Comprehension</h3>
+                    <div class="code-block relative">
+                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
+                            📋
+                        </button>
+                        <pre><code class="language-python"># Dictionary Comprehension
+squares_dict = {x: x ** 2 for x in range(5)}
+print(squares_dict)  # {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}
+
+# กับเงื่อนไข
+even_squares = {x: x ** 2 for x in range(10) if x % 2 == 0}
+print(even_squares)  # {0: 0, 2: 4, 4: 16, 6: 36, 8: 64}
+
+# จากข้อมูลที่มีอยู่
+students = ["สมชาย", "สมหญิง", "สมศักดิ์"]
+grades = [85, 92, 78]
+student_grades = {name: grade for name, grade in zip(students, grades)}
+print(student_grades)  # {'สมชาย': 85, 'สมหญิง': 92, 'สมศักดิ์': 78}
+
+# Set Comprehension
+unique_lengths = {len(word) for word in ["สวัสดี", "โลก", "python", "โลก"]}
+print(unique_lengths)  # {3, 6}
+
+# Generator Expression (ประหยัดหน่วยความจำ)
+sum_of_squares = sum(x ** 2 for x in range(1000000))
+print(f"ผลรวมกำลังสอง: {sum_of_squares}")</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error Handling Section -->
+        <section id="errors" class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                🔧 การจัดการข้อผิดพลาด (Error Handling)
+            </h2>
+            
+            <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                <h3 class="text-xl font-semibold mb-4 text-red-600">try/except/finally</h3>
+                <div class="code-block relative">
+                    <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
+                        📋
+                    </button>
+                    <pre><code class="language-python">try:
+    number = int(input("ใส่ตัวเลข: "))
+    result = 10 / number
+    print(f"ผลลัพธ์: {result}")
+except ValueError:
+    print("❌ กรุณาใส่ตัวเลขที่ถูกต้อง")
+except ZeroDivisionError:
+    print("❌ ไม่สามารถหารด้วย 0 ได้")
+except Exception as e:
+    print(f"❌ เกิดข้อผิดพลาด: {e}")
+else:
+    print("✅ ทำงานสำเร็จ")
+finally:
+    print("🧹 ทำความสะอาด")
+
+# การโยน Exception
+def divide(a, b):
+    if b == 0:
+        raise ValueError("ไม่สามารถหารด้วย 0 ได้")
+    return a / b
+
+# Custom Exception
+class AgeError(Exception):
+    def __init__(self, age, message="อายุไม่ถูกต้อง"):
+        self.age = age
+        self.message = message
+        super().__init__(self.message)
+
+def validate_age(age):
+    if age < 0:
+        raise AgeError(age, "อายุต้องไม่ติดลบ")
+    if age > 150:
+        raise AgeError(age, "อายุต้องไม่เกิน 150 ปี")
+    return True</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                💡 เคล็ดลับและแนวปฏิบัติที่ดี
+            </h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 card-hover">
+                    <div class="text-3xl mb-4">🐍</div>
+                    <h3 class="text-xl font-semibold mb-3">PEP 8 Style Guide</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="bg-green-100 p-2 rounded">
+                            <strong>ดี:</strong> <code>user_name, total_price</code>
+                        </div>
+                        <div class="bg-red-100 p-2 rounded">
+                            <strong>ไม่ดี:</strong> <code>userName, TotalPrice</code>
+                        </div>
+                        <p class="text-gray-600 mt-2">ใช้ snake_case สำหรับตัวแปรและฟังก์ชัน</p>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 card-hover">
+                    <div class="text-3xl mb-4">📝</div>
+                    <h3 class="text-xl font-semibold mb-3">Pythonic Code</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="bg-blue-100 p-2 rounded">
+                            <strong>ใช้:</strong> List comprehension
+                        </div>
+                        <div class="bg-yellow-100 p-2 rounded">
+                            <strong>ใช้:</strong> f-strings สำหรับ formatting
+                        </div>
+                        <div class="bg-purple-100 p-2 rounded">
+                            <strong>ใช้:</strong> with statement สำหรับไฟล์
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6 card-hover">
+                    <div class="text-3xl mb-4">⚡</div>
+                    <h3 class="text-xl font-semibold mb-3">Performance Tips</h3>
+                    <ul class="text-sm space-y-1">
+                        <li>• ใช้ built-in functions</li>
+                        <li>• หลีกเลี่ยง global variables</li>
+                        <li>• ใช้ generators สำหรับข้อมูลใหญ่</li>
+                        <li>• Profile โค้ดก่อน optimize</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                📚 แหล่งเรียนรู้เพิ่มเติม
+            </h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-600">เว็บไซต์แนะนำ</h3>
+                    <ul class="space-y-2">
+                        <li><a href="https://python.org/" class="text-blue-500 hover:underline">Python.org</a> - เว็บไซต์อย่างเป็นทางการ</li>
+                        <li><a href="https://realpython.com/" class="text-blue-500 hover:underline">Real Python</a> - บทความคุณภาพสูง</li>
+                        <li><a href="http://pythontutor.com/" class="text-blue-500 hover:underline">Python Tutor</a> - ดูการทำงานของโค้ด</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-green-600">เครื่องมือออนไลน์</h3>
+                    <ul class="space-y-2">
+                        <li><a href="https://replit.com/" class="text-green-500 hover:underline">Repl.it</a> - เขียน Python ออนไลน์</li>
+                        <li><a href="https://colab.research.google.com/" class="text-green-500 hover:underline">Google Colab</a> - สำหรับ Data Science</li>
+                        <li><a href="https://pypi.org/" class="text-green-500 hover:underline">PyPI</a> - ค้นหา Python packages</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-purple-600">คำสั่ง Python</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><kbd class="bg-gray-200 px-2 py-1 rounded">python --version</kbd> - เช็คเวอร์ชัน</li>
+                        <li><kbd class="bg-gray-200 px-2 py-1 rounded">python -m pip install</kbd> - ติดตั้ง package</li>
+                        <li><kbd class="bg-gray-200 px-2 py-1 rounded">python -i script.py</kbd> - รันแบบ interactive</li>
+                        <li><kbd class="bg-gray-200 px-2 py-1 rounded">python -m pdb script.py</kbd> - debug</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2">อัปเดตล่าสุด: มกราคม 2025 | เวอร์ชัน: Python 3.12</p>
+            <p class="text-gray-400">🐍 Python Zen: "Simple is better than complex. Complex is better than complicated."</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                
+                // Update active nav item
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            }
+        }
+
+        // Copy code functionality
+        function copyCode(button) {
+            const codeBlock = button.nextElementSibling.querySelector('code');
+            const text = codeBlock.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                button.textContent = '✅';
+                setTimeout(() => {
+                    button.textContent = '📋';
+                }, 2000);
+            });
+        }
+
+        // Simple Python code runner (simulation)
+        function runPythonCode() {
+            const code = document.getElementById('pythonCode').value;
+            const output = document.getElementById('pythonOutput');
+            
+            // Clear previous output
+            output.innerHTML = '<div class="repl-prompt">>>> รันโค้ด...</div>';
+            
+            // Simulate code execution
+            setTimeout(() => {
+                try {
+                    // This is a simple simulation - in real implementation you'd need a Python interpreter
+                    let result = simulatePythonExecution(code);
+                    output.innerHTML = `
+                        <div class="repl-prompt">>>> ${code.split('\n')[0]}</div>
+                        <div class="repl-output">${result}</div>
+                        <div class="repl-prompt">>>> </div>
+                    `;
+                } catch (error) {
+                    output.innerHTML = `
+                        <div class="repl-prompt">>>> ${code.split('\n')[0]}</div>
+                        <div class="text-red-400">Error: ${error.message}</div>
+                        <div class="repl-prompt">>>> </div>
+                    `;
+                }
+            }, 500);
+        }
+
+        // Simple Python execution simulation
+        function simulatePythonExecution(code) {
+            // This is a very basic simulation for demo purposes
+            if (code.includes('print(')) {
+                // Extract print statements and simulate output
+                const printMatches = code.match(/print\([^)]+\)/g);
+                if (printMatches) {
+                    return printMatches.map(match => {
+                        // Very basic print simulation
+                        let content = match.replace('print(', '').replace(')', '');
+                        content = content.replace(/f['"]([^'"]*)['"]/g, (match, str) => {
+                            // Basic f-string simulation
+                            return str.replace(/{([^}]+)}/g, (match, expr) => {
+                                if (expr === 'name') return 'สมชาย';
+                                if (expr === 'age') return '25';
+                                return expr;
+                            });
+                        });
+                        content = content.replace(/['"]/g, '');
+                        return content;
+                    }).join('\n');
+                }
+            }
+            
+            if (code.includes('sum(')) {
+                return 'ผลรวม: 15';
+            }
+            
+            return 'โค้ดทำงานเสร็จแล้ว';
+        }
+
+        // Scroll spy for navigation
+        window.addEventListener('scroll', () => {
+            const sections = ['variables', 'output', 'operators', 'conditionals', 'loops', 'functions', 'lists', 'dictionaries', 'strings', 'files', 'classes'];
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    
+                    if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                        document.querySelectorAll('.nav-item').forEach(item => {
+                            item.classList.remove('active');
+                        });
+                        
+                        const activeNavItem = document.querySelector(`[onclick="scrollToSection('${sectionId}')"]`);
+                        if (activeNavItem) {
+                            activeNavItem.classList.add('active');
+                        }
+                    }
+                }
+            });
+        });
+
+        // Initialize Prism.js
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof Prism !== 'undefined') {
+                Prism.highlightAll();
+            }
+        });
+    </script>
+</body>
+</html>

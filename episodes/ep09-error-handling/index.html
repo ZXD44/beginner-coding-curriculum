@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Episode 9: Error Handling</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'slate-dark': '#0f172a', 'slate-light': '#334155',
+                        'emerald-soft': '#10b981', 'emerald-bright': '#34d399',
+                        'cyan-soft': '#06b6d4', 'purple-soft': '#8b5cf6', 'amber-soft': '#f59e0b',
+                        'gray-text': '#e2e8f0', 'gray-muted': '#94a3b8'
+                    },
+                    fontFamily: { 'kanit': ['Kanit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); font-family: 'Kanit', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #10b981, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-effect { backdrop-filter: blur(10px); background: rgba(30, 41, 59, 0.8); }
+    </style>
+</head>
+<body class="min-h-screen text-gray-text">
+    <div class="max-w-5xl mx-auto px-5 py-5">
+        <nav class="glass-effect border-2 border-emerald-soft rounded-2xl p-4 mb-5 flex justify-between items-center">
+            <a href="../../index.html" class="bg-emerald-soft text-slate-dark px-4 py-2 rounded-xl font-medium">🏠 หน้าหลัก</a>
+            <div class="text-center">
+                <span class="block text-sm text-gray-muted">Episode 9</span>
+                <span class="block font-semibold text-lg">Error Handling</span>
+            </div>
+            <a href="../ep10-file-operations/index.html" class="bg-cyan-soft text-slate-dark px-4 py-2 rounded-xl font-medium">Episode 10 →</a>
+        </nav>
+
+        <main class="glass-effect border-2 border-emerald-soft rounded-3xl p-8">
+            <header class="text-center mb-10 pb-5 border-b border-slate-light">
+                <h1 class="text-4xl font-bold gradient-text mb-3">🛡️ Episode 9: Error Handling</h1>
+                <p class="text-xl text-gray-muted font-light">การจัดการข้อผิดพลาด - try/catch</p>
+            </header>
+
+            <section class="mb-10">
+                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-emerald-soft">📚 ทฤษฎี: การจัดการ Error</h2>
+                
+                <div class="glass-effect border border-slate-light rounded-2xl p-6">
+                    <h3 class="text-2xl font-semibold text-gray-text mb-4">🚨 Error คืออะไร?</h3>
+                    <p class="text-gray-text mb-4 text-lg">Error คือข้อผิดพลาดที่เกิดขึ้นขณะโปรแกรมทำงาน</p>
+                    
+                    <div class="bg-emerald-soft/20 border border-emerald-soft rounded-xl p-4">
+                        <h4 class="text-lg font-semibold text-emerald-bright mb-3">🌟 ตัวอย่าง: try/catch</h4>
+                        <div class="bg-slate-dark rounded-lg p-3 font-mono text-sm">
+                            <code class="text-emerald-bright">try {<br>&nbsp;&nbsp;let result = 10 / 0;<br>&nbsp;&nbsp;console.log(result);<br>} catch (error) {<br>&nbsp;&nbsp;console.log("เกิดข้อผิดพลาด!");<br>}</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-10">
+                <div class="bg-cyan-soft/20 border border-cyan-soft rounded-2xl p-6 text-center">
+                    <h3 class="text-2xl font-semibold text-cyan-bright mb-4">🚀 ขั้นตอนต่อไป:</h3>
+                    <p class="text-gray-text mb-6 text-lg">ใน Episode 10 เราจะเรียนรู้การทำงานกับไฟล์</p>
+                    <a href="../ep10-file-operations/index.html" class="inline-block bg-gradient-to-r from-cyan-soft to-emerald-soft text-slate-dark px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:-translate-y-1 shadow-lg">ไป Episode 10 →</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

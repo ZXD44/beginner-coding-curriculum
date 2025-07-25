@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Episode 5: Operators and Expressions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'slate-dark': '#0f172a', 'slate-light': '#334155',
+                        'emerald-soft': '#10b981', 'emerald-bright': '#34d399',
+                        'cyan-soft': '#06b6d4', 'purple-soft': '#8b5cf6',
+                        'amber-soft': '#f59e0b', 'gray-text': '#e2e8f0', 'gray-muted': '#94a3b8'
+                    },
+                    fontFamily: { 'kanit': ['Kanit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); font-family: 'Kanit', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #10b981, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-effect { backdrop-filter: blur(10px); background: rgba(30, 41, 59, 0.8); }
+    </style>
+</head>
+<body class="min-h-screen text-gray-text">
+    <div class="max-w-5xl mx-auto px-5 py-5">
+        <nav class="glass-effect border-2 border-emerald-soft rounded-2xl p-4 mb-5 flex justify-between items-center">
+            <a href="../../index.html" class="bg-emerald-soft text-slate-dark px-4 py-2 rounded-xl font-medium">🏠 หน้าหลัก</a>
+            <div class="text-center">
+                <span class="block text-sm text-gray-muted">Episode 5</span>
+                <span class="block font-semibold text-lg">Operators and Expressions</span>
+            </div>
+            <a href="../ep06-control-structures/index.html" class="bg-cyan-soft text-slate-dark px-4 py-2 rounded-xl font-medium">Episode 6 →</a>
+        </nav>
+
+        <div class="glass-effect border-2 border-emerald-soft rounded-2xl p-5 mb-6 text-center">
+            <div class="bg-slate-light rounded-full h-3 overflow-hidden mb-3">
+                <div class="bg-gradient-to-r from-emerald-soft to-cyan-soft h-full rounded-full transition-all duration-500" id="episode-progress" style="width: 0%"></div>
+            </div>
+            <div class="text-emerald-bright font-semibold text-lg"><span id="progress-percentage">0%</span> เสร็จแล้ว</div>
+        </div>
+
+        <main class="glass-effect border-2 border-emerald-soft rounded-3xl p-8">
+            <header class="text-center mb-10 pb-5 border-b border-slate-light">
+                <h1 class="text-4xl font-bold gradient-text mb-3">⚡ Episode 5: Operators and Expressions</h1>
+                <p class="text-xl text-gray-muted font-light">ตัวดำเนินการและนิพจน์ - การคำนวณและเปรียบเทียบ</p>
+            </header>
+
+            <section class="mb-10">
+                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-emerald-soft">🎯 จุดประสงค์การเรียนรู้</h2>
+                <ul class="space-y-4">
+                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-emerald-soft relative pl-12 text-gray-text">
+                        <div class="absolute left-4 top-4 text-xl">🎯</div>
+                        เข้าใจตัวดำเนินการทางคณิตศาสตร์ (+, -, *, /)
+                    </li>
+                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-emerald-soft relative pl-12 text-gray-text">
+                        <div class="absolute left-4 top-4 text-xl">🎯</div>
+                        รู้จักตัวดำเนินการเปรียบเทียบ (==, !=, <, >)
+                    </li>
+                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-emerald-soft relative pl-12 text-gray-text">
+                        <div class="absolute left-4 top-4 text-xl">🎯</div>
+                        เข้าใจตัวดำเนินการทางตรรกะ (&&, ||, !)
+                    </li>
+                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-emerald-soft relative pl-12 text-gray-text">
+                        <div class="absolute left-4 top-4 text-xl">🎯</div>
+                        สามารถเขียนนิพจน์ได้อย่างถูกต้อง
+                    </li>
+                </ul>
+            </section>
+
+            <section class="mb-10">
+                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-cyan-soft">📚 ทฤษฎี: ตัวดำเนินการ</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-effect border border-slate-light rounded-2xl p-6">
+                        <h3 class="text-xl font-semibold text-emerald-bright mb-4">🧮 ตัวดำเนินการทางคณิตศาสตร์</h3>
+                        <div class="space-y-2 text-gray-text">
+                            <div class="flex justify-between"><span>+ (บวก)</span><span>5 + 3 = 8</span></div>
+                            <div class="flex justify-between"><span>- (ลบ)</span><span>5 - 3 = 2</span></div>
+                            <div class="flex justify-between"><span>* (คูณ)</span><span>5 * 3 = 15</span></div>
+                            <div class="flex justify-between"><span>/ (หาร)</span><span>6 / 3 = 2</span></div>
+                            <div class="flex justify-between"><span>% (หารเอาเศษ)</span><span>5 % 3 = 2</span></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect border border-slate-light rounded-2xl p-6">
+                        <h3 class="text-xl font-semibold text-cyan-bright mb-4">⚖️ ตัวดำเนินการเปรียบเทียบ</h3>
+                        <div class="space-y-2 text-gray-text">
+                            <div class="flex justify-between"><span>== (เท่ากับ)</span><span>5 == 5 → true</span></div>
+                            <div class="flex justify-between"><span>!= (ไม่เท่ากับ)</span><span>5 != 3 → true</span></div>
+                            <div class="flex justify-between"><span>< (น้อยกว่า)</span><span>3 < 5 → true</span></div>
+                            <div class="flex justify-between"><span>> (มากกว่า)</span><span>5 > 3 → true</span></div>
+                            <div class="flex justify-between"><span><= (น้อยกว่าหรือเท่ากับ)</span><span>3 <= 5 → true</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-10">
+                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-purple-soft">✏️ แบบฝึกหัด</h2>
+                
+                <div class="bg-emerald-soft/20 border border-emerald-soft rounded-2xl p-6">
+                    <h3 class="text-xl font-semibold text-emerald-bright mb-4">📝 แบบฝึกหัดที่ 1: การคำนวณ</h3>
+                    <p class="text-gray-text font-semibold mb-4"><strong>คำถาม:</strong> 10 % 3 เท่ากับเท่าไหร่?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center p-3 bg-slate-light/50 rounded-xl cursor-pointer">
+                            <input type="radio" name="q1" value="a" class="mr-3 accent-emerald-soft"> 3
+                        </label>
+                        <label class="flex items-center p-3 bg-slate-light/50 rounded-xl cursor-pointer">
+                            <input type="radio" name="q1" value="b" class="mr-3 accent-emerald-soft"> 1
+                        </label>
+                        <label class="flex items-center p-3 bg-slate-light/50 rounded-xl cursor-pointer">
+                            <input type="radio" name="q1" value="c" class="mr-3 accent-emerald-soft"> 0
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer('q1', 'b', 1)" class="mt-4 bg-emerald-soft text-slate-dark px-6 py-2 rounded-xl font-medium">ตรวจคำตอบ</button>
+                    <div id="result1" class="mt-3"></div>
+                </div>
+            </section>
+
+            <section class="mb-10">
+                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-emerald-soft">📋 สรุป Episode 5</h2>
+                <div class="bg-emerald-soft/20 border border-emerald-soft rounded-2xl p-6 mb-6">
+                    <h3 class="text-2xl font-semibold text-emerald-bright mb-4">🎉 ยินดีด้วย! คุณได้เรียนรู้:</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-3 text-gray-text"><span class="text-emerald-bright">✅</span> ตัวดำเนินการทางคณิตศาสตร์</li>
+                        <li class="flex items-center gap-3 text-gray-text"><span class="text-emerald-bright">✅</span> ตัวดำเนินการเปรียบเทียบ</li>
+                        <li class="flex items-center gap-3 text-gray-text"><span class="text-emerald-bright">✅</span> การเขียนนิพจน์</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-cyan-soft/20 border border-cyan-soft rounded-2xl p-6 text-center">
+                    <h3 class="text-2xl font-semibold text-cyan-bright mb-4">🚀 ขั้นตอนต่อไป:</h3>
+                    <p class="text-gray-text mb-6 text-lg">ใน Episode 6 เราจะเรียนรู้โครงสร้างควบคุม (if/else, loops)</p>
+                    <a href="../ep06-control-structures/index.html" class="inline-block bg-gradient-to-r from-cyan-soft to-cyan-bright text-slate-dark px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:-translate-y-1 shadow-lg">ไป Episode 6 →</a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        let correctAnswers = 0;
+        const totalQuestions = 1;
+
+        function checkAnswer(questionName, correctAnswer, questionNumber) {
+            const selected = document.querySelector(`input[name="${questionName}"]:checked`);
+            const resultDiv = document.getElementById(`result${questionNumber}`);
+            
+            if (!selected) {
+                resultDiv.innerHTML = '<span class="text-emerald-bright bg-emerald-soft/20 px-3 py-2 rounded-lg border border-emerald-soft">กรุณาเลือกคำตอบ</span>';
+                return;
+            }
+            
+            if (selected.value === correctAnswer) {
+                resultDiv.innerHTML = '<span class="text-emerald-bright bg-emerald-soft/20 px-3 py-2 rounded-lg border border-emerald-soft">✅ ถูกต้อง!</span>';
+                if (!resultDiv.classList.contains('answered-correct')) {
+                    correctAnswers++;
+                    resultDiv.classList.add('answered-correct');
+                    updateProgress();
+                }
+            } else {
+                resultDiv.innerHTML = '<span class="text-red-400 bg-red-500/20 px-3 py-2 rounded-lg border border-red-500">❌ ผิด ลองใหม่อีกครั้ง</span>';
+            }
+        }
+
+        function updateProgress() {
+            const progress = Math.round((correctAnswers / totalQuestions) * 100);
+            document.getElementById('episode-progress').style.width = progress + '%';
+            document.getElementById('progress-percentage').textContent = progress + '%';
+            localStorage.setItem('ep5-progress', progress);
+        }
+
+        window.addEventListener('load', function() {
+            const savedProgress = localStorage.getItem('ep5-progress');
+            if (savedProgress) {
+                document.getElementById('episode-progress').style.width = savedProgress + '%';
+                document.getElementById('progress-percentage').textContent = savedProgress + '%';
+            }
+        });
+    </script>
+</body>
+</html>

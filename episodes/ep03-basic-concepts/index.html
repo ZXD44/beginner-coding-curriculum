@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Episode 3: Basic Programming Concepts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'slate-dark': '#0f172a',
+                        'slate-medium': '#1e293b',
+                        'slate-light': '#334155',
+                        'emerald-soft': '#10b981',
+                        'emerald-bright': '#34d399',
+                        'cyan-soft': '#06b6d4',
+                        'cyan-bright': '#22d3ee',
+                        'purple-soft': '#8b5cf6',
+                        'purple-bright': '#a78bfa',
+                        'amber-soft': '#f59e0b',
+                        'amber-bright': '#fbbf24',
+                        'gray-text': '#e2e8f0',
+                        'gray-muted': '#94a3b8',
+                        'gray-subtle': '#64748b'
+                    },
+                    fontFamily: {
+                        'kanit': ['Kanit', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            font-family: 'Kanit', sans-serif;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #8b5cf6, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(30, 41, 59, 0.8);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-gray-text">
+    <div class="max-w-5xl mx-auto px-5 py-5">
+        <!-- Navigation -->
+        <nav class="glass-effect border-2 border-purple-soft rounded-2xl p-4 mb-5 flex justify-between items-center">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-soft to-amber-soft rounded-t-2xl"></div>
+            <a href="../../index.html" class="bg-purple-soft text-slate-dark px-4 py-2 rounded-xl font-medium hover:bg-purple-bright transition-all duration-300">🏠 หน้าหลัก</a>
+            <div class="text-center">
+                <span class="block text-sm text-gray-muted">Episode 3</span>
+                <span class="block font-semibold text-lg text-gray-text">Basic Programming Concepts</span>
+            </div>
+            <a href="../ep04-variables-datatypes/index.html" class="bg-amber-soft text-slate-dark px-4 py-2 rounded-xl font-medium hover:bg-amber-bright transition-all duration-300">Episode 4 →</a>
+        </nav>
+
+        <!-- Progress Bar -->
+        <div class="glass-effect border-2 border-purple-soft rounded-2xl p-5 mb-6 text-center">
+            <div class="bg-slate-light rounded-full h-3 overflow-hidden mb-3">
+                <div class="bg-gradient-to-r from-purple-soft to-purple-bright h-full rounded-full transition-all duration-500" id="episode-progress" style="width: 0%"></div>
+            </div>
+            <div class="text-purple-bright font-semibold text-lg">
+                <span id="progress-percentage">0%</span> เสร็จแล้ว
+            </div>
+        </div>
+
+        <!-- Episode Content -->
+        <main class="glass-effect border-2 border-purple-soft rounded-3xl p-8">
+            <header class="text-center mb-10 pb-5 border-b border-slate-light">
+                <h1 class="text-4xl font-bold gradient-text mb-3">🧠 Episode 3: Basic Programming Concepts</h1>
+                <p class="text-xl text-gray-muted font-light">แนวคิดพื้นฐานของการเขียนโปรแกรม</p>
+            </header>
+
+            <!-- Learning Objectives -->
+            <section class="mb-10">
+                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-purple-soft">🎯 จุดประสงค์การเรียนรู้</h2>
+                <ul class="space-y-4">
+                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-purple-soft relative pl-12 text-gray-text">
+                        <div class="absolute left-4 top-4 text-xl">🎯</div>
+                        เข้าใจแนวคิดพื้นฐานของการเขียนโปรแกรม
+                    </li>
+                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-purple-soft relative pl-12 text-gray-text">
+                        <div class="absolute left-4 top-4 text-xl">🎯</div>
+                        รู้จักกับ Algorithm และ Logic
+                    </li>
+                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-purple-soft relative pl-12 text-gray-text">
+                        <div class="absolute left-4 top-4 text-xl">🎯</div>
+                        เข้าใจการแก้ปัญหาแบบโปรแกรมเมอร์
+                    </li>
+                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-purple-soft relative pl-12 text-gray-text">
+                        <div class="absolute left-4 top-4 text-xl">🎯</div>
+                        ฝึกคิดเชิงตรรกะ
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Theory Section -->
+            <section class="mb-10">
+                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-amber-soft">📚 ทฤษฎี: แนวคิดพื้นฐาน</h2>
+                
+                <div class="glass-effect border border-slate-light rounded-2xl p-6 mb-6">
+                    <h3 class="text-2xl font-semibold text-gray-text mb-4 flex items-center gap-3">
+                        <span class="text-3xl">🤔</span> Algorithm คืออะไร?
+                    </h3>
+                    <p class="text-gray-text mb-4 text-lg leading-relaxed">
+                        <strong>Algorithm</strong> คือขั้นตอนการแก้ปัญหา เหมือนสูตรอาหารที่มีขั้นตอนชัดเจน
+                    </p>
+                    
+                    <div class="bg-purple-soft/20 border border-purple-soft rounded-xl p-4 mt-4">
+                        <h4 class="text-lg font-semibold text-purple-bright mb-3">🌟 ตัวอย่าง: การทำกาแฟ</h4>
+                        <ol class="list-decimal list-inside space-y-2 text-gray-text ml-4">
+                            <li>ต้มน้ำให้เดือด</li>
+                            <li>ใส่กาแฟลงในแก้ว</li>
+                            <li>เทน้ำร้อนลงไป</li>
+                            <li>คนให้เข้ากัน</li>
+                            <li>ได้กาแฟแก้วหนึ่ง</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-effect border border-slate-light rounded-2xl p-6">
+                        <h3 class="text-xl font-semibold text-emerald-bright mb-4 flex items-center gap-2">
+                            <span class="text-2xl">🔄</span> Input → Process → Output
+                        </h3>
+                        <p class="text-gray-text mb-3">แนวคิดพื้นฐานของโปรแกรม:</p>
+                        <ul class="space-y-2 text-gray-muted">
+                            <li><strong>Input:</strong> ข้อมูลที่ป้อนเข้า</li>
+                            <li><strong>Process:</strong> การประมวลผล</li>
+                            <li><strong>Output:</strong> ผลลัพธ์ที่ได้</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-effect border border-slate-light rounded-2xl p-6">
+                        <h3 class="text-xl font-semibold text-cyan-bright mb-4 flex items-center gap-2">
+                            <span class="text-2xl">🧩</span> Problem Solving
+                        </h3>
+                        <p class="text-gray-text mb-3">ขั้นตอนการแก้ปัญหา:</p>
+                        <ul class="space-y-2 text-gray-muted">
+                            <li>1. เข้าใจปัญหา</li>
+                            <li>2. แบ่งปัญหาเป็นส่วนย่อย</li>
+                            <li>3. เขียน Algorithm</li>
+                            <li>4. เขียนโค้ด</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exercises -->
+            <section class="mb-10">
+                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-amber-soft">✏️ แบบฝึกหัด</h2>
+                
+                <div class="space-y-6">
+                    <div class="bg-purple-soft/20 border border-purple-soft rounded-2xl p-6">
+                        <h3 class="text-xl font-semibold text-purple-bright mb-4">📝 แบบฝึกหัดที่ 1: Algorithm</h3>
+                        <div class="mb-4">
+                            <p class="text-gray-text font-semibold mb-4"><strong>คำถาม:</strong> Algorithm คืออะไร?</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center p-3 bg-slate-light/50 rounded-xl cursor-pointer hover:bg-slate-light transition-all duration-300">
+                                    <input type="radio" name="q1" value="a" class="mr-3 accent-purple-soft"> ภาษาโปรแกรม
+                                </label>
+                                <label class="flex items-center p-3 bg-slate-light/50 rounded-xl cursor-pointer hover:bg-slate-light transition-all duration-300">
+                                    <input type="radio" name="q1" value="b" class="mr-3 accent-purple-soft"> ขั้นตอนการแก้ปัญหา
+                                </label>
+                                <label class="flex items-center p-3 bg-slate-light/50 rounded-xl cursor-pointer hover:bg-slate-light transition-all duration-300">
+                                    <input type="radio" name="q1" value="c" class="mr-3 accent-purple-soft"> โปรแกรม
+                                </label>
+                            </div>
+                            <button onclick="checkAnswer('q1', 'b', 1)" class="mt-4 bg-purple-soft text-slate-dark px-6 py-2 rounded-xl font-medium hover:bg-purple-bright transition-all duration-300">ตรวจคำตอบ</button>
+                            <div id="result1" class="mt-3"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-soft/20 border border-emerald-soft rounded-2xl p-6">
+                        <h3 class="text-xl font-semibold text-emerald-bright mb-4">📝 แบบฝึกหัดที่ 2: Problem Solving</h3>
+                        <div class="mb-4">
+                            <p class="text-gray-text font-semibold mb-4"><strong>โจทย์:</strong> เขียน Algorithm สำหรับการหาเลขคู่หรือคี่</p>
+                            <textarea id="algorithm-input" placeholder="เขียน Algorithm ที่นี่..." class="w-full h-32 bg-slate-dark border border-slate-light rounded-xl p-3 text-gray-text resize-none focus:border-emerald-soft focus:outline-none"></textarea>
+                            <button onclick="checkAlgorithm()" class="mt-4 bg-emerald-soft text-slate-dark px-6 py-2 rounded-xl font-medium hover:bg-emerald-bright transition-all duration-300">ตรวจคำตอบ</button>
+                            <div id="result2" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Summary -->
+            <section class="mb-10">
+                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-emerald-soft">📋 สรุป Episode 3</h2>
+                <div class="bg-emerald-soft/20 border border-emerald-soft rounded-2xl p-6 mb-6">
+                    <h3 class="text-2xl font-semibold text-emerald-bright mb-4">🎉 ยินดีด้วย! คุณได้เรียนรู้:</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-3 text-gray-text">
+                            <span class="text-emerald-bright">✅</span> แนวคิดพื้นฐานของการเขียนโปรแกรม
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-text">
+                            <span class="text-emerald-bright">✅</span> Algorithm และการแก้ปัญหา
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-text">
+                            <span class="text-emerald-bright">✅</span> Input → Process → Output
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-text">
+                            <span class="text-emerald-bright">✅</span> การคิดเชิงตรรกะ
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-amber-soft/20 border border-amber-soft rounded-2xl p-6 text-center">
+                    <h3 class="text-2xl font-semibold text-amber-bright mb-4">🚀 ขั้นตอนต่อไป:</h3>
+                    <p class="text-gray-text mb-6 text-lg">ใน Episode 4 เราจะเรียนรู้เรื่องตัวแปรและชนิดข้อมูล</p>
+                    <a href="../ep04-variables-datatypes/index.html" class="inline-block bg-gradient-to-r from-amber-soft to-amber-bright text-slate-dark px-8 py-4 rounded-full font-semibold text-lg hover:from-amber-bright hover:to-amber-soft transition-all duration-300 hover:-translate-y-1 shadow-lg">ไป Episode 4 →</a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        let correctAnswers = 0;
+        const totalQuestions = 2;
+
+        function checkAnswer(questionName, correctAnswer, questionNumber) {
+            const selected = document.querySelector(`input[name="${questionName}"]:checked`);
+            const resultDiv = document.getElementById(`result${questionNumber}`);
+            
+            if (!selected) {
+                resultDiv.innerHTML = '<span class="text-purple-bright bg-purple-soft/20 px-3 py-2 rounded-lg border border-purple-soft">กรุณาเลือกคำตอบ</span>';
+                return;
+            }
+            
+            if (selected.value === correctAnswer) {
+                resultDiv.innerHTML = '<span class="text-emerald-bright bg-emerald-soft/20 px-3 py-2 rounded-lg border border-emerald-soft">✅ ถูกต้อง!</span>';
+                if (!resultDiv.classList.contains('answered-correct')) {
+                    correctAnswers++;
+                    resultDiv.classList.add('answered-correct');
+                    updateProgress();
+                }
+            } else {
+                resultDiv.innerHTML = '<span class="text-red-400 bg-red-500/20 px-3 py-2 rounded-lg border border-red-500">❌ ผิด ลองใหม่อีกครั้ง</span>';
+            }
+        }
+
+        function checkAlgorithm() {
+            const algorithmInput = document.getElementById('algorithm-input');
+            const resultDiv = document.getElementById('result2');
+            const algorithm = algorithmInput.value.trim().toLowerCase();
+            
+            if (!algorithm) {
+                resultDiv.innerHTML = '<span class="text-purple-bright bg-purple-soft/20 px-3 py-2 rounded-lg border border-purple-soft">กรุณาเขียน Algorithm</span>';
+                return;
+            }
+            
+            if (algorithm.includes('รับตัวเลข') || algorithm.includes('หาร') || algorithm.includes('เศษ') || algorithm.includes('mod')) {
+                resultDiv.innerHTML = '<span class="text-emerald-bright bg-emerald-soft/20 px-3 py-2 rounded-lg border border-emerald-soft">✅ ดีมาก! คุณเข้าใจแนวคิดการเขียน Algorithm</span>';
+                if (!resultDiv.classList.contains('answered-correct')) {
+                    correctAnswers++;
+                    resultDiv.classList.add('answered-correct');
+                    updateProgress();
+                }
+            } else {
+                resultDiv.innerHTML = '<span class="text-amber-bright bg-amber-soft/20 px-3 py-2 rounded-lg border border-amber-soft">💡 ลองคิดเรื่องการหารด้วย 2 และดูเศษ</span>';
+            }
+        }
+
+        function updateProgress() {
+            const progress = Math.round((correctAnswers / totalQuestions) * 100);
+            document.getElementById('episode-progress').style.width = progress + '%';
+            document.getElementById('progress-percentage').textContent = progress + '%';
+            
+            localStorage.setItem('ep3-progress', progress);
+            localStorage.setItem('ep3-completed', progress === 100);
+            
+            if (progress === 100) {
+                showCompletionMessage();
+            }
+        }
+
+        function showCompletionMessage() {
+            const message = document.createElement('div');
+            message.className = 'bg-gradient-to-r from-purple-soft to-amber-soft text-slate-dark rounded-2xl p-6 text-center mt-6 animate-pulse';
+            message.innerHTML = `
+                <h3 class="text-2xl font-bold mb-2">🎉 ยินดีด้วย!</h3>
+                <p class="text-lg mb-1">คุณทำ Episode 3 เสร็จแล้ว!</p>
+                <p>ตอนนี้คุณพร้อมไป Episode 4 แล้ว</p>
+            `;
+            document.querySelector('section:last-child').appendChild(message);
+        }
+
+        window.addEventListener('load', function() {
+            const savedProgress = localStorage.getItem('ep3-progress');
+            if (savedProgress) {
+                document.getElementById('episode-progress').style.width = savedProgress + '%';
+                document.getElementById('progress-percentage').textContent = savedProgress + '%';
+            }
+        });
+    </script>
+</body>
+</html>
