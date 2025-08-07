@@ -4,12 +4,12 @@
 
 # 🚀 **[หลักสูตรการเรียนเขียนโค้ดพื้นฐานสำหรับมือใหม่ กดหัวข้อนี้](https://zxd44.github.io/beginner-coding-curriculum/)** 🚀
 
-\<div align="center"\>
-\<img src="[https://img.shields.io/badge/Version-2.0-blue.svg](https://img.shields.io/badge/Version-2.0-blue.svg)" alt="Version 2.0"\>
-\<img src="[https://img.shields.io/badge/Episodes-12-green.svg](https://img.shields.io/badge/Episodes-12-green.svg)" alt="12 Episodes"\>
-\<img src="[https://img.shields.io/badge/Languages-3-orange.svg](https://img.shields.io/badge/Languages-3-orange.svg)" alt="3 Languages"\>
-\<img src="[https://img.shields.io/badge/Author-ZirconX-purple.svg](https://img.shields.io/badge/Author-ZirconX-purple.svg)" alt="Author: ZirconX"\>
-\</div\>
+<div align="center"\>
+<img src="[https://img.shields.io/badge/Version-2.0-blue.svg](https://img.shields.io/badge/Version-2.0-blue.svg)" alt="Version 2.0"\>
+<img src="[https://img.shields.io/badge/Episodes-12-green.svg](https://img.shields.io/badge/Episodes-12-green.svg)" alt="12 Episodes"\>
+<img src="[https://img.shields.io/badge/Languages-3-orange.svg](https://img.shields.io/badge/Languages-3-orange.svg)" alt="3 Languages"\>
+<img src="[https://img.shields.io/badge/Author-ZirconX-purple.svg](https://img.shields.io/badge/Author-ZirconX-purple.svg)" alt="Author: ZirconX"\>
+</div\>
 
 -----
 
