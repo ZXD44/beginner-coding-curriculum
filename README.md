@@ -1,183 +1,232 @@
-# 🚀 หลักสูตรการเรียนเขียนโค้ดพื้นฐานสำหรับมือใหม่
+🌟 เรียนเขียนโค้ดสำหรับมือใหม่ เริ่มต้นที่นี่\! 🌟
 
-<div align="center">
-  <img src="https://img.shields.io/badge/Version-2.0-blue.svg" alt="Version 2.0">
-  <img src="https://img.shields.io/badge/Episodes-12-green.svg" alt="12 Episodes">
-  <img src="https://img.shields.io/badge/Languages-3-orange.svg" alt="3 Languages">
-  <img src="https://img.shields.io/badge/Author-ZirconX-purple.svg" alt="Author: ZirconX">
-</div>
+-----
 
-## 📖 ภาพรวม
+# 🚀 **[หลักสูตรการเรียนเขียนโค้ดพื้นฐานสำหรับมือใหม่ กดหัวข้อนี้](https://zxd44.github.io/beginner-coding-curriculum/)** 🚀
 
-หลักสูตรการเรียนเขียนโค้ดที่ออกแบบมาเพื่อผู้เริ่มต้นที่มีความรู้ 0% โดยใช้ธีม Modern Gradient ที่สวยงามและใช้งานง่าย
+\<div align="center"\>
+\<img src="[https://img.shields.io/badge/Version-2.0-blue.svg](https://img.shields.io/badge/Version-2.0-blue.svg)" alt="Version 2.0"\>
+\<img src="[https://img.shields.io/badge/Episodes-12-green.svg](https://img.shields.io/badge/Episodes-12-green.svg)" alt="12 Episodes"\>
+\<img src="[https://img.shields.io/badge/Languages-3-orange.svg](https://img.shields.io/badge/Languages-3-orange.svg)" alt="3 Languages"\>
+\<img src="[https://img.shields.io/badge/Author-ZirconX-purple.svg](https://img.shields.io/badge/Author-ZirconX-purple.svg)" alt="Author: ZirconX"\>
+\</div\>
 
-### 🎯 เป้าหมาย
-- เรียนรู้ 3 ภาษา: **JavaScript**, **Python**, **Golang**
-- สร้างโปรเจกต์จริงที่ใช้งานได้
-- เตรียมความพร้อมสำหรับการทำงาน
-- เรียนรู้การใช้ AI ช่วยเขียนโค้ด
+-----
 
-## 🚀 วิธีเริ่มต้น
+## 📖 ภาพรวมของหลักสูตร 🌐
 
-### ขั้นตอนที่ 1: เปิด Web Server
+หลักสูตรนี้ถูกออกแบบมาเป็นพิเศษสำหรับ **ผู้เริ่มต้นที่มีความรู้ 0%** เกี่ยวกับการเขียนโค้ด\! เราใช้ธีม **Modern Gradient** ที่สวยงามและใช้งานง่าย เพื่อให้การเรียนรู้ของคุณเป็นไปอย่างสนุกสนานและมีประสิทธิภาพ
+
+### 🎯 เป้าหมายของหลักสูตร ✨
+
+  * เรียนรู้ 3 ภาษาหลัก: **JavaScript**, **Python**, **Golang** 💻
+  * สร้างสรรค์ **โปรเจกต์จริง** ที่สามารถนำไปใช้งานได้จริง 🛠️
+  * เตรียมความพร้อมสำหรับ **การทำงานในสาย Developer** 💼
+  * เรียนรู้การใช้ **AI ช่วยเขียนโค้ด** เพื่อเพิ่มประสิทธิภาพการทำงาน 🤖
+
+-----
+
+## 🚀 เริ่มต้นการเรียนรู้ได้ง่ายๆ\! 💡
+
+### ขั้นตอนที่ 1: เปิด Web Server 🖥️
+
+เลือกคำสั่งที่ตรงกับระบบปฏิบัติการของคุณ:
+
 ```bash
-# Windows
+# สำหรับผู้ใช้งาน Windows
 start-server.bat
 
-# Linux/Mac
+# สำหรับผู้ใช้งาน Linux/Mac
 ./start-server.sh
 
-# หรือ Manual
+# หรือเปิดด้วยคำสั่ง Python แบบ Manual
 python -m http.server 8000
 ```
 
-### ขั้นตอนที่ 2: เปิดเว็บเบราว์เซอร์
+### ขั้นตอนที่ 2: เปิดเว็บเบราว์เซอร์ 🌐
+
+หลังจากเปิด Server แล้ว ให้เปิดเว็บเบราว์เซอร์และไปที่:
+
 ```
 http://localhost:8000
 ```
 
-### ขั้นตอนที่ 3: เริ่มเรียน
-- คลิก "เริ่มที่ Episode 1"
-- ทำแบบฝึกหัดและข้อสอบ
-- ติดตามความคืบหน้า
+### ขั้นตอนที่ 3: เริ่มเรียนได้เลย\! 🎉
 
-## 📁 โครงสร้างไฟล์
+  * คลิก **"เริ่มที่ Episode 1"**
+  * สนุกไปกับการทำแบบฝึกหัดและข้อสอบ 📝
+  * ติดตามความคืบหน้าการเรียนรู้ของคุณได้ตลอดเวลา\! 📈
+
+-----
+
+## 📁 โครงสร้างไฟล์ของหลักสูตร 📂
 
 ```
 beginner-coding-curriculum/
 ├── 🌐 Web Files
-│   ├── index.html              # หน้าหลัก
-│   ├── start-server.bat        # เปิด Server (Windows)
-│   └── start-server.sh         # เปิด Server (Linux/Mac)
+│   ├── index.html                # หน้าหลักของหลักสูตร
+│   ├── start-server.bat          # สคริปต์สำหรับเปิด Server (Windows)
+│   └── start-server.sh           # สคริปต์สำหรับเปิด Server (Linux/Mac)
 │
 ├── 🎨 Styles & Scripts
 │   ├── css/
-│   │   ├── main.css           # CSS หน้าหลัก (Modern Theme)
-│   │   ├── navigation.css     # CSS Navigation
-│   │   └── episode.css        # CSS Episode
+│   │   ├── main.css              # CSS หลัก (ธีม Modern)
+│   │   ├── navigation.css        # CSS สำหรับเมนูนำทาง
+│   │   └── episode.css           # CSS สำหรับหน้า Episode
 │   └── js/
-│       ├── main.js            # JavaScript หลัก
-│       ├── navigation.js      # JavaScript Navigation
-│       ├── progress.js        # ระบบติดตามความคืบหน้า
-│       ├── user-session.js    # ระบบบันทึกข้อมูลผู้ใช้
-│       ├── achievements.js    # ระบบรางวัล
-│       └── resources.js       # ระบบทรัพยากรเสริม
+│       ├── main.js               # JavaScript หลัก
+│       ├── navigation.js         # JavaScript สำหรับเมนูนำทาง
+│       ├── progress.js           # ระบบติดตามความคืบหน้า
+│       ├── user-session.js       # ระบบบันทึกข้อมูลผู้ใช้
+│       ├── achievements.js       # ระบบรางวัลและความสำเร็จ
+│       └── resources.js          # ระบบจัดการทรัพยากรเสริม
 │
-├── � Epiusodes (12 Episodes)
-│   ├── ep01-introduction/     # ✅ พร้อมใช้งาน
-│   ├── ep02-setup-environment/
-│   ├── ep03-basic-concepts/
+├── 📚 Episodes (12 ตอนสุดเข้มข้น!)
+│   ├── ep01-introduction/        # ✅ พร้อมใช้งาน! บทนำสู่การเขียนโปรแกรม
+│   ├── ep02-setup-environment/   # การตั้งค่าสภาพแวดล้อม
+│   ├── ep03-basic-concepts/      # แนวคิดพื้นฐานการเขียนโปรแกรม
 │   └── ... (ep04-ep12)
 │
 ├── 📖 Resources
-│   ├── cheat-sheets/          # สรุปคำสั่งสำคัญ
-│   ├── references/            # เอกสารอ้างอิง
-│   └── glossary.md           # คำศัพท์เทคนิค
+│   ├── cheat-sheets/             # สรุปคำสั่งและข้อมูลสำคัญ
+│   ├── references/               # เอกสารอ้างอิง
+│   └── glossary.md               # รวบรวมคำศัพท์ทางเทคนิค
 │
 └── 📋 Documentation
-    └── docs/                  # เอกสารต่างๆ
+    └── docs/                     # เอกสารประกอบหลักสูตร
 ```
 
-## 🎨 ธีม Modern Gradient
+-----
 
-### สีหลัก
-- **พื้นหลัง**: `linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)`
-- **การ์ด**: `rgba(255, 255, 255, 0.95)` with `backdrop-filter: blur(10px)`
-- **ไฮไลท์**: `linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)`
-- **สำเร็จ**: `linear-gradient(135deg, #4CAF50 0%, #45a049 100%)`
-- **เตือน**: `linear-gradient(135deg, #ff9800 0%, #f57c00 100%)`
+## 🎨 ธีม Modern Gradient สุดล้ำ\! 🌈
 
-### คุณสมบัติ
-- ✅ Responsive Design
-- ✅ Glassmorphism Effect
-- ✅ Animation และ Transition
-- ✅ Progress Circle แบบเรียลไทม์
-- ✅ Interactive Elements
-- ✅ ระบบบันทึกข้อมูลผู้ใช้
-- ✅ ระบบรางวัล (Achievements)
+หลักสูตรนี้มาพร้อมกับดีไซน์ที่สวยงามและทันสมัยด้วยธีม **Modern Gradient** ที่ใช้สีสันสดใสและการแสดงผลแบบ **Glassmorphism Effect** ให้ประสบการณ์การเรียนรู้ที่สบายตา
 
-## 📚 Episode ทั้งหมด
+### ✨ สีหลักที่ใช้ 🖌️
 
-### Phase 1: Foundation (พื้นฐาน)
-1. **EP01**: Introduction to Programming ✅
-2. **EP02**: Setting Up Environment
-3. **EP03**: Basic Programming Concepts
-4. **EP04**: Variables and Data Types
+  * **พื้นหลัง**: `linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)` (การไล่ระดับสีที่สวยงาม)
+  * **การ์ด**: `rgba(255, 255, 255, 0.95)` พร้อม `backdrop-filter: blur(10px)` (เอฟเฟกต์กระจกฝ้า)
+  * **ไฮไลท์**: `linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)`
+  * **สำเร็จ**: `linear-gradient(135deg, #4CAF50 0%, #45a049 100%)`
+  * **เตือน**: `linear-gradient(135deg, #ff9800 0%, #f57c00 100%)`
 
-### Phase 2: Core Concepts (แนวคิดหลัก)
-5. **EP05**: Operators and Expressions
-6. **EP06**: Control Structures
-7. **EP07**: Functions and Methods
-8. **EP08**: Data Structures
+### ✅ คุณสมบัติเด่นของธีมและระบบ 🌟
 
-### Phase 3: Advanced Topics (หัวข้อขั้นสูง)
-9. **EP09**: Error Handling
+  * **Responsive Design**: รองรับการแสดงผลบนทุกอุปกรณ์ 📱💻
+  * **Glassmorphism Effect**: ดีไซน์โปร่งแสงทันสมัย ✨
+  * **Animation และ Transition**: การเคลื่อนไหวที่นุ่มนวลและน่าสนใจ 💫
+  * **Progress Circle แบบเรียลไทม์**: ดูความคืบหน้าได้ทันที 📊
+  * **Interactive Elements**: องค์ประกอบที่โต้ตอบกับผู้ใช้ได้ 🤝
+  * **ระบบบันทึกข้อมูลผู้ใช้**: จดจำข้อมูลการเรียนของคุณ 💾
+  * **ระบบรางวัล (Achievements)**: เพิ่มแรงจูงใจในการเรียนรู้ 🏆
+
+-----
+
+## 📚 Episode ทั้งหมด 12 ตอน\! 🎓
+
+หลักสูตรแบ่งออกเป็น 3 เฟส เพื่อให้คุณเรียนรู้ได้อย่างเป็นระบบ:
+
+### Phase 1: Foundation (พื้นฐานที่แข็งแกร่ง) 💪
+
+1.  **EP01**: Introduction to Programming ✅ (พร้อมให้เรียนรู้แล้ว\!)
+2.  **EP02**: Setting Up Environment
+3.  **EP03**: Basic Programming Concepts
+4.  **EP04**: Variables and Data Types
+
+### Phase 2: Core Concepts (แนวคิดหลักที่ต้องรู้) 🧠
+
+5.  **EP05**: Operators and Expressions
+6.  **EP06**: Control Structures
+7.  **EP07**: Functions and Methods
+8.  **EP08**: Data Structures
+
+### Phase 3: Advanced Topics (หัวข้อขั้นสูงสำหรับมือโปร) 📈
+
+9.  **EP09**: Error Handling
 10. **EP10**: File Operations
-11. **EP11**: AI-Vibe Coding
-12. **EP12**: Final Projects
+11. **EP11**: AI-Vibe Coding (เรียนรู้การใช้ AI ในการเขียนโค้ด)
+12. **EP12**: Final Projects (สร้างโปรเจกต์จริง\!)
 
-## 🎯 คุณสมบัติพิเศษ
+-----
 
-### ✅ สำหรับมือใหม่
-- เนื้อหาละเอียดมาก
-- อธิบายทุกบรรทัดโค้ด
-- ตัวอย่างที่เข้าใจง่าย
-- แบบฝึกหัดเป็นขั้นตอน
+## 🎯 คุณสมบัติพิเศษของหลักสูตร 💖
 
-### ✅ Interactive Learning
-- Quiz และแบบฝึกหัด
-- ข้อสอบเขียนโค้ดจริง
-- ระบบตรวจคำตอบอัตโนมัติ
-- Copy โค้ดได้
+### ✅ สำหรับมือใหม่โดยเฉพาะ\! 👶
 
-### ✅ Progress Tracking
-- ติดตามความคืบหน้าแบบ %
-- บันทึกอัตโนมัติใน localStorage
-- ส่งออกและนำเข้าข้อมูลความคืบหน้า
-- แสดงสถิติการเรียน
+  * **เนื้อหาละเอียดมาก**: อธิบายทุกส่วนอย่างละเอียด 🔍
+  * **อธิบายทุกบรรทัดโค้ด**: เข้าใจทุกขั้นตอนการเขียน 📝
+  * **ตัวอย่างที่เข้าใจง่าย**: เรียนรู้จากสถานการณ์จริง 💡
+  * **แบบฝึกหัดเป็นขั้นตอน**: ฝึกฝนตามลำดับ 🚶‍♂️
 
-### ✅ User Session
-- บันทึกเวลาเรียน
-- ติดตาม Streak การเรียน
-- บันทึกการเข้าชมล่าสุด
-- ระบบ Achievements
+### ✅ Interactive Learning สนุกไม่น่าเบื่อ\! 🎉
 
-## 🛠️ เทคโนโลยีที่ใช้
+  * **Quiz และแบบฝึกหัด**: ทดสอบความเข้าใจ ❓
+  * **ข้อสอบเขียนโค้ดจริง**: ลงมือปฏิบัติจริง 👨‍💻
+  * **ระบบตรวจคำตอบอัตโนมัติ**: รู้ผลทันที ✅
+  * **Copy โค้ดได้**: สะดวกสบายในการฝึกฝน 📋
 
-- **Frontend**: HTML5, CSS3, JavaScript (Vanilla)
-- **Theme**: Modern Gradient with Glassmorphism
-- **Icons**: Font Awesome + Emoji
-- **Fonts**: Kanit (Thai-friendly)
-- **Storage**: localStorage
-- **Server**: Python HTTP Server / Node.js http-server
+### ✅ Progress Tracking ติดตามความคืบหน้าของคุณ 📊
 
-## 📱 รองรับอุปกรณ์
+  * **ติดตามความคืบหน้าแบบ %**: เห็นภาพรวมชัดเจน 📈
+  * **บันทึกอัตโนมัติใน localStorage**: ไม่ต้องกลัวข้อมูลหาย 💾
+  * **ส่งออกและนำเข้าข้อมูลความคืบหน้า**: ย้ายข้อมูลได้ง่าย 🔄
+  * **แสดงสถิติการเรียน**: ดูพัฒนาการของคุณ 🚀
 
-- ✅ Desktop (Windows, Mac, Linux)
-- ✅ Tablet (iPad, Android)
-- ✅ Mobile (iOS, Android)
-- ✅ All Modern Browsers
+### ✅ User Session บันทึกข้อมูลการเรียนของคุณ 👤
 
-## 🎓 หลังเรียนจบ
+  * **บันทึกเวลาเรียน**: รู้ว่าใช้เวลาไปเท่าไหร่ ⏰
+  * **ติดตาม Streak การเรียน**: สร้างนิสัยการเรียนที่ดี 🗓️
+  * **บันทึกการเข้าชมล่าสุด**: กลับมาเรียนต่อได้ทันที 📍
+  * **ระบบ Achievements**: สะสมความสำเร็จไปพร้อมกัน 🏅
 
-คุณจะสามารถ:
-- ✅ เขียนโค้ดได้ 3 ภาษา
-- ✅ สร้างโปรเจกต์จริง
-- ✅ ใช้ AI ช่วยเขียนโค้ด
-- ✅ มี Portfolio พร้อมหางาน
-- ✅ เตรียมตัวสัมภาษณ์งาน
+-----
 
-## 🤝 การสนับสนุน
+## 🛠️ เทคโนโลยีที่ใช้ในการสร้างหลักสูตร 💡
 
-หากมีปัญหาหรือข้อสงสัย:
-1. ดูเอกสารใน `docs/`
-2. ใช้ Cheat Sheets ใน `resources/`
-3. ทบทวนเนื้อหาใน Episodes
+  * **Frontend**: **HTML5, CSS3, JavaScript (Vanilla)** (พื้นฐานที่แข็งแกร่ง)
+  * **Theme**: **Modern Gradient with Glassmorphism** (สวยงามและทันสมัย)
+  * **Icons**: **Font Awesome + Emoji** (ไอคอนที่เข้าใจง่ายและน่ารัก)
+  * **Fonts**: **Kanit (Thai-friendly)** (ฟอนต์ภาษาไทยที่อ่านสบายตา)
+  * **Storage**: **localStorage** (สำหรับบันทึกข้อมูลผู้ใช้)
+  * **Server**: **Python HTTP Server / Node.js http-server** (ใช้งานง่าย)
 
-## 📄 License
+-----
 
-สร้างด้วย ❤️ โดย ZirconX สำหรับผู้ที่ต้องการเริ่มต้นเส้นทาง Developer
+## 📱 รองรับอุปกรณ์หลากหลาย\! 💻
 
----
+ไม่ว่าคุณจะใช้คอมพิวเตอร์ แท็บเล็ต หรือสมาร์ทโฟน ก็สามารถเรียนรู้ได้ทุกที่ทุกเวลา\!
 
-**🚀 พร้อมเริ่มต้นแล้วใช่ไหม? เปิด `start-server.bat` และไปที่ `http://localhost:8000`**
+  * ✅ **Desktop** (Windows, Mac, Linux)
+  * ✅ **Tablet** (iPad, Android)
+  * ✅ **Mobile** (iOS, Android)
+  * ✅ **All Modern Browsers**
+
+-----
+
+## 🎓 หลังเรียนจบ คุณจะกลายเป็น... 🚀
+
+เมื่อเรียนจบหลักสูตรนี้ คุณจะมีความสามารถและทักษะที่พร้อมสำหรับเส้นทาง Developer:
+
+  * ✅ **เขียนโค้ดได้ 3 ภาษา** อย่างมั่นใจ 👨‍💻
+  * ✅ **สร้างโปรเจกต์จริง** ที่แสดงศักยภาพของคุณ 💡
+  * ✅ **ใช้ AI ช่วยเขียนโค้ด** เพิ่มความเร็วและประสิทธิภาพ 🤖
+  * ✅ มี **Portfolio** พร้อมสำหรับหางาน 📁
+  * ✅ **เตรียมตัวสัมภาษณ์งาน** ได้อย่างมืออาชีพ\! 💼
+
+-----
+
+## 🤝 การสนับสนุนและช่วยเหลือ 🙋‍♀️
+
+หากคุณมีปัญหาหรือข้อสงสัยระหว่างการเรียนรู้ ไม่ต้องกังวล\!
+
+1.  ศึกษาเอกสารในโฟลเดอร์ `docs/`
+2.  ใช้ **Cheat Sheets** ในโฟลเดอร์ `resources/` เพื่อทบทวนคำสั่งสำคัญ
+3.  ทบทวนเนื้อหาในแต่ละ **Episodes** อีกครั้ง
+
+-----
+
+📄 **License**: สร้างด้วย ❤️ โดย ZirconX สำหรับผู้ที่ต้องการเริ่มต้นเส้นทาง Developer
+
+-----
+
+**🚀 พร้อมที่จะเริ่มต้นการผจญภัยในโลกของการเขียนโค้ดแล้วใช่ไหม? เปิด `start-server.bat` แล้วไปที่ `http://localhost:8000` เลย\! ✨**
