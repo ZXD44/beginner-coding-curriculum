@@ -1,423 +1,90 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Episode 4: Variables and Data Types</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'slate-dark': '#0f172a',
-                        'slate-medium': '#1e293b',
-                        'slate-light': '#334155',
-                        'emerald-soft': '#10b981',
-                        'emerald-bright': '#34d399',
-                        'cyan-soft': '#06b6d4',
-                        'cyan-bright': '#22d3ee',
-                        'purple-soft': '#8b5cf6',
-                        'purple-bright': '#a78bfa',
-                        'amber-soft': '#f59e0b',
-                        'amber-bright': '#fbbf24',
-                        'gray-text': '#e2e8f0',
-                        'gray-muted': '#94a3b8',
-                        'gray-subtle': '#64748b'
-                    },
-                    fontFamily: {
-                        'kanit': ['Kanit', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            font-family: 'Kanit', sans-serif;
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #f59e0b, #10b981);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .glass-effect {
-            backdrop-filter: blur(10px);
-            background: rgba(30, 41, 59, 0.8);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บทที่ 4: ตัวแปรและชนิดข้อมูล</title>
+  <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body class="min-h-screen text-gray-text">
-    <div class="max-w-5xl mx-auto px-5 py-5">
-        <!-- Navigation -->
-        <nav class="glass-effect border-2 border-amber-soft rounded-2xl p-4 mb-5 flex justify-between items-center">
-            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-soft to-emerald-soft rounded-t-2xl"></div>
-            <a href="../../index.html" class="bg-amber-soft text-slate-dark px-4 py-2 rounded-xl font-medium hover:bg-amber-bright transition-all duration-300">🏠 หน้าหลัก</a>
-            <div class="text-center">
-                <span class="block text-sm text-gray-muted">Episode 4</span>
-                <span class="block font-semibold text-lg text-gray-text">Variables and Data Types</span>
-            </div>
-            <a href="../ep05-operators/index.html" class="bg-emerald-soft text-slate-dark px-4 py-2 rounded-xl font-medium hover:bg-emerald-bright transition-all duration-300">Episode 5 →</a>
-        </nav>
+<body data-ep="4">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../../index.html" class="brand">← หน้าหลัก</a>
+      <div class="topbar-actions" style="flex:1; max-width:320px;">
+        <span>บทที่ 4</span>
+        <div class="progress-track"><div class="progress-fill" id="epBar" style="width:0%"></div></div>
+        <span class="progress-label" id="epPercent">0%</span>
+      </div>
+    </div>
+  </header>
 
-        <!-- Progress Bar -->
-        <div class="glass-effect border-2 border-amber-soft rounded-2xl p-5 mb-6 text-center">
-            <div class="bg-slate-light rounded-full h-3 overflow-hidden mb-3">
-                <div class="bg-gradient-to-r from-amber-soft to-amber-bright h-full rounded-full transition-all duration-500" id="episode-progress" style="width: 0%"></div>
-            </div>
-            <div class="text-amber-bright font-semibold text-lg">
-                <span id="progress-percentage">0%</span> เสร็จแล้ว
-            </div>
+  <main class="container">
+    <article class="ep-body">
+      <div class="ep-header">
+        <h1>บทที่ 4: ตัวแปรและชนิดข้อมูล</h1>
+        <p>สร้างกล่องเก็บข้อมูล และรู้จักชนิดข้อมูลพื้นฐาน 4 แบบ</p>
+      </div>
+
+      <section class="ep-section">
+        <h2>1. ชนิดข้อมูลพื้นฐาน</h2>
+        <div class="box">
+          <ul>
+            <li><strong>String</strong> — ข้อความ เช่น <code>"สมชาย"</code></li>
+            <li><strong>Number / Int / Float</strong> — ตัวเลข เช่น <code>20</code>, <code>3.14</code></li>
+            <li><strong>Boolean</strong> — ค่าจริง/เท็จ (<code>true</code> / <code>false</code>)</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="ep-section">
+        <h2>2. การประกาศตัวแปร</h2>
+        <div class="tabs">
+          <button type="button" class="active" data-tab="js">JavaScript</button>
+          <button type="button" data-tab="py">Python</button>
+          <button type="button" data-tab="go">Golang</button>
+        </div>
+        <pre class="code" data-panel="js"><code>let name = "Alex";
+const age = 20;
+let isStudent = true;
+console.log(name, age, isStudent);</code></pre>
+        <pre class="code hidden" data-panel="py"><code>name = "Alex"
+age = 20
+is_student = True
+print(name, age, is_student)</code></pre>
+        <pre class="code hidden" data-panel="go"><code>name := "Alex"
+age := 20
+isStudent := true
+fmt.Println(name, age, isStudent)</code></pre>
+      </section>
+
+      <section class="ep-section">
+        <h2>3. แบบฝึกหัด</h2>
+        <div class="quiz" data-task="1" data-answer="c">
+          <p>1. ค่า true / false จัดเป็นข้อมูลชนิดใด?</p>
+          <div class="quiz-opts">
+            <button type="button" data-opt="a">String</button>
+            <button type="button" data-opt="b">Number</button>
+            <button type="button" data-opt="c">Boolean</button>
+          </div>
+          <div class="quiz-msg"></div>
         </div>
 
-        <!-- Episode Content -->
-        <main class="glass-effect border-2 border-amber-soft rounded-3xl p-8">
-            <header class="text-center mb-10 pb-5 border-b border-slate-light">
-                <h1 class="text-4xl font-bold gradient-text mb-3">📦 Episode 4: Variables and Data Types</h1>
-                <p class="text-xl text-gray-muted font-light">ตัวแปรและชนิดข้อมูล - กล่องเก็บข้อมูล</p>
-            </header>
+        <div class="quiz runner" data-task="2" data-expect="25">
+          <p>2. สร้างตัวแปร <code>age</code> ให้มีค่า <code>25</code> แล้วแสดงออกทาง console.log</p>
+          <textarea>let age = 0;
+console.log(age);</textarea>
+          <button type="button" class="btn btn-primary run-btn">รันโค้ด</button>
+          <div class="runner-out">(ผลลัพธ์จะแสดงที่นี่)</div>
+          <div class="quiz-msg"></div>
+        </div>
+      </section>
 
-            <!-- Learning Objectives -->
-            <section class="mb-10">
-                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-amber-soft">🎯 จุดประสงค์การเรียนรู้</h2>
-                <ul class="space-y-4">
-                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-amber-soft relative pl-12 text-gray-text">
-                        <div class="absolute left-4 top-4 text-xl">🎯</div>
-                        เข้าใจแนวคิดของตัวแปร (Variables)
-                    </li>
-                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-amber-soft relative pl-12 text-gray-text">
-                        <div class="absolute left-4 top-4 text-xl">🎯</div>
-                        รู้จักชนิดข้อมูลพื้นฐาน (Data Types)
-                    </li>
-                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-amber-soft relative pl-12 text-gray-text">
-                        <div class="absolute left-4 top-4 text-xl">🎯</div>
-                        สามารถประกาศและใช้ตัวแปรได้
-                    </li>
-                    <li class="bg-slate-light/50 p-4 rounded-xl border-l-4 border-amber-soft relative pl-12 text-gray-text">
-                        <div class="absolute left-4 top-4 text-xl">🎯</div>
-                        เข้าใจการแปลงชนิดข้อมูล
-                    </li>
-                </ul>
-            </section>
-
-            <!-- Theory Section -->
-            <section class="mb-10">
-                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-emerald-soft">📚 ทฤษฎี: ตัวแปรและชนิดข้อมูล</h2>
-                
-                <div class="glass-effect border border-slate-light rounded-2xl p-6 mb-6">
-                    <h3 class="text-2xl font-semibold text-gray-text mb-4 flex items-center gap-3">
-                        <span class="text-3xl">📦</span> ตัวแปร (Variables) คืออะไร?
-                    </h3>
-                    <p class="text-gray-text mb-4 text-lg leading-relaxed">
-                        <strong>ตัวแปร</strong> คือกล่องที่ใช้เก็บข้อมูล เหมือนกล่องที่มีป้ายชื่อติดไว้
-                    </p>
-                    
-                    <div class="bg-amber-soft/20 border border-amber-soft rounded-xl p-4 mt-4">
-                        <h4 class="text-lg font-semibold text-amber-bright mb-3">🌟 ตัวอย่างในชีวิตจริง:</h4>
-                        <p class="text-gray-text mb-3">เหมือนกล่องเก็บของ:</p>
-                        <ul class="space-y-2 text-gray-text ml-4">
-                            <li>📦 กล่อง "ชื่อ" → เก็บ "สมชาย"</li>
-                            <li>📦 กล่อง "อายุ" → เก็บ 25</li>
-                            <li>📦 กล่อง "เงินเดือน" → เก็บ 30000.50</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <div class="glass-effect border border-slate-light rounded-2xl p-6">
-                        <h3 class="text-xl font-semibold text-emerald-bright mb-4 flex items-center gap-2">
-                            <span class="text-2xl">🔤</span> String (ข้อความ)
-                        </h3>
-                        <p class="text-gray-text mb-3">เก็บข้อความ ต้องใส่เครื่องหมาย ""</p>
-                        <div class="bg-slate-dark rounded-lg p-3 font-mono text-sm">
-                            <code class="text-emerald-bright">let name = "สมชาย";</code>
-                        </div>
-                    </div>
-
-                    <div class="glass-effect border border-slate-light rounded-2xl p-6">
-                        <h3 class="text-xl font-semibold text-cyan-bright mb-4 flex items-center gap-2">
-                            <span class="text-2xl">🔢</span> Number (ตัวเลข)
-                        </h3>
-                        <p class="text-gray-text mb-3">เก็บตัวเลข ไม่ต้องใส่เครื่องหมาย ""</p>
-                        <div class="bg-slate-dark rounded-lg p-3 font-mono text-sm">
-                            <code class="text-cyan-bright">let age = 25;</code>
-                        </div>
-                    </div>
-
-                    <div class="glass-effect border border-slate-light rounded-2xl p-6">
-                        <h3 class="text-xl font-semibold text-purple-bright mb-4 flex items-center gap-2">
-                            <span class="text-2xl">✅</span> Boolean (จริง/เท็จ)
-                        </h3>
-                        <p class="text-gray-text mb-3">เก็บค่า true หรือ false</p>
-                        <div class="bg-slate-dark rounded-lg p-3 font-mono text-sm">
-                            <code class="text-purple-bright">let isStudent = true;</code>
-                        </div>
-                    </div>
-
-                    <div class="glass-effect border border-slate-light rounded-2xl p-6">
-                        <h3 class="text-xl font-semibold text-amber-bright mb-4 flex items-center gap-2">
-                            <span class="text-2xl">📋</span> Array (รายการ)
-                        </h3>
-                        <p class="text-gray-text mb-3">เก็บข้อมูลหลายตัวในรายการ</p>
-                        <div class="bg-slate-dark rounded-lg p-3 font-mono text-sm">
-                            <code class="text-amber-bright">let colors = ["แดง", "เขียว", "น้ำเงิน"];</code>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Examples -->
-            <section class="mb-10">
-                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-purple-soft">💡 ตัวอย่างการใช้งาน</h2>
-                
-                <div class="flex gap-3 mb-6">
-                    <button class="tab-btn bg-amber-soft text-slate-dark px-6 py-3 rounded-xl font-medium hover:bg-amber-bright transition-all duration-300 active" onclick="showExample('javascript')">JavaScript</button>
-                    <button class="tab-btn bg-slate-light text-gray-text px-6 py-3 rounded-xl font-medium hover:bg-emerald-soft hover:text-slate-dark transition-all duration-300" onclick="showExample('python')">Python</button>
-                    <button class="tab-btn bg-slate-light text-gray-text px-6 py-3 rounded-xl font-medium hover:bg-cyan-soft hover:text-slate-dark transition-all duration-300" onclick="showExample('golang')">Golang</button>
-                </div>
-
-                <div id="javascript-example" class="example-content">
-                    <div class="glass-effect border border-slate-light rounded-xl p-6">
-                        <h3 class="text-xl font-semibold text-amber-bright mb-4">🟨 JavaScript: ตัวแปรและชนิดข้อมูล</h3>
-                        <div class="bg-slate-dark rounded-xl p-4 font-mono text-sm mb-4">
-                            <pre><code class="text-gray-text">// ประกาศตัวแปร
-let name = "สมชาย";        // String
-let age = 25;             // Number
-let salary = 30000.50;    // Number (ทศนิยม)
-let isWorking = true;     // Boolean
-let hobbies = ["อ่านหนังสือ", "ฟังเพลง"]; // Array
-
-// แสดงผล
-console.log("ชื่อ: " + name);
-console.log("อายุ: " + age + " ปี");
-console.log("เงินเดือน: " + salary + " บาท");
-console.log("กำลังทำงาน: " + isWorking);
-console.log("งานอดิเรก: " + hobbies[0]);</code></pre>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="python-example" class="example-content hidden">
-                    <div class="glass-effect border border-slate-light rounded-xl p-6">
-                        <h3 class="text-xl font-semibold text-emerald-bright mb-4">🐍 Python: ตัวแปรและชนิดข้อมูล</h3>
-                        <div class="bg-slate-dark rounded-xl p-4 font-mono text-sm mb-4">
-                            <pre><code class="text-gray-text"># ประกาศตัวแปร
-name = "สมชาย"           # String
-age = 25                # Integer
-salary = 30000.50       # Float
-is_working = True       # Boolean
-hobbies = ["อ่านหนังสือ", "ฟังเพลง"]  # List
-
-# แสดงผล
-print("ชื่อ:", name)
-print("อายุ:", age, "ปี")
-print("เงินเดือน:", salary, "บาท")
-print("กำลังทำงาน:", is_working)
-print("งานอดิเรก:", hobbies[0])</code></pre>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="golang-example" class="example-content hidden">
-                    <div class="glass-effect border border-slate-light rounded-xl p-6">
-                        <h3 class="text-xl font-semibold text-cyan-bright mb-4">🐹 Golang: ตัวแปรและชนิดข้อมูล</h3>
-                        <div class="bg-slate-dark rounded-xl p-4 font-mono text-sm mb-4">
-                            <pre><code class="text-gray-text">package main
-
-import "fmt"
-
-func main() {
-    // ประกาศตัวแปร
-    var name string = "สมชาย"
-    var age int = 25
-    var salary float64 = 30000.50
-    var isWorking bool = true
-    hobbies := []string{"อ่านหนังสือ", "ฟังเพลง"}
-
-    // แสดงผล
-    fmt.Println("ชื่อ:", name)
-    fmt.Println("อายุ:", age, "ปี")
-    fmt.Println("เงินเดือน:", salary, "บาท")
-    fmt.Println("กำลังทำงาน:", isWorking)
-    fmt.Println("งานอดิเรก:", hobbies[0])
-}</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Exercises -->
-            <section class="mb-10">
-                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-purple-soft">✏️ แบบฝึกหัด</h2>
-                
-                <div class="space-y-6">
-                    <div class="bg-amber-soft/20 border border-amber-soft rounded-2xl p-6">
-                        <h3 class="text-xl font-semibold text-amber-bright mb-4">📝 แบบฝึกหัดที่ 1: ชนิดข้อมูล</h3>
-                        <div class="mb-4">
-                            <p class="text-gray-text font-semibold mb-4"><strong>คำถาม:</strong> "Hello World" เป็นชนิดข้อมูลแบบไหน?</p>
-                            <div class="space-y-2">
-                                <label class="flex items-center p-3 bg-slate-light/50 rounded-xl cursor-pointer hover:bg-slate-light transition-all duration-300">
-                                    <input type="radio" name="q1" value="a" class="mr-3 accent-amber-soft"> String
-                                </label>
-                                <label class="flex items-center p-3 bg-slate-light/50 rounded-xl cursor-pointer hover:bg-slate-light transition-all duration-300">
-                                    <input type="radio" name="q1" value="b" class="mr-3 accent-amber-soft"> Number
-                                </label>
-                                <label class="flex items-center p-3 bg-slate-light/50 rounded-xl cursor-pointer hover:bg-slate-light transition-all duration-300">
-                                    <input type="radio" name="q1" value="c" class="mr-3 accent-amber-soft"> Boolean
-                                </label>
-                            </div>
-                            <button onclick="checkAnswer('q1', 'a', 1)" class="mt-4 bg-amber-soft text-slate-dark px-6 py-2 rounded-xl font-medium hover:bg-amber-bright transition-all duration-300">ตรวจคำตอบ</button>
-                            <div id="result1" class="mt-3"></div>
-                        </div>
-                    </div>
-
-                    <div class="bg-emerald-soft/20 border border-emerald-soft rounded-2xl p-6">
-                        <h3 class="text-xl font-semibold text-emerald-bright mb-4">📝 แบบฝึกหัดที่ 2: การประกาศตัวแปร</h3>
-                        <div class="mb-4">
-                            <p class="text-gray-text font-semibold mb-4"><strong>โจทย์:</strong> เขียนโค้ด JavaScript สร้างตัวแปร "score" เก็บคะแนน 95</p>
-                            <textarea id="code-input" placeholder="เขียนโค้ดที่นี่..." class="w-full h-20 bg-slate-dark border border-slate-light rounded-xl p-3 text-gray-text font-mono resize-none focus:border-emerald-soft focus:outline-none"></textarea>
-                            <button onclick="checkCode()" class="mt-4 bg-emerald-soft text-slate-dark px-6 py-2 rounded-xl font-medium hover:bg-emerald-bright transition-all duration-300">ตรวจคำตอบ</button>
-                            <div id="result2" class="mt-3"></div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Summary -->
-            <section class="mb-10">
-                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-emerald-soft">📋 สรุป Episode 4</h2>
-                <div class="bg-emerald-soft/20 border border-emerald-soft rounded-2xl p-6 mb-6">
-                    <h3 class="text-2xl font-semibold text-emerald-bright mb-4">🎉 ยินดีด้วย! คุณได้เรียนรู้:</h3>
-                    <ul class="space-y-2">
-                        <li class="flex items-center gap-3 text-gray-text">
-                            <span class="text-emerald-bright">✅</span> แนวคิดของตัวแปร (Variables)
-                        </li>
-                        <li class="flex items-center gap-3 text-gray-text">
-                            <span class="text-emerald-bright">✅</span> ชนิดข้อมูลพื้นฐาน (String, Number, Boolean, Array)
-                        </li>
-                        <li class="flex items-center gap-3 text-gray-text">
-                            <span class="text-emerald-bright">✅</span> การประกาศและใช้ตัวแปร
-                        </li>
-                        <li class="flex items-center gap-3 text-gray-text">
-                            <span class="text-emerald-bright">✅</span> ความแตกต่างระหว่างภาษาต่างๆ
-                        </li>
-                    </ul>
-                </div>
-                
-                <div class="bg-emerald-soft/20 border border-emerald-soft rounded-2xl p-6 text-center">
-                    <h3 class="text-2xl font-semibold text-emerald-bright mb-4">🚀 ขั้นตอนต่อไป:</h3>
-                    <p class="text-gray-text mb-6 text-lg">ใน Episode 5 เราจะเรียนรู้เรื่องตัวดำเนินการ (Operators)</p>
-                    <a href="../ep05-operators/index.html" class="inline-block bg-gradient-to-r from-emerald-soft to-emerald-bright text-slate-dark px-8 py-4 rounded-full font-semibold text-lg hover:from-emerald-bright hover:to-emerald-soft transition-all duration-300 hover:-translate-y-1 shadow-lg">ไป Episode 5 →</a>
-                </div>
-            </section>
-        </main>
-    </div>
-
-    <script>
-        let correctAnswers = 0;
-        const totalQuestions = 2;
-
-        function showExample(language) {
-            document.querySelectorAll('.example-content').forEach(content => {
-                content.classList.add('hidden');
-            });
-            
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('bg-amber-soft', 'bg-emerald-soft', 'bg-cyan-soft');
-                btn.classList.add('bg-slate-light', 'text-gray-text');
-            });
-            
-            document.getElementById(language + '-example').classList.remove('hidden');
-            
-            const activeBtn = event.target;
-            activeBtn.classList.remove('bg-slate-light', 'text-gray-text');
-            if (language === 'javascript') {
-                activeBtn.classList.add('bg-amber-soft', 'text-slate-dark');
-            } else if (language === 'python') {
-                activeBtn.classList.add('bg-emerald-soft', 'text-slate-dark');
-            } else if (language === 'golang') {
-                activeBtn.classList.add('bg-cyan-soft', 'text-slate-dark');
-            }
-        }
-
-        function checkAnswer(questionName, correctAnswer, questionNumber) {
-            const selected = document.querySelector(`input[name="${questionName}"]:checked`);
-            const resultDiv = document.getElementById(`result${questionNumber}`);
-            
-            if (!selected) {
-                resultDiv.innerHTML = '<span class="text-amber-bright bg-amber-soft/20 px-3 py-2 rounded-lg border border-amber-soft">กรุณาเลือกคำตอบ</span>';
-                return;
-            }
-            
-            if (selected.value === correctAnswer) {
-                resultDiv.innerHTML = '<span class="text-emerald-bright bg-emerald-soft/20 px-3 py-2 rounded-lg border border-emerald-soft">✅ ถูกต้อง!</span>';
-                if (!resultDiv.classList.contains('answered-correct')) {
-                    correctAnswers++;
-                    resultDiv.classList.add('answered-correct');
-                    updateProgress();
-                }
-            } else {
-                resultDiv.innerHTML = '<span class="text-red-400 bg-red-500/20 px-3 py-2 rounded-lg border border-red-500">❌ ผิด ลองใหม่อีกครั้ง</span>';
-            }
-        }
-
-        function checkCode() {
-            const codeInput = document.getElementById('code-input');
-            const resultDiv = document.getElementById('result2');
-            const code = codeInput.value.trim().toLowerCase();
-            
-            if (!code) {
-                resultDiv.innerHTML = '<span class="text-amber-bright bg-amber-soft/20 px-3 py-2 rounded-lg border border-amber-soft">กรุณาเขียนโค้ด</span>';
-                return;
-            }
-            
-            if (code.includes('score') && code.includes('95') && (code.includes('let') || code.includes('var') || code.includes('const'))) {
-                resultDiv.innerHTML = '<span class="text-emerald-bright bg-emerald-soft/20 px-3 py-2 rounded-lg border border-emerald-soft">✅ ยอดเยี่ยม! คุณสร้างตัวแปรได้ถูกต้อง</span>';
-                if (!resultDiv.classList.contains('answered-correct')) {
-                    correctAnswers++;
-                    resultDiv.classList.add('answered-correct');
-                    updateProgress();
-                }
-            } else {
-                resultDiv.innerHTML = '<span class="text-amber-bright bg-amber-soft/20 px-3 py-2 rounded-lg border border-amber-soft">💡 ลองใช้ let score = 95;</span>';
-            }
-        }
-
-        function updateProgress() {
-            const progress = Math.round((correctAnswers / totalQuestions) * 100);
-            document.getElementById('episode-progress').style.width = progress + '%';
-            document.getElementById('progress-percentage').textContent = progress + '%';
-            
-            localStorage.setItem('ep4-progress', progress);
-            localStorage.setItem('ep4-completed', progress === 100);
-            
-            if (progress === 100) {
-                showCompletionMessage();
-            }
-        }
-
-        function showCompletionMessage() {
-            const message = document.createElement('div');
-            message.className = 'bg-gradient-to-r from-amber-soft to-emerald-soft text-slate-dark rounded-2xl p-6 text-center mt-6 animate-pulse';
-            message.innerHTML = `
-                <h3 class="text-2xl font-bold mb-2">🎉 ยินดีด้วย!</h3>
-                <p class="text-lg mb-1">คุณทำ Episode 4 เสร็จแล้ว!</p>
-                <p>ตอนนี้คุณพร้อมไป Episode 5 แล้ว</p>
-            `;
-            document.querySelector('section:last-child').appendChild(message);
-        }
-
-        window.addEventListener('load', function() {
-            const savedProgress = localStorage.getItem('ep4-progress');
-            if (savedProgress) {
-                document.getElementById('episode-progress').style.width = savedProgress + '%';
-                document.getElementById('progress-percentage').textContent = savedProgress + '%';
-            }
-        });
-    </script>
+      <nav class="ep-footer-nav">
+        <a href="../ep03-basic-concepts/index.html" class="btn btn-ghost">← บทที่ 3</a>
+        <a href="../ep05-operators/index.html" class="btn btn-primary">บทที่ 5: ตัวดำเนินการ →</a>
+      </nav>
+    </article>
+  </main>
+  <script src="../../js/ep.js"></script>
 </body>
 </html>

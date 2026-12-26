@@ -1,21 +1,11 @@
 {
   "name": "beginner-coding-curriculum",
-  "version": "1.0.0",
-  "description": "หลักสูตรการเรียนเขียนโค้ดพื้นฐานสำหรับมือใหม่ - A comprehensive beginner coding curriculum covering JavaScript, Python, and Golang",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "หลักสูตรการเรียนเขียนโค้ดพื้นฐานสำหรับมือใหม่ (JavaScript, Python, Golang)",
   "scripts": {
-    "start": "node js/navigation.js",
-    "test": "node testing/run-all-tests.js",
-    "test:content": "node testing/content-validator.js",
-    "test:progress": "node testing/progress-tracker-tests.js",
-    "test:exercises": "node testing/exercise-tester.js",
-    "serve": "python3 -m http.server 8000",
-    "setup": "node setup.js",
-    "check": "node check-system.js",
-    "backup": "node backup.js",
-    "backup:quick": "node backup.js --quick",
-    "install:all": "npm install && pip3 install -r requirements.txt",
-    "validate": "echo \"Validating curriculum structure...\" && node scripts/validate.js"
+    "serve": "python -m http.server 8000",
+    "serve:node": "npx http-server -p 8000",
+    "test": "node verify.mjs"
   },
   "keywords": [
     "education",
@@ -24,30 +14,16 @@
     "javascript",
     "python",
     "golang",
-    "curriculum",
-    "learning",
-    "coding",
-    "tutorial"
+    "curriculum"
   ],
-  "author": "Beginner Coding Curriculum Team",
+  "author": "ZirconX",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/beginner-coding-curriculum.git"
+    "url": "https://github.com/ZXD44/beginner-coding-curriculum.git"
   },
   "bugs": {
-    "url": "https://github.com/your-username/beginner-coding-curriculum/issues"
+    "url": "https://github.com/ZXD44/beginner-coding-curriculum/issues"
   },
-  "homepage": "https://github.com/your-username/beginner-coding-curriculum#readme",
-  "engines": {
-    "node": ">=16.0.0",
-    "npm": ">=8.0.0"
-  },
-  "devDependencies": {
-    "nodemon": "^3.0.1"
-  },
-  "dependencies": {
-    "express": "^4.18.2",
-    "cors": "^2.8.5"
-  }
+  "homepage": "https://github.com/ZXD44/beginner-coding-curriculum#readme"
 }

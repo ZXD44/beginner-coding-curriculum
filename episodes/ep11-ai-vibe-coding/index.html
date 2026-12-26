@@ -1,76 +1,73 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Episode 11: AI Vibe Coding</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'slate-dark': '#0f172a', 'slate-light': '#334155',
-                        'emerald-soft': '#10b981', 'cyan-soft': '#06b6d4',
-                        'purple-soft': '#8b5cf6', 'purple-bright': '#a78bfa',
-                        'amber-soft': '#f59e0b', 'gray-text': '#e2e8f0', 'gray-muted': '#94a3b8'
-                    },
-                    fontFamily: { 'kanit': ['Kanit', 'sans-serif'] }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); font-family: 'Kanit', sans-serif; }
-        .gradient-text { background: linear-gradient(135deg, #8b5cf6, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .glass-effect { backdrop-filter: blur(10px); background: rgba(30, 41, 59, 0.8); }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บทที่ 11: AI ช่วยเขียนโค้ด</title>
+  <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body class="min-h-screen text-gray-text">
-    <div class="max-w-5xl mx-auto px-5 py-5">
-        <nav class="glass-effect border-2 border-purple-soft rounded-2xl p-4 mb-5 flex justify-between items-center">
-            <a href="../../index.html" class="bg-purple-soft text-slate-dark px-4 py-2 rounded-xl font-medium">🏠 หน้าหลัก</a>
-            <div class="text-center">
-                <span class="block text-sm text-gray-muted">Episode 11</span>
-                <span class="block font-semibold text-lg">AI Vibe Coding</span>
-            </div>
-            <a href="../ep12-final-projects/index.html" class="bg-amber-soft text-slate-dark px-4 py-2 rounded-xl font-medium">Episode 12 →</a>
-        </nav>
-
-        <main class="glass-effect border-2 border-purple-soft rounded-3xl p-8">
-            <header class="text-center mb-10 pb-5 border-b border-slate-light">
-                <h1 class="text-4xl font-bold gradient-text mb-3">🤖 Episode 11: AI Vibe Coding</h1>
-                <p class="text-xl text-gray-muted font-light">การเขียนโค้ดยุค AI - ใช้ AI เป็นผู้ช่วย</p>
-            </header>
-
-            <section class="mb-10">
-                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-purple-soft">📚 ทฤษฎี: AI ในการเขียนโค้ด</h2>
-                
-                <div class="glass-effect border border-slate-light rounded-2xl p-6">
-                    <h3 class="text-2xl font-semibold text-gray-text mb-4">🤖 AI เป็นผู้ช่วยโปรแกรมเมอร์</h3>
-                    <p class="text-gray-text mb-4 text-lg">AI สามารถช่วยเขียนโค้ด แก้บัค และอธิบายโค้ดได้</p>
-                    
-                    <div class="bg-purple-soft/20 border border-purple-soft rounded-xl p-4">
-                        <h4 class="text-lg font-semibold text-purple-bright mb-3">🌟 เครื่องมือ AI ยอดนิยม:</h4>
-                        <ul class="space-y-2 text-gray-text ml-4">
-                            <li>• GitHub Copilot - ช่วยเขียนโค้ด</li>
-                            <li>• ChatGPT - อธิบายและแก้โค้ด</li>
-                            <li>• Claude - วิเคราะห์และปรับปรุงโค้ด</li>
-                            <li>• Cursor - IDE ที่มี AI ในตัว</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section class="mb-10">
-                <div class="bg-amber-soft/20 border border-amber-soft rounded-2xl p-6 text-center">
-                    <h3 class="text-2xl font-semibold text-amber-bright mb-4">🚀 ขั้นตอนต่อไป:</h3>
-                    <p class="text-gray-text mb-6 text-lg">ใน Episode 12 เราจะทำโปรเจคจบหลักสูตร</p>
-                    <a href="../ep12-final-projects/index.html" class="inline-block bg-gradient-to-r from-amber-soft to-purple-soft text-slate-dark px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:-translate-y-1 shadow-lg">ไป Episode 12 →</a>
-                </div>
-            </section>
-        </main>
+<body data-ep="11">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../../index.html" class="brand">← หน้าหลัก</a>
+      <div class="topbar-actions" style="flex:1; max-width:320px;">
+        <span>บทที่ 11</span>
+        <div class="progress-track"><div class="progress-fill" id="epBar" style="width:0%"></div></div>
+        <span class="progress-label" id="epPercent">0%</span>
+      </div>
     </div>
+  </header>
+
+  <main class="container">
+    <article class="ep-body">
+      <div class="ep-header">
+        <h1>บทที่ 11: AI ช่วยเขียนโค้ด (AI Vibe Coding)</h1>
+        <p>ใช้ AI เป็นผู้ช่วยเขียน ตรวจ และอธิบายโค้ดให้ทำงานเร็วขึ้น</p>
+      </div>
+
+      <section class="ep-section">
+        <h2>1. หลักการสั่ง AI (Prompting) ให้ได้โค้ดที่ดี</h2>
+        <div class="box">
+          <ul>
+            <li><strong>บอกบริบทชัด:</strong> ใช้ภาษาอะไร, ไฟล์ไหน, ต้องการผลลัพธ์แบบใด</li>
+            <li><strong>สั่งทีละงานเล็กๆ:</strong> แยกโจทย์ใหญ่เป็นขั้นตอนย่อย แก้ทีละจุด</li>
+            <li><strong>อ่านและรันตรวจเสมอ:</strong> อย่าก๊อปวางโดยไม่ทดสอบผลลัพธ์จริง</li>
+          </ul>
+        </div>
+        <pre class="code"><code>ตัวอย่าง Prompt ที่ดี:
+"เขียนฟังก์ชัน JavaScript รับค่า array ของตัวเลข แล้วคืนค่าผลรวม
+พร้อมตัวอย่างเรียกใช้ 1 บรรทัด"</code></pre>
+      </section>
+
+      <section class="ep-section">
+        <h2>2. แบบทดสอบ</h2>
+        <div class="quiz" data-task="1" data-answer="c">
+          <p>1. สิ่งที่ควรทำเสมอหลังจาก AI เขียนโค้ดให้คืออะไร?</p>
+          <div class="quiz-opts">
+            <button type="button" data-opt="a">ส่งขึ้น Production ทันที</button>
+            <button type="button" data-opt="b">ลบ Comment ทั้งหมดออก</button>
+            <button type="button" data-opt="c">อ่านทำความเข้าใจและทดสอบรันจริง</button>
+          </div>
+          <div class="quiz-msg"></div>
+        </div>
+
+        <div class="quiz" data-task="2" data-answer="a">
+          <p>2. การสั่ง AI แบบใดได้ผลลัพธ์แม่นยำกว่า?</p>
+          <div class="quiz-opts">
+            <button type="button" data-opt="a">ระบุภาษา อินพุต และผลลัพธ์ที่ต้องการชัดเจน</button>
+            <button type="button" data-opt="b">สั่งสั้นๆ ว่า "ทำเว็บให้หน่อย"</button>
+            <button type="button" data-opt="c">ไม่บอกข้อจำกัดใดๆ เลย</button>
+          </div>
+          <div class="quiz-msg"></div>
+        </div>
+      </section>
+
+      <nav class="ep-footer-nav">
+        <a href="../ep10-file-operations/index.html" class="btn btn-ghost">← บทที่ 10</a>
+        <a href="../ep12-final-projects/index.html" class="btn btn-primary">บทที่ 12: โปรเจคจบหลักสูตร →</a>
+      </nav>
+    </article>
+  </main>
+  <script src="../../js/ep.js"></script>
 </body>
 </html>

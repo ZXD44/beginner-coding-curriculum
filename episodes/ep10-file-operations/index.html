@@ -1,73 +1,80 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Episode 10: File Operations</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'slate-dark': '#0f172a', 'slate-light': '#334155',
-                        'emerald-soft': '#10b981', 'cyan-soft': '#06b6d4', 'cyan-bright': '#22d3ee',
-                        'purple-soft': '#8b5cf6', 'amber-soft': '#f59e0b',
-                        'gray-text': '#e2e8f0', 'gray-muted': '#94a3b8'
-                    },
-                    fontFamily: { 'kanit': ['Kanit', 'sans-serif'] }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); font-family: 'Kanit', sans-serif; }
-        .gradient-text { background: linear-gradient(135deg, #06b6d4, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .glass-effect { backdrop-filter: blur(10px); background: rgba(30, 41, 59, 0.8); }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บทที่ 10: จัดการไฟล์</title>
+  <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body class="min-h-screen text-gray-text">
-    <div class="max-w-5xl mx-auto px-5 py-5">
-        <nav class="glass-effect border-2 border-cyan-soft rounded-2xl p-4 mb-5 flex justify-between items-center">
-            <a href="../../index.html" class="bg-cyan-soft text-slate-dark px-4 py-2 rounded-xl font-medium">🏠 หน้าหลัก</a>
-            <div class="text-center">
-                <span class="block text-sm text-gray-muted">Episode 10</span>
-                <span class="block font-semibold text-lg">File Operations</span>
-            </div>
-            <a href="../ep11-ai-vibe-coding/index.html" class="bg-purple-soft text-slate-dark px-4 py-2 rounded-xl font-medium">Episode 11 →</a>
-        </nav>
-
-        <main class="glass-effect border-2 border-cyan-soft rounded-3xl p-8">
-            <header class="text-center mb-10 pb-5 border-b border-slate-light">
-                <h1 class="text-4xl font-bold gradient-text mb-3">📁 Episode 10: File Operations</h1>
-                <p class="text-xl text-gray-muted font-light">การทำงานกับไฟล์ - อ่าน เขียน และจัดการไฟล์</p>
-            </header>
-
-            <section class="mb-10">
-                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-cyan-soft">📚 ทฤษฎี: การทำงานกับไฟล์</h2>
-                
-                <div class="glass-effect border border-slate-light rounded-2xl p-6">
-                    <h3 class="text-2xl font-semibold text-gray-text mb-4">📄 การอ่านไฟล์</h3>
-                    <p class="text-gray-text mb-4 text-lg">การอ่านข้อมูลจากไฟล์เข้ามาในโปรแกรม</p>
-                    
-                    <div class="bg-cyan-soft/20 border border-cyan-soft rounded-xl p-4">
-                        <h4 class="text-lg font-semibold text-cyan-bright mb-3">🌟 ตัวอย่าง: อ่านไฟล์ (Node.js)</h4>
-                        <div class="bg-slate-dark rounded-lg p-3 font-mono text-sm">
-                            <code class="text-cyan-bright">const fs = require('fs');<br><br>fs.readFile('data.txt', 'utf8', (err, data) => {<br>&nbsp;&nbsp;if (err) throw err;<br>&nbsp;&nbsp;console.log(data);<br>});</code>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="mb-10">
-                <div class="bg-purple-soft/20 border border-purple-soft rounded-2xl p-6 text-center">
-                    <h3 class="text-2xl font-semibold text-purple-bright mb-4">🚀 ขั้นตอนต่อไป:</h3>
-                    <p class="text-gray-text mb-6 text-lg">ใน Episode 11 เราจะเรียนรู้การเขียนโค้ดยุค AI</p>
-                    <a href="../ep11-ai-vibe-coding/index.html" class="inline-block bg-gradient-to-r from-purple-soft to-cyan-soft text-slate-dark px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:-translate-y-1 shadow-lg">ไป Episode 11 →</a>
-                </div>
-            </section>
-        </main>
+<body data-ep="10">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../../index.html" class="brand">← หน้าหลัก</a>
+      <div class="topbar-actions" style="flex:1; max-width:320px;">
+        <span>บทที่ 10</span>
+        <div class="progress-track"><div class="progress-fill" id="epBar" style="width:0%"></div></div>
+        <span class="progress-label" id="epPercent">0%</span>
+      </div>
     </div>
+  </header>
+
+  <main class="container">
+    <article class="ep-body">
+      <div class="ep-header">
+        <h1>บทที่ 10: จัดการไฟล์ (File Operations)</h1>
+        <p>อ่านข้อมูลจากไฟล์ และบันทึกข้อความลงไฟล์บนเครื่อง</p>
+      </div>
+
+      <section class="ep-section">
+        <h2>1. ตัวอย่างการเขียนและอ่านไฟล์</h2>
+        <div class="tabs">
+          <button type="button" class="active" data-tab="js">Node.js</button>
+          <button type="button" data-tab="py">Python</button>
+          <button type="button" data-tab="go">Golang</button>
+        </div>
+        <pre class="code" data-panel="js"><code>const fs = require("fs");
+fs.writeFileSync("note.txt", "สวัสดี");
+const text = fs.readFileSync("note.txt", "utf8");
+console.log(text);</code></pre>
+        <pre class="code hidden" data-panel="py"><code>with open("note.txt", "w", encoding="utf-8") as f:
+    f.write("สวัสดี")
+
+with open("note.txt", "r", encoding="utf-8") as f:
+    print(f.read())</code></pre>
+        <pre class="code hidden" data-panel="go"><code>os.WriteFile("note.txt", []byte("สวัสดี"), 0644)
+data, _ := os.ReadFile("note.txt")
+fmt.Println(string(data))</code></pre>
+      </section>
+
+      <section class="ep-section">
+        <h2>2. แบบทดสอบ</h2>
+        <div class="quiz" data-task="1" data-answer="a">
+          <p>1. โมดูลใดใน Node.js ใช้จัดการไฟล์?</p>
+          <div class="quiz-opts">
+            <button type="button" data-opt="a">fs (File System)</button>
+            <button type="button" data-opt="b">http</button>
+            <button type="button" data-opt="c">math</button>
+          </div>
+          <div class="quiz-msg"></div>
+        </div>
+
+        <div class="quiz" data-task="2" data-answer="b">
+          <p>2. ใน Python คำสั่ง <code>with open(...)</code> มีข้อดีอย่างไร?</p>
+          <div class="quiz-opts">
+            <button type="button" data-opt="a">ลบไฟล์อัตโนมัติ</button>
+            <button type="button" data-opt="b">ปิดไฟล์ให้อัตโนมัติหลังใช้งานเสร็จ</button>
+            <button type="button" data-opt="c">บีบอัดไฟล์ให้เล็กลง</button>
+          </div>
+          <div class="quiz-msg"></div>
+        </div>
+      </section>
+
+      <nav class="ep-footer-nav">
+        <a href="../ep09-error-handling/index.html" class="btn btn-ghost">← บทที่ 9</a>
+        <a href="../ep11-ai-vibe-coding/index.html" class="btn btn-primary">บทที่ 11: AI ช่วยเขียนโค้ด →</a>
+      </nav>
+    </article>
+  </main>
+  <script src="../../js/ep.js"></script>
 </body>
 </html>

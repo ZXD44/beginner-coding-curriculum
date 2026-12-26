@@ -1,79 +1,83 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Episode 8: Data Structures</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'slate-dark': '#0f172a', 'slate-light': '#334155',
-                        'emerald-soft': '#10b981', 'cyan-soft': '#06b6d4',
-                        'purple-soft': '#8b5cf6', 'amber-soft': '#f59e0b', 'amber-bright': '#fbbf24',
-                        'gray-text': '#e2e8f0', 'gray-muted': '#94a3b8'
-                    },
-                    fontFamily: { 'kanit': ['Kanit', 'sans-serif'] }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); font-family: 'Kanit', sans-serif; }
-        .gradient-text { background: linear-gradient(135deg, #f59e0b, #10b981); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .glass-effect { backdrop-filter: blur(10px); background: rgba(30, 41, 59, 0.8); }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บทที่ 8: โครงสร้างข้อมูล</title>
+  <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body class="min-h-screen text-gray-text">
-    <div class="max-w-5xl mx-auto px-5 py-5">
-        <nav class="glass-effect border-2 border-amber-soft rounded-2xl p-4 mb-5 flex justify-between items-center">
-            <a href="../../index.html" class="bg-amber-soft text-slate-dark px-4 py-2 rounded-xl font-medium">🏠 หน้าหลัก</a>
-            <div class="text-center">
-                <span class="block text-sm text-gray-muted">Episode 8</span>
-                <span class="block font-semibold text-lg">Data Structures</span>
-            </div>
-            <a href="../ep09-error-handling/index.html" class="bg-emerald-soft text-slate-dark px-4 py-2 rounded-xl font-medium">Episode 9 →</a>
-        </nav>
-
-        <main class="glass-effect border-2 border-amber-soft rounded-3xl p-8">
-            <header class="text-center mb-10 pb-5 border-b border-slate-light">
-                <h1 class="text-4xl font-bold gradient-text mb-3">📊 Episode 8: Data Structures</h1>
-                <p class="text-xl text-gray-muted font-light">โครงสร้างข้อมูล - Arrays และ Objects</p>
-            </header>
-
-            <section class="mb-10">
-                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-amber-soft">📚 ทฤษฎี: โครงสร้างข้อมูล</h2>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="glass-effect border border-slate-light rounded-2xl p-6">
-                        <h3 class="text-xl font-semibold text-amber-bright mb-4">📋 Array (อาร์เรย์)</h3>
-                        <p class="text-gray-text mb-3">เก็บข้อมูลหลายตัวในรายการ</p>
-                        <div class="bg-slate-dark rounded-lg p-3 font-mono text-sm">
-                            <code class="text-amber-bright">let fruits = ["แอปเปิ้ล", "กล้วย", "ส้ม"];<br>console.log(fruits[0]); // แอปเปิ้ล</code>
-                        </div>
-                    </div>
-
-                    <div class="glass-effect border border-slate-light rounded-2xl p-6">
-                        <h3 class="text-xl font-semibold text-emerald-soft mb-4">🏷️ Object (อ็อบเจ็กต์)</h3>
-                        <p class="text-gray-text mb-3">เก็บข้อมูลแบบ key-value</p>
-                        <div class="bg-slate-dark rounded-lg p-3 font-mono text-sm">
-                            <code class="text-emerald-soft">let person = {<br>&nbsp;&nbsp;name: "สมชาย",<br>&nbsp;&nbsp;age: 25<br>};</code>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="mb-10">
-                <div class="bg-emerald-soft/20 border border-emerald-soft rounded-2xl p-6 text-center">
-                    <h3 class="text-2xl font-semibold text-emerald-bright mb-4">🚀 ขั้นตอนต่อไป:</h3>
-                    <p class="text-gray-text mb-6 text-lg">ใน Episode 9 เราจะเรียนรู้การจัดการข้อผิดพลาด</p>
-                    <a href="../ep09-error-handling/index.html" class="inline-block bg-gradient-to-r from-emerald-soft to-amber-soft text-slate-dark px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:-translate-y-1 shadow-lg">ไป Episode 9 →</a>
-                </div>
-            </section>
-        </main>
+<body data-ep="8">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../../index.html" class="brand">← หน้าหลัก</a>
+      <div class="topbar-actions" style="flex:1; max-width:320px;">
+        <span>บทที่ 8</span>
+        <div class="progress-track"><div class="progress-fill" id="epBar" style="width:0%"></div></div>
+        <span class="progress-label" id="epPercent">0%</span>
+      </div>
     </div>
+  </header>
+
+  <main class="container">
+    <article class="ep-body">
+      <div class="ep-header">
+        <h1>บทที่ 8: โครงสร้างข้อมูล</h1>
+        <p>เก็บข้อมูลหลายค่าในตัวแปรเดียวด้วย Array/List และ Object/Map</p>
+      </div>
+
+      <section class="ep-section">
+        <h2>1. รายการ (Array/List) และ คู่ Key-Value (Object/Dict/Map)</h2>
+        <div class="tabs">
+          <button type="button" class="active" data-tab="js">JavaScript</button>
+          <button type="button" data-tab="py">Python</button>
+          <button type="button" data-tab="go">Golang</button>
+        </div>
+        <pre class="code" data-panel="js"><code>const fruits = ["แอปเปิล", "กล้วย", "ส้ม"];
+console.log(fruits[0]); // แอปเปิล
+
+const user = { name: "มิน", age: 22 };
+console.log(user.name); // มิน</code></pre>
+        <pre class="code hidden" data-panel="py"><code>fruits = ["แอปเปิล", "กล้วย", "ส้ม"]
+print(fruits[0])  # แอปเปิล
+
+user = {"name": "มิน", "age": 22}
+print(user["name"])  # มิน</code></pre>
+        <pre class="code hidden" data-panel="go"><code>fruits := []string{"แอปเปิล", "กล้วย", "ส้ม"}
+fmt.Println(fruits[0]) // แอปเปิล
+
+user := map[string]string{"name": "มิน"}
+fmt.Println(user["name"]) // มิน</code></pre>
+      </section>
+
+      <section class="ep-section">
+        <h2>2. แบบทดสอบ</h2>
+        <div class="quiz" data-task="1" data-answer="a">
+          <p>1. สมาชิกตัวแรกของ Array เริ่มต้นที่ index ใด?</p>
+          <div class="quiz-opts">
+            <button type="button" data-opt="a">0</button>
+            <button type="button" data-opt="b">1</button>
+            <button type="button" data-opt="c">-1</button>
+          </div>
+          <div class="quiz-msg"></div>
+        </div>
+
+        <div class="quiz" data-task="2" data-answer="c">
+          <p>2. ถ้าต้องการเก็บข้อมูลแบบชื่อคู่กับค่า (เช่น name: "มิน") ควรใช้อะไร?</p>
+          <div class="quiz-opts">
+            <button type="button" data-opt="a">Number</button>
+            <button type="button" data-opt="b">Boolean</button>
+            <button type="button" data-opt="c">Object / Dictionary / Map</button>
+          </div>
+          <div class="quiz-msg"></div>
+        </div>
+      </section>
+
+      <nav class="ep-footer-nav">
+        <a href="../ep07-functions/index.html" class="btn btn-ghost">← บทที่ 7</a>
+        <a href="../ep09-error-handling/index.html" class="btn btn-primary">บทที่ 9: จัดการข้อผิดพลาด →</a>
+      </nav>
+    </article>
+  </main>
+  <script src="../../js/ep.js"></script>
 </body>
 </html>

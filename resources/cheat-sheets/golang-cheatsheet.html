@@ -1,833 +1,134 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🐹 Golang Cheat Sheet - คู่มือ Go ฉบับสมบูรณ์</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'thai': ['Sarabun', 'Noto Sans Thai', 'sans-serif'],
-                        'mono': ['JetBrains Mono', 'Monaco', 'Consolas', 'monospace']
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <style>
-        .gradient-bg {
-            background: linear-gradient(135deg, #00add8 0%, #5dc9e2 100%);
-        }
-        .card-hover {
-            transition: all 0.3s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-        .code-block {
-            background: #2d3748;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .copy-btn {
-            transition: all 0.2s ease;
-        }
-        .copy-btn:hover {
-            background-color: rgba(255,255,255,0.1);
-        }
-        .section-nav {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            backdrop-filter: blur(10px);
-            background: rgba(255,255,255,0.9);
-        }
-        .nav-item.active {
-            background-color: #00add8;
-            color: white;
-        }
-        pre[class*="language-"] {
-            margin: 0;
-            padding: 1rem;
-            background: #2d3748 !important;
-        }
-        code[class*="language-"] {
-            font-family: 'JetBrains Mono', Monaco, Consolas, monospace;
-            font-size: 0.875rem;
-        }
-        .go-playground {
-            background: #1a202c;
-            color: #e2e8f0;
-            border-radius: 8px;
-            padding: 1rem;
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .go-output {
-            color: #68d391;
-        }
-        .go-error {
-            color: #fc8181;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golang Cheat Sheet</title>
+  <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body class="font-thai bg-gray-50">
-    <!-- Header -->
-    <div class="gradient-bg text-white py-12">
-        <div class="container mx-auto px-4">
-            <div class="text-center">
-                <h1 class="text-4xl md:text-5xl font-bold mb-4">🐹 Golang Cheat Sheet</h1>
-                <p class="text-xl opacity-90 mb-8">สรุปคำสั่งและ syntax ที่ใช้บ่อยใน Go สำหรับมือใหม่</p>
-                
-                <!-- Quick Stats -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
-                    <div class="bg-white/20 backdrop-blur rounded-lg p-4">
-                        <div class="text-2xl font-bold">1.21</div>
-                        <div class="text-sm opacity-80">เวอร์ชัน</div>
-                    </div>
-                    <div class="bg-white/20 backdrop-blur rounded-lg p-4">
-                        <div class="text-2xl font-bold">14+</div>
-                        <div class="text-sm opacity-80">หัวข้อหลัก</div>
-                    </div>
-                    <div class="bg-white/20 backdrop-blur rounded-lg p-4">
-                        <div class="text-2xl font-bold">90+</div>
-                        <div class="text-sm opacity-80">ตัวอย่างโค้ด</div>
-                    </div>
-                    <div class="bg-white/20 backdrop-blur rounded-lg p-4">
-                        <div class="text-2xl font-bold">2025</div>
-                        <div class="text-sm opacity-80">อัปเดต</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../../index.html" class="brand">← หน้าหลัก</a>
+      <div class="topbar-actions">
+        <span>Golang Cheat Sheet</span>
+      </div>
     </div>
+  </header>
 
-    <!-- Navigation -->
-    <div class="section-nav border-b">
-        <div class="container mx-auto px-4 py-4">
-            <div class="flex flex-wrap gap-2 justify-center" id="sectionNav">
-                <button onclick="scrollToSection('variables')" class="nav-item px-4 py-2 rounded-full transition-all">ตัวแปร</button>
-                <button onclick="scrollToSection('output')" class="nav-item px-4 py-2 rounded-full transition-all">การแสดงผล</button>
-                <button onclick="scrollToSection('operators')" class="nav-item px-4 py-2 rounded-full transition-all">ตัวดำเนินการ</button>
-                <button onclick="scrollToSection('conditionals')" class="nav-item px-4 py-2 rounded-full transition-all">เงื่อนไข</button>
-                <button onclick="scrollToSection('loops')" class="nav-item px-4 py-2 rounded-full transition-all">การวนซ้ำ</button>
-                <button onclick="scrollToSection('functions')" class="nav-item px-4 py-2 rounded-full transition-all">ฟังก์ชัน</button>
-                <button onclick="scrollToSection('slices')" class="nav-item px-4 py-2 rounded-full transition-all">Slice</button>
-                <button onclick="scrollToSection('maps')" class="nav-item px-4 py-2 rounded-full transition-all">Map</button>
-                <button onclick="scrollToSection('structs')" class="nav-item px-4 py-2 rounded-full transition-all">Struct</button>
-                <button onclick="scrollToSection('interfaces')" class="nav-item px-4 py-2 rounded-full transition-all">Interface</button>
-                <button onclick="scrollToSection('goroutines')" class="nav-item px-4 py-2 rounded-full transition-all">Goroutine</button>
-            </div>
-        </div>
-    </div>
+  <main class="container">
+    <section class="hero">
+      <h1>สรุปคำสั่ง Golang</h1>
+      <p>รวมไวยากรณ์และคำสั่งที่ใช้บ่อยในภาษา Go สำหรับผู้เริ่มต้น</p>
+      <div class="filter-row">
+        <a class="filter-btn" href="#vars">โครงสร้างและตัวแปร</a>
+        <a class="filter-btn" href="#control">เงื่อนไขและวนซ้ำ</a>
+        <a class="filter-btn" href="#func">ฟังก์ชัน</a>
+        <a class="filter-btn" href="#data">Slice, Map &amp; Struct</a>
+        <a class="filter-btn" href="#err">Error</a>
+      </div>
+    </section>
 
-    <!-- Main Content -->
-    <div class="container mx-auto px-4 py-8">
-        <!-- Variables Section -->
-        <section id="variables" class="mb-16">
-            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
-                📦 ตัวแปร (Variables)
-            </h2>
-            
-            <div class="grid lg:grid-cols-2 gap-8">
-                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
-                    <h3 class="text-xl font-semibold mb-4 text-blue-600">การประกาศตัวแปร</h3>
-                    <div class="code-block relative">
-                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
-                            📋
-                        </button>
-                        <pre><code class="language-go">package main
-
+    <div class="phase-head" id="vars"><h2>โครงสร้างเริ่มต้นและตัวแปร</h2><span>พื้นฐาน</span></div>
+    <div class="cheat-grid">
+      <article class="cheat-card">
+        <div class="cheat-card-head"><h3>โปรแกรมแรก</h3><button type="button" class="btn-copy">คัดลอก</button></div>
+        <pre class="code"><code>package main
 import "fmt"
 
 func main() {
-    // วิธีที่ 1: var keyword
-    var name string = "สมชาย"
-    var age int = 25
-    var height float64 = 175.5
-    var isStudent bool = true
-    
-    // วิธีที่ 2: short declaration (:=)
-    firstName := "จอห์น"
-    lastName := "สมิธ"
-    fullName := firstName + " " + lastName
-    
-    // วิธีที่ 3: ประกาศหลายตัวแปร
-    var (
-        city    string = "กรุงเทพ"
-        country string = "ไทย"
-        zipCode int    = 10100
-    )
-    
-    fmt.Println(name, age, height, isStudent)
-    fmt.Println(fullName)
-    fmt.Println(city, country, zipCode)
+    fmt.Println("สวัสดี Go!")
 }</code></pre>
-                    </div>
-                </div>
+      </article>
+      <article class="cheat-card">
+        <div class="cheat-card-head"><h3>ประกาศตัวแปร</h3><button type="button" class="btn-copy">คัดลอก</button></div>
+        <pre class="code"><code>var count int = 10
+name := "Alex"     // Short declaration
+const Pi = 3.14    // ค่าคงที่</code></pre>
+      </article>
+    </div>
 
-                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
-                    <h3 class="text-xl font-semibold mb-4 text-green-600">ชนิดข้อมูล (Data Types)</h3>
-                    <div class="code-block relative">
-                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
-                            📋
-                        </button>
-                        <pre><code class="language-go">package main
-
-import "fmt"
-
-func main() {
-    // String
-    text := "สวัสดีโลก"
-    multiline := `ข้อความ
-หลายบรรทัด`
-    
-    // Numbers
-    var integer int = 42
-    var int8Val int8 = 127
-    var int16Val int16 = 32767
-    var int32Val int32 = 2147483647
-    var int64Val int64 = 9223372036854775807
-    
-    var uintVal uint = 42
-    var float32Val float32 = 3.14
-    var float64Val float64 = 3.141592653589793
-    
-    // Boolean
-    isTrue := true
-    isFalse := false
-    
-    // Array (ขนาดคงที่)
-    var numbers [5]int = [5]int{1, 2, 3, 4, 5}
-    fruits := [3]string{"แอปเปิ้ล", "กล้วย", "ส้ม"}
-    
-    // Slice (ขนาดเปลี่ยนได้)
-    var dynamicNumbers []int = []int{1, 2, 3, 4, 5}
-    colors := []string{"แดง", "เขียว", "น้ำเงิน"}
-    
-    // Map (เหมือน Dictionary)
-    person := map[string]interface{}{
-        "name": "สมชาย",
-        "age":  25,
-        "city": "กรุงเทพ",
-    }
-    
-    fmt.Println(text, multiline)
-    fmt.Println(integer, float64Val)
-    fmt.Println(isTrue, isFalse)
-    fmt.Println(numbers, fruits)
-    fmt.Println(dynamicNumbers, colors)
-    fmt.Println(person)
+    <div class="phase-head" id="control"><h2>เงื่อนไขและการวนซ้ำ</h2><span>ควบคุมการทำงาน</span></div>
+    <div class="cheat-grid">
+      <article class="cheat-card">
+        <div class="cheat-card-head"><h3>if / switch</h3><button type="button" class="btn-copy">คัดลอก</button></div>
+        <pre class="code"><code>if score >= 50 {
+    fmt.Println("ผ่าน")
+} else {
+    fmt.Println("ไม่ผ่าน")
 }</code></pre>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Functions Section -->
-        <section id="functions" class="mb-16">
-            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
-                ⚡ ฟังก์ชัน (Functions)
-            </h2>
-            
-            <div class="grid gap-8">
-                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
-                    <h3 class="text-xl font-semibold mb-4 text-indigo-600">การประกาศฟังก์ชัน</h3>
-                    <div class="code-block relative">
-                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
-                            📋
-                        </button>
-                        <pre><code class="language-go">package main
-
-import "fmt"
-
-// ฟังก์ชันพื้นฐาน
-func greet(name string) string {
-    return "สวัสดี " + name
+      </article>
+      <article class="cheat-card">
+        <div class="cheat-card-head"><h3>for loop (Go ใช้ for อย่างเดียว)</h3><button type="button" class="btn-copy">คัดลอก</button></div>
+        <pre class="code"><code>for i := 0; i < 5; i++ {
+    fmt.Println(i)
 }
 
-// ฟังก์ชันหลายพารามิเตอร์
-func add(a, b int) int {
+for idx, val := range []string{"a", "b"} {
+    fmt.Println(idx, val)
+}</code></pre>
+      </article>
+    </div>
+
+    <div class="phase-head" id="func"><h2>ฟังก์ชัน</h2><span>Function</span></div>
+    <div class="cheat-grid">
+      <article class="cheat-card">
+        <div class="cheat-card-head"><h3>ฟังก์ชันคืนค่าเดียว</h3><button type="button" class="btn-copy">คัดลอก</button></div>
+        <pre class="code"><code>func add(a int, b int) int {
     return a + b
-}
-
-// ฟังก์ชันคืนหลายค่า
-func divide(a, b float64) (float64, error) {
+}</code></pre>
+      </article>
+      <article class="cheat-card">
+        <div class="cheat-card-head"><h3>คืนหลายค่า (ค่า + error)</h3><button type="button" class="btn-copy">คัดลอก</button></div>
+        <pre class="code"><code>func divide(a, b float64) (float64, error) {
     if b == 0 {
-        return 0, fmt.Errorf("ไม่สามารถหารด้วย 0 ได้")
+        return 0, fmt.Errorf("ห้ามหารด้วย 0")
     }
     return a / b, nil
-}
-
-// ฟังก์ชันกับ named return values
-func calculate(a, b int) (sum, product int) {
-    sum = a + b
-    product = a * b
-    return // return sum, product
-}
-
-// Variadic function (รับพารามิเตอร์ไม่จำกัด)
-func sumAll(numbers ...int) int {
-    total := 0
-    for _, num := range numbers {
-        total += num
-    }
-    return total
-}
-
-func main() {
-    fmt.Println(greet("สมชาย"))                    // "สวัสดี สมชาย"
-    fmt.Println(add(5, 3))                         // 8
-    
-    result, err := divide(10, 2)
-    if err != nil {
-        fmt.Println("Error:", err)
-    } else {
-        fmt.Println("ผลลัพธ์:", result)              // 5
-    }
-    
-    s, p := calculate(4, 6)
-    fmt.Printf("ผลรวม: %d, ผลคูณ: %d\n", s, p)      // ผลรวม: 10, ผลคูณ: 24
-    
-    fmt.Println(sumAll(1, 2, 3, 4, 5))            // 15
 }</code></pre>
-                    </div>
-                </div>
-            </div>
-        </section>
+      </article>
+    </div>
 
-        <!-- Structs Section -->
-        <section id="structs" class="mb-16">
-            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
-                🏗️ Structs และ Methods
-            </h2>
-            
-            <div class="grid gap-8">
-                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
-                    <h3 class="text-xl font-semibold mb-4 text-purple-600">การสร้าง Struct</h3>
-                    <div class="code-block relative">
-                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
-                            📋
-                        </button>
-                        <pre><code class="language-go">package main
+    <div class="phase-head" id="data"><h2>Slice, Map และ Struct</h2><span>โครงสร้างข้อมูล</span></div>
+    <div class="cheat-grid">
+      <article class="cheat-card">
+        <div class="cheat-card-head"><h3>Slice และ Map</h3><button type="button" class="btn-copy">คัดลอก</button></div>
+        <pre class="code"><code>nums := []int{1, 2, 3}
+nums = append(nums, 4)
 
-import "fmt"
-
-// ประกาศ struct
-type Student struct {
-    Name   string
-    Age    int
-    Grades []int
-}
-
-// Method สำหรับ struct
-func (s Student) GetAverage() float64 {
-    if len(s.Grades) == 0 {
-        return 0
-    }
-    
-    total := 0
-    for _, grade := range s.Grades {
-        total += grade
-    }
-    return float64(total) / float64(len(s.Grades))
-}
-
-// Method ที่แก้ไขค่า (pointer receiver)
-func (s *Student) AddGrade(grade int) {
-    s.Grades = append(s.Grades, grade)
-}
-
-// Method สำหรับแสดงข้อมูล
-func (s Student) String() string {
-    return fmt.Sprintf("นักเรียน: %s, อายุ: %d ปี", s.Name, s.Age)
-}
-
-// Embedded struct
-type Person struct {
+ages := map[string]int{"มิน": 22}
+fmt.Println(ages["มิน"])</code></pre>
+      </article>
+      <article class="cheat-card">
+        <div class="cheat-card-head"><h3>Struct</h3><button type="button" class="btn-copy">คัดลอก</button></div>
+        <pre class="code"><code>type User struct {
     Name string
     Age  int
 }
-
-type Employee struct {
-    Person  // embedded
-    JobTitle string
-    Salary   float64
-}
-
-func main() {
-    // สร้าง struct instance
-    student1 := Student{
-        Name:   "สมชาย",
-        Age:    20,
-        Grades: []int{85, 90},
-    }
-    
-    // เพิ่มคะแนน
-    student1.AddGrade(78)
-    student1.AddGrade(92)
-    
-    fmt.Println(student1)                                    // นักเรียน: สมชาย, อายุ: 20 ปี
-    fmt.Printf("เกรดเฉลี่ย: %.2f\n", student1.GetAverage()) // เกรดเฉลี่ย: 86.25
-    
-    // Embedded struct
-    emp := Employee{
-        Person: Person{
-            Name: "สมหญิง",
-            Age:  25,
-        },
-        JobTitle: "โปรแกรมเมอร์",
-        Salary:   50000,
-    }
-    
-    fmt.Printf("พนักงาน: %s, ตำแหน่ง: %s\n", emp.Name, emp.JobTitle)
-}</code></pre>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Goroutines Section -->
-        <section id="goroutines" class="mb-16">
-            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
-                🔄 Goroutines และ Channels
-            </h2>
-            
-            <div class="grid lg:grid-cols-2 gap-8">
-                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
-                    <h3 class="text-xl font-semibold mb-4 text-cyan-600">Goroutines พื้นฐาน</h3>
-                    <div class="code-block relative">
-                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
-                            📋
-                        </button>
-                        <pre><code class="language-go">package main
-
-import (
-    "fmt"
-    "sync"
-    "time"
-)
-
-// ฟังก์ชันที่จะรันใน goroutine
-func worker(id int, wg *sync.WaitGroup) {
-    defer wg.Done() // เรียกเมื่อฟังก์ชันจบ
-    
-    fmt.Printf("Worker %d เริ่มทำงาน\n", id)
-    time.Sleep(time.Second) // จำลองการทำงาน
-    fmt.Printf("Worker %d ทำงานเสร็จ\n", id)
-}
-
-func main() {
-    // Goroutines กับ WaitGroup
-    var wg sync.WaitGroup
-    
-    for i := 1; i <= 3; i++ {
-        wg.Add(1)
-        go worker(i, &wg)
-    }
-    
-    wg.Wait() // รอให้ goroutines ทั้งหมดเสร็จ
-    fmt.Println("งานทั้งหมดเสร็จแล้ว")
-}</code></pre>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
-                    <h3 class="text-xl font-semibold mb-4 text-teal-600">Channels</h3>
-                    <div class="code-block relative">
-                        <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
-                            📋
-                        </button>
-                        <pre><code class="language-go">package main
-
-import (
-    "fmt"
-    "time"
-)
-
-// ฟังก์ชันที่ส่งข้อมูลผ่าน channel
-func producer(ch chan<- int) {
-    for i := 1; i <= 5; i++ {
-        fmt.Printf("ส่งข้อมูล: %d\n", i)
-        ch <- i
-        time.Sleep(500 * time.Millisecond)
-    }
-    close(ch) // ปิด channel
-}
-
-// ฟังก์ชันที่รับข้อมูลจาก channel
-func consumer(ch <-chan int) {
-    for value := range ch {
-        fmt.Printf("รับข้อมูล: %d\n", value)
-    }
-}
-
-func main() {
-    // Channels
-    ch := make(chan int)
-    
-    go producer(ch)
-    consumer(ch)
-    
-    // Buffered channel
-    bufferedCh := make(chan string, 2)
-    bufferedCh <- "ข้อความ 1"
-    bufferedCh <- "ข้อความ 2"
-    
-    fmt.Println(<-bufferedCh) // ข้อความ 1
-    fmt.Println(<-bufferedCh) // ข้อความ 2
-}</code></pre>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Interactive Go Playground -->
-        <section class="mb-16">
-            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
-                🎮 Go Playground แบบโต้ตอบ
-            </h2>
-            
-            <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
-                <h3 class="text-xl font-semibold mb-4 text-blue-600">ทดลองเขียน Go</h3>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">เขียนโค้ด Go:</label>
-                        <textarea 
-                            id="goCode" 
-                            rows="10" 
-                            class="w-full px-3 py-2 border rounded-lg font-mono text-sm"
-                            placeholder="package main
-
-import &quot;fmt&quot;
-
-func main() {
-    name := &quot;สมชาย&quot;
-    age := 25
-    fmt.Printf(&quot;สวัสดี %s อายุ %d ปี\n&quot;, name, age)
-    
-    // คำนวณ
-    numbers := []int{1, 2, 3, 4, 5}
-    total := 0
-    for _, num := range numbers {
-        total += num
-    }
-    fmt.Printf(&quot;ผลรวม: %d\n&quot;, total)
-}"
-                        ></textarea>
-                        <button onclick="runGoCode()" class="mt-2 w-full bg-cyan-500 text-white py-2 rounded hover:bg-cyan-600 transition-colors">
-                            🏃‍♂️ รันโค้ด
-                        </button>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">ผลลัพธ์:</label>
-                        <div id="goOutput" class="go-playground h-64 overflow-y-auto">
-                            <div class="text-gray-400">พร้อมรันโค้ด Go...</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Error Handling Section -->
-        <section id="errors" class="mb-16">
-            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
-                🔧 การจัดการ Error
-            </h2>
-            
-            <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
-                <h3 class="text-xl font-semibold mb-4 text-red-600">Error Handling</h3>
-                <div class="code-block relative">
-                    <button onclick="copyCode(this)" class="copy-btn absolute top-2 right-2 p-2 text-white/70 hover:text-white rounded">
-                        📋
-                    </button>
-                    <pre><code class="language-go">package main
-
-import (
-    "errors"
-    "fmt"
-)
-
-// สร้าง custom error
-func divide(a, b float64) (float64, error) {
-    if b == 0 {
-        return 0, errors.New("ไม่สามารถหารด้วย 0 ได้")
-    }
-    return a / b, nil
-}
-
-// Error type ที่กำหนดเอง
-type ValidationError struct {
-    Field   string
-    Message string
-}
-
-func (e ValidationError) Error() string {
-    return fmt.Sprintf("Validation error in %s: %s", e.Field, e.Message)
-}
-
-func validateAge(age int) error {
-    if age < 0 {
-        return ValidationError{
-            Field:   "age",
-            Message: "อายุต้องไม่ติดลบ",
-        }
-    }
-    if age > 150 {
-        return ValidationError{
-            Field:   "age",
-            Message: "อายุต้องไม่เกิน 150 ปี",
-        }
-    }
-    return nil
-}
-
-func main() {
-    // การใช้งาน error
-    result, err := divide(10, 2)
-    if err != nil {
-        fmt.Println("Error:", err)
-    } else {
-        fmt.Printf("ผลลัพธ์: %.2f\n", result)
-    }
-    
-    // การใช้งาน custom error
-    if err := validateAge(-5); err != nil {
-        fmt.Println("Validation failed:", err)
-    }
-    
-    // panic และ recover
-    defer func() {
-        if r := recover(); r != nil {
-            fmt.Println("Recovered from panic:", r)
-        }
-    }()
-    
-    // panic("Something went wrong!")  // จะทำให้โปรแกรมหยุด
-}</code></pre>
-                </div>
-            </div>
-        </section>
-
-        <!-- Tips Section -->
-        <section class="mb-16">
-            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
-                💡 เคล็ดลับและแนวปฏิบัติที่ดี
-            </h2>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 card-hover">
-                    <div class="text-3xl mb-4">🐹</div>
-                    <h3 class="text-xl font-semibold mb-3">Go Conventions</h3>
-                    <div class="space-y-2 text-sm">
-                        <div class="bg-green-100 p-2 rounded">
-                            <strong>ดี:</strong> <code>userName, calculateTax</code>
-                        </div>
-                        <div class="bg-red-100 p-2 rounded">
-                            <strong>ไม่ดี:</strong> <code>user_name, calculate_tax</code>
-                        </div>
-                        <p class="text-gray-600 mt-2">ใช้ camelCase สำหรับตัวแปรและฟังก์ชัน</p>
-                    </div>
-                </div>
-
-                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 card-hover">
-                    <div class="text-3xl mb-4">⚡</div>
-                    <h3 class="text-xl font-semibold mb-3">Performance</h3>
-                    <div class="space-y-2 text-sm">
-                        <div class="bg-blue-100 p-2 rounded">
-                            <strong>ใช้:</strong> Pointer เมื่อจำเป็น
-                        </div>
-                        <div class="bg-yellow-100 p-2 rounded">
-                            <strong>ใช้:</strong> defer สำหรับ cleanup
-                        </div>
-                        <div class="bg-purple-100 p-2 rounded">
-                            <strong>ใช้:</strong> Goroutines อย่างระมัดระวัง
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6 card-hover">
-                    <div class="text-3xl mb-4">🔧</div>
-                    <h3 class="text-xl font-semibold mb-3">Go Tools</h3>
-                    <ul class="text-sm space-y-1">
-                        <li>• <code>go fmt</code> - จัดรูปแบบโค้ด</li>
-                        <li>• <code>go vet</code> - ตรวจสอบโค้ด</li>
-                        <li>• <code>go test</code> - รัน tests</li>
-                        <li>• <code>go mod</code> - จัดการ dependencies</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Resources Section -->
-        <section class="mb-16">
-            <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
-                📚 แหล่งเรียนรู้เพิ่มเติม
-            </h2>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
-                    <h3 class="text-xl font-semibold mb-4 text-blue-600">เว็บไซต์แนะนำ</h3>
-                    <ul class="space-y-2">
-                        <li><a href="https://go.dev/" class="text-blue-500 hover:underline">Go.dev</a> - เว็บไซต์อย่างเป็นทางการ</li>
-                        <li><a href="https://gobyexample.com/" class="text-blue-500 hover:underline">Go by Example</a> - ตัวอย่างโค้ดที่ดี</li>
-                        <li><a href="https://golang.org/doc/effective_go.html" class="text-blue-500 hover:underline">Effective Go</a> - แนวปฏิบัติที่ดี</li>
-                    </ul>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
-                    <h3 class="text-xl font-semibold mb-4 text-green-600">เครื่องมือ</h3>
-                    <ul class="space-y-2">
-                        <li><a href="https://play.golang.org/" class="text-green-500 hover:underline">Go Playground</a> - ทดสอบโค้ดออนไลน์</li>
-                        <li><a href="https://pkg.go.dev/" class="text-green-500 hover:underline">pkg.go.dev</a> - เอกสาร packages</li>
-                        <li><a href="https://golang.org/cmd/gofmt/" class="text-green-500 hover:underline">gofmt</a> - จัดรูปแบบโค้ด</li>
-                    </ul>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-sm border p-6 card-hover">
-                    <h3 class="text-xl font-semibold mb-4 text-purple-600">คำสั่ง Go</h3>
-                    <ul class="space-y-2 text-sm">
-                        <li><kbd class="bg-gray-200 px-2 py-1 rounded">go run main.go</kbd> - รันโปรแกรม</li>
-                        <li><kbd class="bg-gray-200 px-2 py-1 rounded">go build</kbd> - compile โปรแกรม</li>
-                        <li><kbd class="bg-gray-200 px-2 py-1 rounded">go mod init</kbd> - สร้าง module</li>
-                        <li><kbd class="bg-gray-200 px-2 py-1 rounded">go get</kbd> - ติดตั้ง package</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+u := User{Name: "มิน", Age: 22}</code></pre>
+      </article>
     </div>
 
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-8">
-        <div class="container mx-auto px-4 text-center">
-            <p class="mb-2">อัปเดตล่าสุด: มกราคม 2025 | เวอร์ชัน: Go 1.21</p>
-            <p class="text-gray-400">🐹 Go Philosophy: "Don't communicate by sharing memory; share memory by communicating."</p>
-        </div>
-    </footer>
+    <div class="phase-head" id="err"><h2>การจัดการ Error</h2><span>Error Handling</span></div>
+    <div class="cheat-grid">
+      <article class="cheat-card">
+        <div class="cheat-card-head"><h3>ตรวจ error ทุกครั้ง</h3><button type="button" class="btn-copy">คัดลอก</button></div>
+        <pre class="code"><code>data, err := os.ReadFile("note.txt")
+if err != nil {
+    fmt.Println("อ่านไฟล์ไม่ได้:", err)
+    return
+}
+fmt.Println(string(data))</code></pre>
+      </article>
+      <article class="cheat-card">
+        <div class="cheat-card-head"><h3>คำสั่งรันและ build</h3><button type="button" class="btn-copy">คัดลอก</button></div>
+        <pre class="code"><code>go run main.go
+go build -o app main.go</code></pre>
+      </article>
+    </div>
 
-    <script>
-        // Navigation functionality
-        function scrollToSection(sectionId) {
-            const element = document.getElementById(sectionId);
-            if (element) {
-                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                
-                // Update active nav item
-                document.querySelectorAll('.nav-item').forEach(item => {
-                    item.classList.remove('active');
-                });
-                event.target.classList.add('active');
-            }
-        }
-
-        // Copy code functionality
-        function copyCode(button) {
-            const codeBlock = button.nextElementSibling.querySelector('code');
-            const text = codeBlock.textContent;
-            
-            navigator.clipboard.writeText(text).then(() => {
-                button.textContent = '✅';
-                setTimeout(() => {
-                    button.textContent = '📋';
-                }, 2000);
-            });
-        }
-
-        // Simple Go code runner (simulation)
-        function runGoCode() {
-            const code = document.getElementById('goCode').value;
-            const output = document.getElementById('goOutput');
-            
-            // Clear previous output
-            output.innerHTML = '<div class="text-gray-400">กำลังรันโค้ด...</div>';
-            
-            // Simulate code execution
-            setTimeout(() => {
-                try {
-                    // This is a simple simulation - in real implementation you'd need a Go compiler
-                    let result = simulateGoExecution(code);
-                    output.innerHTML = `<div class="go-output">${result}</div>`;
-                } catch (error) {
-                    output.innerHTML = `<div class="go-error">Error: ${error.message}</div>`;
-                }
-            }, 1000);
-        }
-
-        // Simple Go execution simulation
-        function simulateGoExecution(code) {
-            // This is a very basic simulation for demo purposes
-            if (code.includes('fmt.Printf') || code.includes('fmt.Println')) {
-                let output = [];
-                
-                // Extract fmt.Printf statements
-                const printfMatches = code.match(/fmt\.Printf\([^)]+\)/g);
-                if (printfMatches) {
-                    printfMatches.forEach(match => {
-                        if (match.includes('สวัสดี')) {
-                            output.push('สวัสดี สมชาย อายุ 25 ปี');
-                        }
-                        if (match.includes('ผลรวม')) {
-                            output.push('ผลรวม: 15');
-                        }
-                    });
-                }
-                
-                // Extract fmt.Println statements
-                const printlnMatches = code.match(/fmt\.Println\([^)]+\)/g);
-                if (printlnMatches) {
-                    printlnMatches.forEach(match => {
-                        if (match.includes('Hello')) {
-                            output.push('Hello, World!');
-                        }
-                    });
-                }
-                
-                return output.length > 0 ? output.join('\n') : 'โค้ดทำงานเสร็จแล้ว';
-            }
-            
-            return 'โค้ดทำงานเสร็จแล้ว';
-        }
-
-        // Scroll spy for navigation
-        window.addEventListener('scroll', () => {
-            const sections = ['variables', 'output', 'operators', 'conditionals', 'loops', 'functions', 'slices', 'maps', 'structs', 'interfaces', 'goroutines'];
-            const scrollPos = window.scrollY + 100;
-            
-            sections.forEach(sectionId => {
-                const section = document.getElementById(sectionId);
-                if (section) {
-                    const sectionTop = section.offsetTop;
-                    const sectionHeight = section.offsetHeight;
-                    
-                    if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-                        document.querySelectorAll('.nav-item').forEach(item => {
-                            item.classList.remove('active');
-                        });
-                        
-                        const activeNavItem = document.querySelector(`[onclick="scrollToSection('${sectionId}')"]`);
-                        if (activeNavItem) {
-                            activeNavItem.classList.add('active');
-                        }
-                    }
-                }
-            });
-        });
-
-        // Initialize Prism.js
-        document.addEventListener('DOMContentLoaded', function() {
-            if (typeof Prism !== 'undefined') {
-                Prism.highlightAll();
-            }
-        });
-    </script>
+    <footer><span>หลักสูตรเขียนโค้ดพื้นฐาน · Golang Cheat Sheet</span></footer>
+  </main>
+  <script src="../../js/ep.js"></script>
 </body>
 </html>

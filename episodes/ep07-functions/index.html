@@ -1,73 +1,81 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Episode 7: Functions and Methods</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'slate-dark': '#0f172a', 'slate-light': '#334155',
-                        'emerald-soft': '#10b981', 'cyan-soft': '#06b6d4',
-                        'purple-soft': '#8b5cf6', 'purple-bright': '#a78bfa',
-                        'amber-soft': '#f59e0b', 'gray-text': '#e2e8f0', 'gray-muted': '#94a3b8'
-                    },
-                    fontFamily: { 'kanit': ['Kanit', 'sans-serif'] }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); font-family: 'Kanit', sans-serif; }
-        .gradient-text { background: linear-gradient(135deg, #8b5cf6, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .glass-effect { backdrop-filter: blur(10px); background: rgba(30, 41, 59, 0.8); }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บทที่ 7: ฟังก์ชัน</title>
+  <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body class="min-h-screen text-gray-text">
-    <div class="max-w-5xl mx-auto px-5 py-5">
-        <nav class="glass-effect border-2 border-purple-soft rounded-2xl p-4 mb-5 flex justify-between items-center">
-            <a href="../../index.html" class="bg-purple-soft text-slate-dark px-4 py-2 rounded-xl font-medium">🏠 หน้าหลัก</a>
-            <div class="text-center">
-                <span class="block text-sm text-gray-muted">Episode 7</span>
-                <span class="block font-semibold text-lg">Functions and Methods</span>
-            </div>
-            <a href="../ep08-data-structures/index.html" class="bg-amber-soft text-slate-dark px-4 py-2 rounded-xl font-medium">Episode 8 →</a>
-        </nav>
-
-        <main class="glass-effect border-2 border-purple-soft rounded-3xl p-8">
-            <header class="text-center mb-10 pb-5 border-b border-slate-light">
-                <h1 class="text-4xl font-bold gradient-text mb-3">⚡ Episode 7: Functions and Methods</h1>
-                <p class="text-xl text-gray-muted font-light">ฟังก์ชันและเมธอด - การแบ่งงานให้เป็นระเบียบ</p>
-            </header>
-
-            <section class="mb-10">
-                <h2 class="text-3xl font-semibold text-gray-text mb-6 pb-3 border-b-2 border-purple-soft">📚 ทฤษฎี: ฟังก์ชัน</h2>
-                
-                <div class="glass-effect border border-slate-light rounded-2xl p-6 mb-6">
-                    <h3 class="text-2xl font-semibold text-gray-text mb-4">🔧 ฟังก์ชันคืออะไร?</h3>
-                    <p class="text-gray-text mb-4 text-lg">ฟังก์ชันคือกล่องเครื่องมือที่รับข้อมูลเข้า แล้วส่งผลลัพธ์ออกมา</p>
-                    
-                    <div class="bg-purple-soft/20 border border-purple-soft rounded-xl p-4">
-                        <h4 class="text-lg font-semibold text-purple-bright mb-3">🌟 ตัวอย่าง: เครื่องคิดเลข</h4>
-                        <div class="bg-slate-dark rounded-lg p-3 font-mono text-sm">
-                            <code class="text-purple-bright">function บวก(a, b) {<br>&nbsp;&nbsp;return a + b;<br>}<br><br>let ผลลัพธ์ = บวก(5, 3); // ได้ 8</code>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="mb-10">
-                <div class="bg-amber-soft/20 border border-amber-soft rounded-2xl p-6 text-center">
-                    <h3 class="text-2xl font-semibold text-amber-bright mb-4">🚀 ขั้นตอนต่อไป:</h3>
-                    <p class="text-gray-text mb-6 text-lg">ใน Episode 8 เราจะเรียนรู้โครงสร้างข้อมูล (Arrays, Objects)</p>
-                    <a href="../ep08-data-structures/index.html" class="inline-block bg-gradient-to-r from-amber-soft to-purple-soft text-slate-dark px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:-translate-y-1 shadow-lg">ไป Episode 8 →</a>
-                </div>
-            </section>
-        </main>
+<body data-ep="7">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../../index.html" class="brand">← หน้าหลัก</a>
+      <div class="topbar-actions" style="flex:1; max-width:320px;">
+        <span>บทที่ 7</span>
+        <div class="progress-track"><div class="progress-fill" id="epBar" style="width:0%"></div></div>
+        <span class="progress-label" id="epPercent">0%</span>
+      </div>
     </div>
+  </header>
+
+  <main class="container">
+    <article class="ep-body">
+      <div class="ep-header">
+        <h1>บทที่ 7: ฟังก์ชัน (Functions)</h1>
+        <p>รวมโค้ดที่ใช้บ่อยไว้เป็นชุด เพื่อเรียกใช้ซ้ำได้ง่าย</p>
+      </div>
+
+      <section class="ep-section">
+        <h2>1. สร้างฟังก์ชันบวกเลข</h2>
+        <div class="tabs">
+          <button type="button" class="active" data-tab="js">JavaScript</button>
+          <button type="button" data-tab="py">Python</button>
+          <button type="button" data-tab="go">Golang</button>
+        </div>
+        <pre class="code" data-panel="js"><code>function add(a, b) {
+  return a + b;
+}
+console.log(add(5, 3)); // 8</code></pre>
+        <pre class="code hidden" data-panel="py"><code>def add(a, b):
+    return a + b
+
+print(add(5, 3))  # 8</code></pre>
+        <pre class="code hidden" data-panel="go"><code>func add(a int, b int) int {
+    return a + b
+}
+// add(5, 3) -> 8</code></pre>
+      </section>
+
+      <section class="ep-section">
+        <h2>2. แบบฝึกหัด</h2>
+        <div class="quiz" data-task="1" data-answer="b">
+          <p>1. คำสั่งใดใช้ส่งค่ากลับจากฟังก์ชัน?</p>
+          <div class="quiz-opts">
+            <button type="button" data-opt="a">break</button>
+            <button type="button" data-opt="b">return</button>
+            <button type="button" data-opt="c">print</button>
+          </div>
+          <div class="quiz-msg"></div>
+        </div>
+
+        <div class="quiz runner" data-task="2" data-expect="15">
+          <p>2. แก้ฟังก์ชัน <code>double(n)</code> ให้คืนค่า <code>n * 3</code> แล้วเรียกใช้กับเลข 5</p>
+          <textarea>function triple(n) {
+  return n * 1;
+}
+console.log(triple(5));</textarea>
+          <button type="button" class="btn btn-primary run-btn">รันโค้ด</button>
+          <div class="runner-out">(ผลลัพธ์จะแสดงที่นี่)</div>
+          <div class="quiz-msg"></div>
+        </div>
+      </section>
+
+      <nav class="ep-footer-nav">
+        <a href="../ep06-control-structures/index.html" class="btn btn-ghost">← บทที่ 6</a>
+        <a href="../ep08-data-structures/index.html" class="btn btn-primary">บทที่ 8: โครงสร้างข้อมูล →</a>
+      </nav>
+    </article>
+  </main>
+  <script src="../../js/ep.js"></script>
 </body>
 </html>

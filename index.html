@@ -1,640 +1,309 @@
 <!DOCTYPE html>
 <html lang="th">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🚀 หลักสูตรการเรียนเขียนโค้ดพื้นฐานสำหรับมือใหม่</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'slate-dark': '#0f172a',
-                        'slate-medium': '#1e293b',
-                        'slate-light': '#334155',
-                        'emerald-soft': '#10b981',
-                        'emerald-bright': '#34d399',
-                        'cyan-soft': '#06b6d4',
-                        'cyan-bright': '#22d3ee',
-                        'purple-soft': '#8b5cf6',
-                        'purple-bright': '#a78bfa',
-                        'amber-soft': '#f59e0b',
-                        'amber-bright': '#fbbf24',
-                        'gray-text': '#e2e8f0',
-                        'gray-muted': '#94a3b8',
-                        'gray-subtle': '#64748b'
-                    },
-                    fontFamily: {
-                        'kanit': ['Kanit', 'sans-serif']
-                    },
-                    animation: {
-                        'glow': 'glow 2s ease-in-out infinite alternate',
-                        'float': 'float 3s ease-in-out infinite',
-                        'shimmer': 'shimmer 2s linear infinite'
-                    },
-                    keyframes: {
-                        glow: {
-                            '0%': { boxShadow: '0 0 20px rgba(16, 185, 129, 0.3)' },
-                            '100%': { boxShadow: '0 0 30px rgba(16, 185, 129, 0.6)' }
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-10px)' }
-                        },
-                        shimmer: {
-                            '0%': { transform: 'translateX(-100%)' },
-                            '100%': { transform: 'translateX(100%)' }
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            font-family: 'Kanit', sans-serif;
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #10b981, #22d3ee);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .glass-effect {
-            backdrop-filter: blur(10px);
-            background: rgba(30, 41, 59, 0.8);
-        }
-
-        .progress-shimmer::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            animation: shimmer 2s infinite;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หลักสูตรเขียนโค้ดพื้นฐาน</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">หลักสูตรเขียนโค้ดพื้นฐาน</a>
+      <div class="topbar-actions">
+        <span id="overallSummary">จบแล้ว 0/12 บท</span>
+        <button class="btn btn-reset" id="resetBtn" type="button">รีเซ็ต</button>
+      </div>
+    </div>
+  </header>
 
-<body class="min-h-screen text-gray-text">
-    <!-- User Session Info -->
-    <div class="fixed top-0 left-0 right-0 glass-effect border-b-2 border-emerald-soft p-3 flex justify-between items-center z-50"
-        id="userSession">
-        <div class="flex gap-5 items-center text-sm text-gray-muted">
-            <i class="fas fa-user-circle text-cyan-soft"></i>
-            <span id="sessionTime">เวลาเรียน: 00:00:00</span>
-            <span id="lastVisit">เข้าชมล่าสุด: -</span>
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1>เรียนเขียนโค้ดจากศูนย์</h1>
+          <p>ปูพื้นฐานทีละขั้นสำหรับมือใหม่ ครอบคลุม JavaScript, Python และ Golang พร้อมแบบฝึกหัดในหน้าเว็บ</p>
+          <div class="progress-wrap">
+            <div class="progress-track">
+              <div class="progress-fill" id="overallBar" style="width: 0%"></div>
+            </div>
+            <span class="progress-label" id="overallPercent">0%</span>
+          </div>
         </div>
-        <button
-            class="bg-gradient-to-r from-red-500 to-red-600 text-white px-4 py-2 rounded-full text-xs font-medium hover:from-red-600 hover:to-red-700 transition-all duration-300 hover:-translate-y-0.5 shadow-lg hover:shadow-red-500/30"
-            onclick="resetAllProgress()">
-            <i class="fas fa-refresh mr-1"></i> รีเซ็ตความคืบหน้า
-        </button>
+        <div>
+          <div class="tabs">
+            <button type="button" class="active" data-tab="js">JavaScript</button>
+            <button type="button" data-tab="py">Python</button>
+            <button type="button" data-tab="go">Golang</button>
+          </div>
+          <pre class="code" data-panel="js"><code>console.log("สวัสดีโลก");</code></pre>
+          <pre class="code hidden" data-panel="py"><code>print("สวัสดีโลก")</code></pre>
+          <pre class="code hidden" data-panel="go"><code>fmt.Println("สวัสดีโลก")</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <div class="phase-head">
+      <h2>ช่วงที่ 1: พื้นฐาน</h2>
+      <span>บทที่ 1–4</span>
+    </div>
+    <div class="syllabus">
+      <a class="syllabus-row" data-ep="1" href="episodes/ep01-introduction/index.html">
+        <span class="ep-num mono">01</span>
+        <div>
+          <span class="row-title">เขียนโปรแกรมคืออะไร</span>
+          <span class="row-desc">รู้จักการทำงานของโค้ดและภาษาโปรแกรมทั้ง 3 แบบ</span>
+        </div>
+        <div class="row-meta">
+          <span class="ep-status">0%</span>
+          <span class="row-action">เปิดบทเรียน</span>
+        </div>
+      </a>
+
+      <a class="syllabus-row" data-ep="2" href="episodes/ep02-setup-environment/index.html">
+        <span class="ep-num mono">02</span>
+        <div>
+          <span class="row-title">ติดตั้งเครื่องมือ</span>
+          <span class="row-desc">เตรียม VS Code, Node.js, Python และ Go ให้พร้อมใช้งาน</span>
+        </div>
+        <div class="row-meta">
+          <span class="ep-status">0%</span>
+          <span class="row-action">เปิดบทเรียน</span>
+        </div>
+      </a>
+
+      <a class="syllabus-row" data-ep="3" href="episodes/ep03-basic-concepts/index.html">
+        <span class="ep-num mono">03</span>
+        <div>
+          <span class="row-title">แนวคิดหลัก</span>
+          <span class="row-desc">ลำดับการทำงาน Input/Output และการเขียน Comment</span>
+        </div>
+        <div class="row-meta">
+          <span class="ep-status">0%</span>
+          <span class="row-action">เปิดบทเรียน</span>
+        </div>
+      </a>
+
+      <a class="syllabus-row" data-ep="4" href="episodes/ep04-variables-datatypes/index.html">
+        <span class="ep-num mono">04</span>
+        <div>
+          <span class="row-title">ตัวแปรและชนิดข้อมูล</span>
+          <span class="row-desc">เก็บข้อความ ตัวเลข และค่าจริง/เท็จ</span>
+        </div>
+        <div class="row-meta">
+          <span class="ep-status">0%</span>
+          <span class="row-action">เปิดบทเรียน</span>
+        </div>
+      </a>
     </div>
 
-    <div class="max-w-7xl mx-auto px-5 pt-20 pb-5">
-        <!-- Header -->
-        <header
-            class="glass-effect border-2 border-emerald-soft rounded-3xl p-10 mb-8 relative overflow-hidden animate-glow">
-            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-soft to-cyan-soft"></div>
-            <div class="flex justify-between items-center flex-wrap gap-5">
-                <div>
-                    <h1 class="text-5xl font-bold mb-3 gradient-text animate-float">🚀 หลักสูตรการเรียนเขียนโค้ดพื้นฐาน
-                    </h1>
-                    <p class="text-xl text-gray-muted font-light">สำหรับมือใหม่ที่ความรู้ 0% - เรียนรู้ JavaScript,
-                        Python และ Golang</p>
-                </div>
-                <div class="flex gap-5 flex-wrap">
-                    <div
-                        class="flex items-center gap-2 bg-emerald-soft/20 px-4 py-3 rounded-2xl border border-emerald-soft text-gray-text font-medium hover:bg-emerald-soft/30 transition-all duration-300 hover:-translate-y-1">
-                        <i class="fas fa-book text-emerald-bright"></i>
-                        <span>12 Episodes</span>
-                    </div>
-                    <div
-                        class="flex items-center gap-2 bg-cyan-soft/20 px-4 py-3 rounded-2xl border border-cyan-soft text-gray-text font-medium hover:bg-cyan-soft/30 transition-all duration-300 hover:-translate-y-1">
-                        <i class="fas fa-code text-cyan-bright"></i>
-                        <span>3 Languages</span>
-                    </div>
-                    <div
-                        class="flex items-center gap-2 bg-amber-soft/20 px-4 py-3 rounded-2xl border border-amber-soft text-gray-text font-medium hover:bg-amber-soft/30 transition-all duration-300 hover:-translate-y-1">
-                        <i class="fas fa-trophy text-amber-bright"></i>
-                        <span id="totalExercises">100+ Exercises</span>
-                    </div>
-                </div>
-            </div>
-        </header>
+    <div class="phase-head">
+      <h2>ช่วงที่ 2: ควบคุมการทำงาน</h2>
+      <span>บทที่ 5–8</span>
+    </div>
+    <div class="syllabus">
+      <a class="syllabus-row" data-ep="5" href="episodes/ep05-operators/index.html">
+        <span class="ep-num mono">05</span>
+        <div>
+          <span class="row-title">ตัวดำเนินการ</span>
+          <span class="row-desc">บวก ลบ คูณ หาร เปรียบเทียบค่า และเชื่อมเงื่อนไข</span>
+        </div>
+        <div class="row-meta">
+          <span class="ep-status">0%</span>
+          <span class="row-action">เปิดบทเรียน</span>
+        </div>
+      </a>
 
-        <!-- Progress Overview -->
-        <section class="mb-10">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <div class="lg:col-span-2 glass-effect border-2 border-emerald-soft rounded-3xl p-8 relative">
-                    <div class="flex justify-between items-center mb-8">
-                        <h3 class="text-2xl font-semibold text-gray-text flex items-center gap-3">
-                            <i class="fas fa-chart-line text-emerald-bright"></i> ความคืบหน้าโดยรวม
-                        </h3>
-                        <div class="flex gap-3">
-                            <button
-                                class="bg-emerald-soft/20 border border-emerald-soft p-3 rounded-xl text-emerald-bright hover:bg-emerald-soft hover:text-slate-dark transition-all duration-300 hover:-translate-y-1"
-                                onclick="exportProgress()" title="ส่งออกความคืบหน้า">
-                                <i class="fas fa-download"></i>
-                            </button>
-                            <button
-                                class="bg-cyan-soft/20 border border-cyan-soft p-3 rounded-xl text-cyan-bright hover:bg-cyan-soft hover:text-slate-dark transition-all duration-300 hover:-translate-y-1"
-                                onclick="importProgress()" title="นำเข้าความคืบหน้า">
-                                <i class="fas fa-upload"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="flex justify-center mb-8">
-                        <div class="relative">
-                            <svg class="progress-ring transform -rotate-90" width="150" height="150">
-                                <circle cx="75" cy="75" r="68" fill="transparent" stroke="#334155" stroke-width="10" />
-                                <circle class="progress-ring-fill transition-all duration-500" cx="75" cy="75" r="68"
-                                    fill="transparent" stroke="#10b981" stroke-width="10" stroke-dasharray="427.256"
-                                    stroke-dashoffset="427.256" />
-                            </svg>
-                            <div class="absolute inset-0 flex flex-col items-center justify-center">
-                                <span id="progress-percentage" class="text-3xl font-bold text-emerald-bright">0%</span>
-                                <small id="episodes-completed" class="text-gray-muted text-sm">0/12 Episodes</small>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="space-y-4">
-                        <div
-                            class="flex items-center gap-3 p-3 bg-slate-light/50 rounded-xl border-l-4 border-cyan-soft">
-                            <i class="fas fa-tasks text-cyan-bright text-xl"></i>
-                            <span class="text-gray-text">แบบฝึกหัดที่ทำแล้ว: <strong id="exercises-completed"
-                                    class="text-emerald-bright">0/100+</strong></span>
-                        </div>
-                        <div
-                            class="flex items-center gap-3 p-3 bg-slate-light/50 rounded-xl border-l-4 border-emerald-soft">
-                            <i class="fas fa-clock text-emerald-bright text-xl"></i>
-                            <span class="text-gray-text">เวลาเรียนรวม: <strong id="total-study-time"
-                                    class="text-emerald-bright">0 นาที</strong></span>
-                        </div>
-                        <div
-                            class="flex items-center gap-3 p-3 bg-slate-light/50 rounded-xl border-l-4 border-amber-soft">
-                            <i class="fas fa-fire text-amber-bright text-xl"></i>
-                            <span class="text-gray-text">Streak: <strong id="study-streak" class="text-amber-bright">0
-                                    วัน</strong></span>
-                        </div>
-                    </div>
-                </div>
+      <a class="syllabus-row" data-ep="6" href="episodes/ep06-control-structures/index.html">
+        <span class="ep-num mono">06</span>
+        <div>
+          <span class="row-title">เงื่อนไขและวนซ้ำ</span>
+          <span class="row-desc">ตัดสินใจด้วย if-else และทำงานซ้ำด้วย loop</span>
+        </div>
+        <div class="row-meta">
+          <span class="ep-status">0%</span>
+          <span class="row-action">เปิดบทเรียน</span>
+        </div>
+      </a>
 
-                <div class="glass-effect border-2 border-purple-soft rounded-3xl p-8">
-                    <h4 class="text-xl font-semibold text-gray-text mb-6 flex items-center gap-3">
-                        <i class="fas fa-medal text-amber-bright"></i> Achievements
-                    </h4>
-                    <div class="grid grid-cols-3 gap-4" id="achievementsGrid">
-                        <!-- Achievements will be populated by JavaScript -->
-                    </div>
-                </div>
-            </div>
-        </section>
+      <a class="syllabus-row" data-ep="7" href="episodes/ep07-functions/index.html">
+        <span class="ep-num mono">07</span>
+        <div>
+          <span class="row-title">ฟังก์ชัน</span>
+          <span class="row-desc">แยกชุดคำสั่งย่อยเพื่อเรียกใช้ซ้ำและดูแลง่าย</span>
+        </div>
+        <div class="row-meta">
+          <span class="ep-status">0%</span>
+          <span class="row-action">เปิดบทเรียน</span>
+        </div>
+      </a>
 
-        <!-- Language Selection -->
-        <section class="mb-10">
-            <h3 class="text-3xl font-semibold text-gray-text mb-8">🎯 เลือกภาษาที่ต้องการเรียน</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="glass-effect border-2 border-amber-soft rounded-3xl p-8 text-center cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-soft/30 group"
-                    data-language="javascript">
-                    <div class="text-6xl mb-4 group-hover:animate-bounce">🟨</div>
-                    <h4 class="text-2xl font-semibold text-gray-text mb-3">JavaScript</h4>
-                    <p class="text-gray-muted mb-6">สำหรับ Web Development</p>
-                    <div class="flex items-center gap-3">
-                        <div class="flex-1 bg-slate-light rounded-full h-2 overflow-hidden">
-                            <div class="bg-gradient-to-r from-amber-soft to-amber-bright h-full rounded-full transition-all duration-500 progress-shimmer relative"
-                                style="width: 0%"></div>
-                        </div>
-                        <span class="text-emerald-bright font-medium">0%</span>
-                    </div>
-                </div>
-
-                <div class="glass-effect border-2 border-emerald-soft rounded-3xl p-8 text-center cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-emerald-soft/30 group"
-                    data-language="python">
-                    <div class="text-6xl mb-4 group-hover:animate-bounce">🐍</div>
-                    <h4 class="text-2xl font-semibold text-gray-text mb-3">Python</h4>
-                    <p class="text-gray-muted mb-6">สำหรับ Data Science & AI</p>
-                    <div class="flex items-center gap-3">
-                        <div class="flex-1 bg-slate-light rounded-full h-2 overflow-hidden">
-                            <div class="bg-gradient-to-r from-emerald-soft to-emerald-bright h-full rounded-full transition-all duration-500 progress-shimmer relative"
-                                style="width: 0%"></div>
-                        </div>
-                        <span class="text-emerald-bright font-medium">0%</span>
-                    </div>
-                </div>
-
-                <div class="glass-effect border-2 border-cyan-soft rounded-3xl p-8 text-center cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-cyan-soft/30 group"
-                    data-language="golang">
-                    <div class="text-6xl mb-4 group-hover:animate-bounce">🐹</div>
-                    <h4 class="text-2xl font-semibold text-gray-text mb-3">Golang</h4>
-                    <p class="text-gray-muted mb-6">สำหรับ Backend & Systems</p>
-                    <div class="flex items-center gap-3">
-                        <div class="flex-1 bg-slate-light rounded-full h-2 overflow-hidden">
-                            <div class="bg-gradient-to-r from-cyan-soft to-cyan-bright h-full rounded-full transition-all duration-500 progress-shimmer relative"
-                                style="width: 0%"></div>
-                        </div>
-                        <span class="text-emerald-bright font-medium">0%</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Episodes -->
-        <section class="mb-10">
-            <h3 class="text-3xl font-semibold text-gray-text mb-8">📚 Episodes การเรียนรู้</h3>
-
-            <!-- Phase 1: Foundation -->
-            <div class="mb-12">
-                <div class="bg-emerald-soft/20 border-l-4 border-emerald-soft rounded-2xl p-6 mb-8">
-                    <h4 class="text-2xl font-semibold text-gray-text mb-2">📖 Phase 1: Foundation (พื้นฐาน)</h4>
-                    <p class="text-gray-muted">เริ่มต้นจากศูนย์ - เหมาะสำหรับมือใหม่</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="glass-effect border-2 border-emerald-soft rounded-3xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-emerald-soft/30 group"
-                        data-episode="1">
-                        <div
-                            class="w-12 h-12 bg-emerald-soft text-slate-dark rounded-full flex items-center justify-center font-bold text-lg mb-4 group-hover:animate-pulse">
-                            01</div>
-                        <div>
-                            <h5 class="text-xl font-semibold text-gray-text mb-2">Introduction to Programming</h5>
-                            <p class="text-gray-muted mb-4 text-sm">ทำความรู้จักกับการเขียนโปรแกรม</p>
-                            <div class="flex items-center gap-2 mb-4">
-                                <div class="flex-1 bg-slate-light rounded-full h-1 overflow-hidden">
-                                    <div class="bg-gradient-to-r from-emerald-soft to-emerald-bright h-full rounded-full transition-all duration-500"
-                                        style="width: 0%"></div>
-                                </div>
-                                <span class="text-xs text-gray-muted">0/5 โจทย์</span>
-                            </div>
-                            <a href="episodes/ep01-introduction/index.html"
-                                class="inline-block bg-gradient-to-r from-emerald-soft to-emerald-bright text-slate-dark px-4 py-2 rounded-full font-medium text-sm hover:from-emerald-bright hover:to-emerald-soft transition-all duration-300 hover:-translate-y-0.5 shadow-lg hover:shadow-emerald-soft/30">เริ่มเรียน</a>
-                        </div>
-                    </div>
-
-                    <div class="glass-effect border-2 border-cyan-soft rounded-3xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-cyan-soft/30 group"
-                        data-episode="2">
-                        <div
-                            class="w-12 h-12 bg-cyan-soft text-slate-dark rounded-full flex items-center justify-center font-bold text-lg mb-4 group-hover:animate-pulse">
-                            02</div>
-                        <div>
-                            <h5 class="text-xl font-semibold text-gray-text mb-2">Setting Up Environment</h5>
-                            <p class="text-gray-muted mb-4 text-sm">ติดตั้งเครื่องมือที่จำเป็น</p>
-                            <div class="flex items-center gap-2 mb-4">
-                                <div class="flex-1 bg-slate-light rounded-full h-1 overflow-hidden">
-                                    <div class="bg-gradient-to-r from-cyan-soft to-cyan-bright h-full rounded-full transition-all duration-500"
-                                        style="width: 0%"></div>
-                                </div>
-                                <span class="text-xs text-gray-muted">0/3 โจทย์</span>
-                            </div>
-                            <a href="episodes/ep02-setup-environment/index.html"
-                                class="inline-block bg-gradient-to-r from-cyan-soft to-cyan-bright text-slate-dark px-4 py-2 rounded-full font-medium text-sm hover:from-cyan-bright hover:to-cyan-soft transition-all duration-300 hover:-translate-y-0.5 shadow-lg hover:shadow-cyan-soft/30">เริ่มเรียน</a>
-                        </div>
-                    </div>
-
-                    <div class="glass-effect border-2 border-purple-soft rounded-3xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-purple-soft/30 group"
-                        data-episode="3">
-                        <div
-                            class="w-12 h-12 bg-purple-soft text-slate-dark rounded-full flex items-center justify-center font-bold text-lg mb-4 group-hover:animate-pulse">
-                            03</div>
-                        <div>
-                            <h5 class="text-xl font-semibold text-gray-text mb-2">Basic Programming Concepts</h5>
-                            <p class="text-gray-muted mb-4 text-sm">แนวคิดพื้นฐานของการเขียนโปรแกรม</p>
-                            <div class="flex items-center gap-2 mb-4">
-                                <div class="flex-1 bg-slate-light rounded-full h-1 overflow-hidden">
-                                    <div class="bg-gradient-to-r from-purple-soft to-purple-bright h-full rounded-full transition-all duration-500"
-                                        style="width: 0%"></div>
-                                </div>
-                                <span class="text-xs text-gray-muted">0/7 โจทย์</span>
-                            </div>
-                            <a href="episodes/ep03-basic-concepts/index.html"
-                                class="inline-block bg-gradient-to-r from-purple-soft to-purple-bright text-slate-dark px-4 py-2 rounded-full font-medium text-sm hover:from-purple-bright hover:to-purple-soft transition-all duration-300 hover:-translate-y-0.5 shadow-lg hover:shadow-purple-soft/30">เริ่มเรียน</a>
-                        </div>
-                    </div>
-
-                    <div class="glass-effect border-2 border-amber-soft rounded-3xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-soft/30 group"
-                        data-episode="4">
-                        <div
-                            class="w-12 h-12 bg-amber-soft text-slate-dark rounded-full flex items-center justify-center font-bold text-lg mb-4 group-hover:animate-pulse">
-                            04</div>
-                        <div>
-                            <h5 class="text-xl font-semibold text-gray-text mb-2">Variables and Data Types</h5>
-                            <p class="text-gray-muted mb-4 text-sm">ตัวแปรและชนิดข้อมูล</p>
-                            <div class="flex items-center gap-2 mb-4">
-                                <div class="flex-1 bg-slate-light rounded-full h-1 overflow-hidden">
-                                    <div class="bg-gradient-to-r from-amber-soft to-amber-bright h-full rounded-full transition-all duration-500"
-                                        style="width: 0%"></div>
-                                </div>
-                                <span class="text-xs text-gray-muted">0/10 โจทย์</span>
-                            </div>
-                            <a href="episodes/ep04-variables-datatypes/index.html"
-                                class="inline-block bg-gradient-to-r from-amber-soft to-amber-bright text-slate-dark px-4 py-2 rounded-full font-medium text-sm hover:from-amber-bright hover:to-amber-soft transition-all duration-300 hover:-translate-y-0.5 shadow-lg hover:shadow-amber-soft/30">เริ่มเรียน</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Phase 2: Core Concepts -->
-            <div class="mb-12">
-                <div class="bg-cyan-soft/20 border-l-4 border-cyan-soft rounded-2xl p-6 mb-8">
-                    <h4 class="text-2xl font-semibold text-gray-text mb-2">🔧 Phase 2: Core Concepts (แนวคิดหลัก)</h4>
-                    <p class="text-gray-muted">เรียนรู้แนวคิดสำคัญของการเขียนโปรแกรม</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="glass-effect border-2 border-emerald-soft rounded-3xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-emerald-soft/30 group"
-                        data-episode="5">
-                        <div
-                            class="w-12 h-12 bg-emerald-soft text-slate-dark rounded-full flex items-center justify-center font-bold text-lg mb-4 group-hover:animate-pulse">
-                            05</div>
-                        <div>
-                            <h5 class="text-xl font-semibold text-gray-text mb-2">Operators and Expressions</h5>
-                            <p class="text-gray-muted mb-4 text-sm">ตัวดำเนินการและนิพจน์</p>
-                            <div class="flex items-center gap-2 mb-4">
-                                <div class="flex-1 bg-slate-light rounded-full h-1 overflow-hidden">
-                                    <div class="bg-gradient-to-r from-emerald-soft to-emerald-bright h-full rounded-full transition-all duration-500"
-                                        style="width: 0%"></div>
-                                </div>
-                                <span class="text-xs text-gray-muted">0/8 โจทย์</span>
-                            </div>
-                            <a href="episodes/ep05-operators/index.html"
-                                class="inline-block bg-gradient-to-r from-emerald-soft to-emerald-bright text-slate-dark px-4 py-2 rounded-full font-medium text-sm hover:from-emerald-bright hover:to-emerald-soft transition-all duration-300 hover:-translate-y-0.5 shadow-lg hover:shadow-emerald-soft/30">เริ่มเรียน</a>
-                        </div>
-                    </div>
-
-                    <div class="glass-effect border-2 border-cyan-soft rounded-3xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-cyan-soft/30 group"
-                        data-episode="6">
-                        <div
-                            class="w-12 h-12 bg-cyan-soft text-slate-dark rounded-full flex items-center justify-center font-bold text-lg mb-4 group-hover:animate-pulse">
-                            06</div>
-                        <div>
-                            <h5 class="text-xl font-semibold text-gray-text mb-2">Control Structures</h5>
-                            <p class="text-gray-muted mb-4 text-sm">โครงสร้างควบคุม (if/else, loops)</p>
-                            <div class="flex items-center gap-2 mb-4">
-                                <div class="flex-1 bg-slate-light rounded-full h-1 overflow-hidden">
-                                    <div class="bg-gradient-to-r from-cyan-soft to-cyan-bright h-full rounded-full transition-all duration-500"
-                                        style="width: 0%"></div>
-                                </div>
-                                <span class="text-xs text-gray-muted">0/12 โจทย์</span>
-                            </div>
-                            <a href="episodes/ep06-control-structures/index.html"
-                                class="inline-block bg-gradient-to-r from-cyan-soft to-cyan-bright text-slate-dark px-4 py-2 rounded-full font-medium text-sm hover:from-cyan-bright hover:to-cyan-soft transition-all duration-300 hover:-translate-y-0.5 shadow-lg hover:shadow-cyan-soft/30">เริ่มเรียน</a>
-                        </div>
-                    </div>
-
-                    <div class="glass-effect border-2 border-purple-soft rounded-3xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-purple-soft/30 group"
-                        data-episode="7">
-                        <div
-                            class="w-12 h-12 bg-purple-soft text-slate-dark rounded-full flex items-center justify-center font-bold text-lg mb-4 group-hover:animate-pulse">
-                            07</div>
-                        <div>
-                            <h5 class="text-xl font-semibold text-gray-text mb-2">Functions and Methods</h5>
-                            <p class="text-gray-muted mb-4 text-sm">ฟังก์ชันและเมธอด</p>
-                            <div class="flex items-center gap-2 mb-4">
-                                <div class="flex-1 bg-slate-light rounded-full h-1 overflow-hidden">
-                                    <div class="bg-gradient-to-r from-purple-soft to-purple-bright h-full rounded-full transition-all duration-500"
-                                        style="width: 0%"></div>
-                                </div>
-                                <span class="text-xs text-gray-muted">0/10 โจทย์</span>
-                            </div>
-                            <a href="episodes/ep07-functions/index.html"
-                                class="inline-block bg-gradient-to-r from-purple-soft to-purple-bright text-slate-dark px-4 py-2 rounded-full font-medium text-sm hover:from-purple-bright hover:to-purple-soft transition-all duration-300 hover:-translate-y-0.5 shadow-lg hover:shadow-purple-soft/30">เริ่มเรียน</a>
-                        </div>
-                    </div>
-
-                    <div class="glass-effect border-2 border-amber-soft rounded-3xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-soft/30 group"
-                        data-episode="8">
-                        <div
-                            class="w-12 h-12 bg-amber-soft text-slate-dark rounded-full flex items-center justify-center font-bold text-lg mb-4 group-hover:animate-pulse">
-                            08</div>
-                        <div>
-                            <h5 class="text-xl font-semibold text-gray-text mb-2">Data Structures</h5>
-                            <p class="text-gray-muted mb-4 text-sm">โครงสร้างข้อมูล (Arrays, Objects)</p>
-                            <div class="flex items-center gap-2 mb-4">
-                                <div class="flex-1 bg-slate-light rounded-full h-1 overflow-hidden">
-                                    <div class="bg-gradient-to-r from-amber-soft to-amber-bright h-full rounded-full transition-all duration-500"
-                                        style="width: 0%"></div>
-                                </div>
-                                <span class="text-xs text-gray-muted">0/15 โจทย์</span>
-                            </div>
-                            <a href="episodes/ep08-data-structures/index.html"
-                                class="inline-block bg-gradient-to-r from-amber-soft to-amber-bright text-slate-dark px-4 py-2 rounded-full font-medium text-sm hover:from-amber-bright hover:to-amber-soft transition-all duration-300 hover:-translate-y-0.5 shadow-lg hover:shadow-amber-soft/30">เริ่มเรียน</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Phase 3: Advanced Topics -->
-            <div class="mb-12">
-                <div class="bg-purple-soft/20 border-l-4 border-purple-soft rounded-2xl p-6 mb-8">
-                    <h4 class="text-2xl font-semibold text-gray-text mb-2">🚀 Phase 3: Advanced Topics (หัวข้อขั้นสูง)
-                    </h4>
-                    <p class="text-gray-muted">เรียนรู้เทคนิคขั้นสูงและการประยุกต์ใช้</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="glass-effect border-2 border-emerald-soft rounded-3xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-emerald-soft/30 group"
-                        data-episode="9">
-                        <div
-                            class="w-12 h-12 bg-emerald-soft text-slate-dark rounded-full flex items-center justify-center font-bold text-lg mb-4 group-hover:animate-pulse">
-                            09</div>
-                        <div>
-                            <h5 class="text-xl font-semibold text-gray-text mb-2">Error Handling</h5>
-                            <p class="text-gray-muted mb-4 text-sm">การจัดการข้อผิดพลาด</p>
-                            <div class="flex items-center gap-2 mb-4">
-                                <div class="flex-1 bg-slate-light rounded-full h-1 overflow-hidden">
-                                    <div class="bg-gradient-to-r from-emerald-soft to-emerald-bright h-full rounded-full transition-all duration-500"
-                                        style="width: 0%"></div>
-                                </div>
-                                <span class="text-xs text-gray-muted">0/6 โจทย์</span>
-                            </div>
-                            <a href="episodes/ep09-error-handling/index.html"
-                                class="inline-block bg-gradient-to-r from-emerald-soft to-emerald-bright text-slate-dark px-4 py-2 rounded-full font-medium text-sm hover:from-emerald-bright hover:to-emerald-soft transition-all duration-300 hover:-translate-y-0.5 shadow-lg hover:shadow-emerald-soft/30">เริ่มเรียน</a>
-                        </div>
-                    </div>
-
-                    <div class="glass-effect border-2 border-cyan-soft rounded-3xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-cyan-soft/30 group"
-                        data-episode="10">
-                        <div
-                            class="w-12 h-12 bg-cyan-soft text-slate-dark rounded-full flex items-center justify-center font-bold text-lg mb-4 group-hover:animate-pulse">
-                            10</div>
-                        <div>
-                            <h5 class="text-xl font-semibold text-gray-text mb-2">File Operations</h5>
-                            <p class="text-gray-muted mb-4 text-sm">การทำงานกับไฟล์</p>
-                            <div class="flex items-center gap-2 mb-4">
-                                <div class="flex-1 bg-slate-light rounded-full h-1 overflow-hidden">
-                                    <div class="bg-gradient-to-r from-cyan-soft to-cyan-bright h-full rounded-full transition-all duration-500"
-                                        style="width: 0%"></div>
-                                </div>
-                                <span class="text-xs text-gray-muted">0/8 โจทย์</span>
-                            </div>
-                            <a href="episodes/ep10-file-operations/index.html"
-                                class="inline-block bg-gradient-to-r from-cyan-soft to-cyan-bright text-slate-dark px-4 py-2 rounded-full font-medium text-sm hover:from-cyan-bright hover:to-cyan-soft transition-all duration-300 hover:-translate-y-0.5 shadow-lg hover:shadow-cyan-soft/30">เริ่มเรียน</a>
-                        </div>
-                    </div>
-
-                    <div class="glass-effect border-2 border-purple-soft rounded-3xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-purple-soft/30 group"
-                        data-episode="11">
-                        <div
-                            class="w-12 h-12 bg-purple-soft text-slate-dark rounded-full flex items-center justify-center font-bold text-lg mb-4 group-hover:animate-pulse">
-                            11</div>
-                        <div>
-                            <h5 class="text-xl font-semibold text-gray-text mb-2">AI Vibe Coding</h5>
-                            <p class="text-gray-muted mb-4 text-sm">การเขียนโค้ดยุค AI</p>
-                            <div class="flex items-center gap-2 mb-4">
-                                <div class="flex-1 bg-slate-light rounded-full h-1 overflow-hidden">
-                                    <div class="bg-gradient-to-r from-purple-soft to-purple-bright h-full rounded-full transition-all duration-500"
-                                        style="width: 0%"></div>
-                                </div>
-                                <span class="text-xs text-gray-muted">0/5 โจทย์</span>
-                            </div>
-                            <a href="episodes/ep11-ai-vibe-coding/index.html"
-                                class="inline-block bg-gradient-to-r from-purple-soft to-purple-bright text-slate-dark px-4 py-2 rounded-full font-medium text-sm hover:from-purple-bright hover:to-purple-soft transition-all duration-300 hover:-translate-y-0.5 shadow-lg hover:shadow-purple-soft/30">เริ่มเรียน</a>
-                        </div>
-                    </div>
-
-                    <div class="glass-effect border-2 border-amber-soft rounded-3xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-soft/30 group"
-                        data-episode="12">
-                        <div
-                            class="w-12 h-12 bg-amber-soft text-slate-dark rounded-full flex items-center justify-center font-bold text-lg mb-4 group-hover:animate-pulse">
-                            12</div>
-                        <div>
-                            <h5 class="text-xl font-semibold text-gray-text mb-2">Final Projects</h5>
-                            <p class="text-gray-muted mb-4 text-sm">โปรเจคจบหลักสูตร</p>
-                            <div class="flex items-center gap-2 mb-4">
-                                <div class="flex-1 bg-slate-light rounded-full h-1 overflow-hidden">
-                                    <div class="bg-gradient-to-r from-amber-soft to-amber-bright h-full rounded-full transition-all duration-500"
-                                        style="width: 0%"></div>
-                                </div>
-                                <span class="text-xs text-gray-muted">0/12 โปรเจค</span>
-                            </div>
-                            <a href="episodes/ep12-final-projects/index.html"
-                                class="inline-block bg-gradient-to-r from-amber-soft to-amber-bright text-slate-dark px-4 py-2 rounded-full font-medium text-sm hover:from-amber-bright hover:to-amber-soft transition-all duration-300 hover:-translate-y-0.5 shadow-lg hover:shadow-amber-soft/30">เริ่มเรียน</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Quick Access Buttons -->
-            <div class="glass-effect border-2 border-emerald-soft rounded-3xl p-8 text-center">
-                <h4 class="text-2xl font-semibold text-gray-text mb-6">🚀 เริ่มต้นเรียนเลย!</h4>
-                <div class="flex flex-wrap gap-4 justify-center">
-                    <a href="episodes/ep01-introduction/index.html"
-                        class="bg-gradient-to-r from-emerald-soft to-emerald-bright text-slate-dark px-8 py-4 rounded-full font-semibold text-lg hover:from-emerald-bright hover:to-emerald-soft transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-emerald-soft/40">📖
-                        เริ่มที่ Episode 1</a>
-                    <button
-                        class="border-2 border-cyan-soft text-cyan-bright px-8 py-4 rounded-full font-semibold text-lg hover:bg-cyan-soft hover:text-slate-dark transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-cyan-soft/40"
-                        onclick="showResources()">📚 ดูทรัพยากรเสริม</button>
-                    <button
-                        class="border-2 border-purple-soft text-purple-bright px-8 py-4 rounded-full font-semibold text-lg hover:bg-purple-soft hover:text-slate-dark transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-purple-soft/40"
-                        onclick="showProgress()">📊 ดูความคืบหน้า</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Resources -->
-        <section class="mb-10" id="resources" style="display: none;">
-            <h3 class="text-3xl font-semibold text-gray-text mb-8">📚 ทรัพยากรเสริม</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="glass-effect border-2 border-emerald-soft rounded-3xl p-6 cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-emerald-soft/30 group"
-                    onclick="openResourceSimple('glossary')">
-                    <div class="flex justify-between items-center mb-4">
-                        <div class="text-4xl group-hover:animate-bounce">📝</div>
-                        <div class="bg-emerald-soft text-slate-dark px-3 py-1 rounded-full text-xs font-semibold">
-                            คำศัพท์</div>
-                    </div>
-                    <div>
-                        <h5 class="text-xl font-semibold text-gray-text mb-2">Glossary</h5>
-                        <p class="text-gray-muted mb-4 text-sm">คำศัพท์ทางเทคนิคที่ใช้ในการเขียนโปรแกรม</p>
-                        <div class="text-emerald-bright text-sm">
-                            <i class="fas fa-book mr-1"></i> 100+ คำ
-                        </div>
-                    </div>
-                </div>
-
-                <div class="glass-effect border-2 border-amber-soft rounded-3xl p-6 cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-soft/30 group"
-                    onclick="openResourceSimple('cheatsheet-js')">
-                    <div class="flex justify-between items-center mb-4">
-                        <div class="text-4xl group-hover:animate-bounce">🟨</div>
-                        <div class="bg-amber-soft text-slate-dark px-3 py-1 rounded-full text-xs font-semibold">
-                            JavaScript</div>
-                    </div>
-                    <div>
-                        <h5 class="text-xl font-semibold text-gray-text mb-2">JavaScript Cheat Sheet</h5>
-                        <p class="text-gray-muted mb-4 text-sm">สรุปคำสั่งและ syntax ที่ใช้บ่อยใน JavaScript</p>
-                        <div class="text-amber-bright text-sm">
-                            <i class="fas fa-code mr-1"></i> พื้นฐาน
-                        </div>
-                    </div>
-                </div>
-
-                <div class="glass-effect border-2 border-emerald-soft rounded-3xl p-6 cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-emerald-soft/30 group"
-                    onclick="openResourceSimple('cheatsheet-py')">
-                    <div class="flex justify-between items-center mb-4">
-                        <div class="text-4xl group-hover:animate-bounce">🐍</div>
-                        <div class="bg-emerald-soft text-slate-dark px-3 py-1 rounded-full text-xs font-semibold">Python
-                        </div>
-                    </div>
-                    <div>
-                        <h5 class="text-xl font-semibold text-gray-text mb-2">Python Cheat Sheet</h5>
-                        <p class="text-gray-muted mb-4 text-sm">สรุปคำสั่งและ syntax ที่ใช้บ่อยใน Python</p>
-                        <div class="text-emerald-bright text-sm">
-                            <i class="fas fa-code mr-1"></i> พื้นฐาน
-                        </div>
-                    </div>
-                </div>
-
-                <div class="glass-effect border-2 border-cyan-soft rounded-3xl p-6 cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-cyan-soft/30 group"
-                    onclick="openResourceSimple('cheatsheet-go')">
-                    <div class="flex justify-between items-center mb-4">
-                        <div class="text-4xl group-hover:animate-bounce">🐹</div>
-                        <div class="bg-cyan-soft text-slate-dark px-3 py-1 rounded-full text-xs font-semibold">Golang
-                        </div>
-                    </div>
-                    <div>
-                        <h5 class="text-xl font-semibold text-gray-text mb-2">Golang Cheat Sheet</h5>
-                        <p class="text-gray-muted mb-4 text-sm">สรุปคำสั่งและ syntax ที่ใช้บ่อยใน Golang</p>
-                        <div class="text-cyan-bright text-sm">
-                            <i class="fas fa-code mr-1"></i> พื้นฐาน
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="mt-16 pt-8 border-t-2 border-slate-light">
-            <div class="text-center">
-                <div class="mb-4">
-                    <p class="flex items-center justify-center gap-2 text-gray-text">
-                        <i class="fas fa-code text-emerald-bright"></i>
-                        จัดทำโดย <strong class="text-emerald-bright">ZirconX</strong>
-                        <i class="fas fa-heart text-purple-bright animate-pulse"></i>
-                    </p>
-                    <p class="text-gray-muted text-sm mt-2">Version ZX44 - Modern Tailwind Edition</p>
-                </div>
-            </div>
-        </footer>
+      <a class="syllabus-row" data-ep="8" href="episodes/ep08-data-structures/index.html">
+        <span class="ep-num mono">08</span>
+        <div>
+          <span class="row-title">โครงสร้างข้อมูล</span>
+          <span class="row-desc">จัดเก็บข้อมูลหลายค่าด้วย Array, List และ Object</span>
+        </div>
+        <div class="row-meta">
+          <span class="ep-status">0%</span>
+          <span class="row-action">เปิดบทเรียน</span>
+        </div>
+      </a>
     </div>
 
-    <!-- Hidden file input for import -->
-    <input type="file" id="importFile" accept=".json" style="display: none;" onchange="handleImportFile(event)">
+    <div class="phase-head">
+      <h2>ช่วงที่ 3: ใช้งานจริง</h2>
+      <span>บทที่ 9–12</span>
+    </div>
+    <div class="syllabus">
+      <a class="syllabus-row" data-ep="9" href="episodes/ep09-error-handling/index.html">
+        <span class="ep-num mono">09</span>
+        <div>
+          <span class="row-title">จัดการข้อผิดพลาด</span>
+          <span class="row-desc">ดักจับ Error เพื่อไม่ให้โปรแกรมหยุดทำงาน</span>
+        </div>
+        <div class="row-meta">
+          <span class="ep-status">0%</span>
+          <span class="row-action">เปิดบทเรียน</span>
+        </div>
+      </a>
 
-    <script src="js/main.js"></script>
-    <script src="js/progress.js"></script>
-    <script src="js/user-session.js"></script>
-    <script src="js/achievements.js"></script>
-    <script src="js/resources.js"></script>
+      <a class="syllabus-row" data-ep="10" href="episodes/ep10-file-operations/index.html">
+        <span class="ep-num mono">10</span>
+        <div>
+          <span class="row-title">จัดการไฟล์</span>
+          <span class="row-desc">อ่านและเขียนข้อมูลลงไฟล์บนเครื่อง</span>
+        </div>
+        <div class="row-meta">
+          <span class="ep-status">0%</span>
+          <span class="row-action">เปิดบทเรียน</span>
+        </div>
+      </a>
 
+      <a class="syllabus-row" data-ep="11" href="episodes/ep11-ai-vibe-coding/index.html">
+        <span class="ep-num mono">11</span>
+        <div>
+          <span class="row-title">AI ช่วยเขียนโค้ด</span>
+          <span class="row-desc">หลักการสั่งงานและตรวจสอบโค้ดที่ AI สร้าง</span>
+        </div>
+        <div class="row-meta">
+          <span class="ep-status">0%</span>
+          <span class="row-action">เปิดบทเรียน</span>
+        </div>
+      </a>
+
+      <a class="syllabus-row" data-ep="12" href="episodes/ep12-final-projects/index.html">
+        <span class="ep-num mono">12</span>
+        <div>
+          <span class="row-title">โปรเจคจบหลักสูตร</span>
+          <span class="row-desc">เลือกหัวข้อและลงมือสร้างชิ้นงานจริง</span>
+        </div>
+        <div class="row-meta">
+          <span class="ep-status">0%</span>
+          <span class="row-action">เปิดบทเรียน</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="phase-head">
+      <h2>คู่มืออ้างอิง</h2>
+      <span>คำศัพท์และสรุปคำสั่ง</span>
+    </div>
+    <div class="ref-grid">
+      <a class="ref-item" href="resources/glossary.html">
+        <strong>คำศัพท์เขียนโค้ด</strong>
+        <span>รวม 36 คำที่ใช้บ่อย</span>
+      </a>
+      <a class="ref-item" href="resources/cheat-sheets/javascript-cheatsheet.html">
+        <strong>JavaScript</strong>
+        <span>สรุปคำสั่งพื้นฐาน</span>
+      </a>
+      <a class="ref-item" href="resources/cheat-sheets/python-cheatsheet.html">
+        <strong>Python</strong>
+        <span>สรุปคำสั่งพื้นฐาน</span>
+      </a>
+      <a class="ref-item" href="resources/cheat-sheets/golang-cheatsheet.html">
+        <strong>Golang</strong>
+        <span>สรุปคำสั่งพื้นฐาน</span>
+      </a>
+    </div>
+
+    <footer>
+      <span>หลักสูตรเขียนโค้ดพื้นฐาน · ZirconX</span>
+      <span>บันทึกความคืบหน้าอัตโนมัติในเบราว์เซอร์</span>
+    </footer>
+  </main>
+
+  <dialog class="modal" id="resetDialog">
+    <h3>รีเซ็ตความคืบหน้าทั้งหมด?</h3>
+    <p>ข้อมูลความคืบหน้าของทั้ง 12 บทเรียนจะถูกล้างและเริ่มนับใหม่</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancelReset" type="button">ยกเลิก</button>
+      <button class="btn btn-danger" id="confirmReset" type="button">รีเซ็ตเลย</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/ep.js"></script>
+  <script>
+    (function () {
+      const rows = document.querySelectorAll('.syllabus-row[data-ep]');
+      const dialog = document.getElementById('resetDialog');
+      const toast = document.getElementById('toast');
+      let toastTimer;
+
+      function renderProgress() {
+        let sum = 0;
+        let done = 0;
+
+        rows.forEach((row) => {
+          const ep = row.dataset.ep;
+          const pct = Math.max(0, Math.min(100, parseInt(localStorage.getItem('ep' + ep + '-progress') || '0', 10) || 0));
+          sum += pct;
+          const num = row.querySelector('.ep-num');
+          const status = row.querySelector('.ep-status');
+          if (pct === 100) {
+            done++;
+            num.classList.add('done');
+            status.classList.add('done');
+            status.textContent = 'จบแล้ว';
+          } else {
+            num.classList.remove('done');
+            status.classList.remove('done');
+            status.textContent = pct + '%';
+          }
+        });
+
+        const overall = Math.round(sum / rows.length);
+        document.getElementById('overallBar').style.width = overall + '%';
+        document.getElementById('overallPercent').textContent = overall + '%';
+        document.getElementById('overallSummary').textContent = 'จบแล้ว ' + done + '/12 บท';
+      }
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+      }
+
+      renderProgress();
+
+      document.getElementById('resetBtn').addEventListener('click', () => dialog.showModal());
+      document.getElementById('cancelReset').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+      document.getElementById('confirmReset').addEventListener('click', () => {
+        for (let i = 1; i <= 12; i++) {
+          localStorage.removeItem('ep' + i + '-progress');
+          localStorage.removeItem('ep' + i + '-completed');
+        }
+        renderProgress();
+        dialog.close();
+        showToast('ล้างความคืบหน้าเรียบร้อยแล้ว');
+      });
+    })();
+  </script>
 </body>
-
 </html>
